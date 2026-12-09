@@ -14,5 +14,18 @@ int main(int argc, char* argv[]){
         std::cout << "Usage: ceng read -file <path> [-key <hex>]\n";
         return 0; // 0 to indicate successful execution
     }
+
+    std::string command = argv[1];
+    if (command == "read") {
+        std::string filePath;
+        std::string key;
+
+        for (int i = 2; i < argc; ++i){
+            std::string arg = argv[i];
+            if (arg == "-file" && i + 1 < argc) {
+                filePath = argv[++i];
+            }
+        }
+    }
     
 }
