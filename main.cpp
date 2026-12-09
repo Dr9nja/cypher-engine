@@ -1,0 +1,18 @@
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
+
+//char* acts as a pointer (character pointer)
+//that holds command-line arguments passed to
+//the program when executed.
+
+int main(int argc, char* argv[]){
+    if (argc< 2) { // we are cheching if count less than 2
+        std::cout << "ceng v0.1.0 \n Cypher Engine CLI \n";
+        std::cout << "Usage: ceng read -file <path> [-key <hex>]\n";
+        return 0; // 0 to indicate successful execution
+    }
+    
+}
