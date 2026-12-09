@@ -28,6 +28,17 @@ int main(int argc, char* argv[]){
                 key = argv[++i];
             }
         }
+
+        // error fallback
+        // cerr = error stream that works even if 
+        // program freezed or crashed
+
+        if (filePath.empty()) {
+            std::cerr << "Error! Missing -file <path>\n";
+            return 1; // 1 to indicate error
+        }
+
+        
     }
     
 }
