@@ -38,7 +38,16 @@ int main(int argc, char* argv[]){
             return 1; // 1 to indicate error
         }
 
+        // checks if the file exists and it can be opened
+
+        std::ifstream file(filePath, std::ios::binary);
+        if (!file){
+            std::cerr << "Error! Could not open the file: " << filePath << "\n";
+            return 1;
+        }
         
+
+
     }
     
 }
