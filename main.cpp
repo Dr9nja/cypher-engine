@@ -16,7 +16,7 @@ int main(int argc, char* argv[]){
     }
 
     std::string command = argv[1];
-    if (command == "read") {
+    if (command == "read") { //simple .cyph package file reader
         std::string filePath;
         std::string key;
 
@@ -24,6 +24,8 @@ int main(int argc, char* argv[]){
             std::string arg = argv[i];
             if (arg == "-file" && i + 1 < argc) {
                 filePath = argv[++i];
+            }else if (arg == "-key" && i + 1 < argc) {
+                key = argv[++i];
             }
         }
     }
