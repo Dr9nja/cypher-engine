@@ -45,8 +45,11 @@ int main(int argc, char* argv[]){
             std::cerr << "Error! Could not open the file: " << filePath << "\n";
             return 1;
         }
-        
 
+        // uint8_t stands for unsigned integer of 8 bits
+
+        std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),
+            std::istreambuf_iterator<char>());
 
     }
     
