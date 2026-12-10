@@ -14,13 +14,17 @@ that holds command-line arguments passed to
 the program when executed. */
 
 int main(int argc, char* argv[]){
-    if (argc< 2) { // we are cheching if count less than 2
-        cout << "ceng v0.1.0 \nCypher Engine CLI\n";
-        cout << "Usage: ceng read -file <path> [-key <hex>]\n";
+    if (argc < 2) { // we are cheching if count less than 2
+        cout << "Cypher Engine CLI\n" << "Usage: ceng read -file <path> [-key <hex>]\n";
         return 0; // 0 to indicate successful execution
     }
 
     string command = argv[1];
+
+    if (command == "--version" || command == "-v") {
+        cout << "ceng v0.1.1 \n";
+    }
+
     if (command == "read") { //simple .cyph package file reader
         string filePath;
         string key;
