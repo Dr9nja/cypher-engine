@@ -10,7 +10,9 @@ add_executable(ceng
 	src/ReadFile.cpp
 )
 
-if(APPLE OR UNIX)
+if(MSVC)
+	target_compile_options(ceng PRIVATE /W4)
+else()
 	target_compile_options(ceng PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
