@@ -4,20 +4,24 @@
 #include <string>
 #include <vector>
 
+
 std::vector<uint8_t> read_file_bytes(const std::string& filepath) {
     std::ifstream file(filepath, std::ios::binary | std::ios::ate);
     if (!file) return {}; // empty vector (array) if no file
-
+    
+    std::streampos file_buffer = file.tellg();
+    
+    std::cout << file_buffer << "\n";
 }
 
 
-//char* acts as a pointer (character pointer)
-//that holds command-line arguments passed to
-//the program when executed.
+/* char* acts as a pointer (character pointer)
+that holds command-line arguments passed to
+the program when executed. */
 
 int main(int argc, char* argv[]){
     if (argc< 2) { // we are cheching if count less than 2
-        std::cout << "ceng v0.1.0 \n Cypher Engine CLI \n";
+        std::cout << "ceng v0.1.0 \nCypher Engine CLI\n";
         std::cout << "Usage: ceng read -file <path> [-key <hex>]\n";
         return 0; // 0 to indicate successful execution
     }
@@ -36,9 +40,9 @@ int main(int argc, char* argv[]){
             }
         }
 
-        // error fallback
-        // cerr = error stream that works even if 
-        // program freezed or crashed
+        /* error fallback
+        cerr = error stream that works even if 
+        program freezed or crashed */
 
         if (filePath.empty()) {
             std::cerr << "Error! Missing -file <path>\n";
