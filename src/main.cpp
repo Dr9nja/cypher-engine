@@ -3,20 +3,11 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <exception>
 
 #include <ReadFile.hpp> // to move code to another file
 
 using namespace std;
-
-vector<uint8_t> read_file_bytes(const string& filepath) {
-    ifstream file(filepath, ios::binary | ios::ate);
-    if (!file) return {}; // empty vector (array) if no file
-    
-    streampos file_buffer = file.tellg();
-    
-    cout << file_buffer << "\n";
-}
-
 
 /* char* acts as a pointer (character pointer)
 that holds command-line arguments passed to
@@ -54,19 +45,17 @@ int main(int argc, char* argv[]){
 
         // checks if the file exists and it can be opened
 
-        ifstream file(filePath, ios::binary);
-        if (!file){
-            cerr << "Error! Could not open the file: " << filePath << "\n";
+        try {
+
+            auto bytes = read_file_bytes(filePath);
+
+            cout << "Opened: " << filePath << " (" << bytes.size() << " bites)\n";
+            cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
+        }
+        catch (const std::exception& e) {
+            cerr << "Error! " << e.what() << "\n";
             return 1;
         }
-
-        // uint8_t stands for unsigned integer of 8 bits
-
-        vector<uint8_t> bytes((istreambuf_iterator<char>(file)),
-            istreambuf_iterator<char>());
-
-        cout << "Opened: " << filePath << " (" << bytes.size() << " bites)\n";
-        cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
     }
 
     return 0; // 0 to indicate successful execution
