@@ -51,6 +51,10 @@ int main(int argc, char* argv[]){
         std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(file)),
             std::istreambuf_iterator<char>());
 
+        std::cout << "Opened: " << filePath << " (" << bytes.size() << " bites)\n";
+        std::cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
     }
+
+    return 0; // 0 to indicate successful execution
     
 }
