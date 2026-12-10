@@ -4,6 +4,13 @@
 #include <string>
 #include <vector>
 
+std::vector<uint8_t> read_file_bytes(const std::string& filepath) {
+    std::ifstream file(filepath, std::ios::binary | std::ios::ate);
+    if (!file) return {}; // empty vector (array) if no file
+
+}
+
+
 //char* acts as a pointer (character pointer)
 //that holds command-line arguments passed to
 //the program when executed.
