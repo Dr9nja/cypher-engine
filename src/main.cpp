@@ -1,4 +1,4 @@
-#include <cstdint>
+//#include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -53,10 +53,13 @@ int main(int argc, char* argv[]){
 
             auto bytes = read_file_bytes(filePath);
 
-            cout << "Opened: " << filePath << " (" << bytes.size() << " bites)\n";
+            int bytes_size = bytes.size();
+            double kilobytes = bytes_size / 1024;
+
+            cout << "Opened: " << filePath << " (" << bytes_size << " bytes) (" << fixed << setprecision(2) << kilobytes << " KiB)\n";
             cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
         }
-        catch (const std::exception& e) {
+        catch (const exception& e) {
             cerr << "Error! " << e.what() << "\n";
             return 1;
         }
