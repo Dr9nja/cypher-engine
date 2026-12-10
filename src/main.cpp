@@ -54,7 +54,7 @@ int main(int argc, char* argv[]){
             auto bytes = read_file_bytes(filePath);
 
             int bytes_size = bytes.size();
-            double kilobytes = bytes_size / 1024;
+            double kilobytes = bytes_size / 1024.0;
 
             cout << "Opened: " << filePath << " (" << bytes_size << " bytes) (" << fixed << setprecision(2) << kilobytes << " KiB)\n";
             cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
