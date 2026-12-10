@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include <ReadFile.hpp> // to move code to another file
+
 using namespace std;
 
 vector<uint8_t> read_file_bytes(const string& filepath) {
