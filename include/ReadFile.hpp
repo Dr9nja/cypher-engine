@@ -4,3 +4,7 @@
 #include <string>
 #include <vector>
 
+std::vector<std::uint8_t> read_file_bytes(
+    const std::string& filepath //declated function, not implemented
+);
+
