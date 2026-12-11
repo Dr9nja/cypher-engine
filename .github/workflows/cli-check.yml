@@ -1,0 +1,79 @@
+name: anyOS CLI Check
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+    inputs:
+      cli_args:
+        description: 'Arguments for ceng (quote paths that contain spaces)'
+        required: true
+        default: 'read -file test_sample.bin'
+        type: string
+
+jobs:
+  test-cli:
+    name: CLI check on ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            label: Linux
+            exe: ./build/ceng
+          - os: windows-latest
+            label: Windows
+            exe: ./build/Release/ceng.exe
+          - os: macos-latest
+            label: macOS
+            exe: ./build/ceng
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate test file
+        run: printf '\xDE\xAD\xBE\xEF\x01\x02\x03\x04' > test_sample.bin
+
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Test CLI
+        shell: python
+        env:
+          EXE: ${{ matrix.exe }}
+          OS_LABEL: ${{ matrix.label }}
+          CLI_ARGS: ${{ inputs.cli_args || 'read -file test_sample.bin' }}
+        run: |
+          import os
+          import shlex
+          import subprocess
+          from pathlib import Path
+
+          label = os.environ["OS_LABEL"]
+          try:
+              args = shlex.split(os.environ["CLI_ARGS"])
+              result = subprocess.run(
+                  [os.environ["EXE"], *args],
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.STDOUT,
+              )
+              status = result.returncode
+              details = result.stdout.decode("utf-8", errors="replace")
+          except (OSError, ValueError) as error:
+              status = 1
+              details = str(error)
+
+          summary = f"[{label}] CLI check passed"
+          if status:
+              summary = f"[{label}] CLI check failed (exit {status})\n\n{details}"
+          print(summary)
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary + "\n", encoding="utf-8")
+          raise SystemExit(status)
