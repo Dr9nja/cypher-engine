@@ -149,11 +149,13 @@ CyphPackage read_cypk_package(const std::string& filepath) {
 
         package.assets.push_back(std::move(asset));
     }
-    
 
-    
-
+    package.file_bytes = std::move(bytes);
+    package.payload_offset = payload_offset;
+    package.payload_size = payload_size;
+    return package;
 }
+
 
 } // namespace ceng
 
