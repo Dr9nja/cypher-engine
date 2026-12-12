@@ -114,6 +114,15 @@ CyphPackage read_cypk_package(const std::string& filepath) {
             "Unsupported .cypk version: " + std::to_string(version)
         );
     }
+
+    const auto manifest_size = static_cast<std::size_t>(read_u32_le(bytes,6));
+    if (manifest_size > bytes.size() - header_size) {
+        throw std::runtime_error(
+            "Invalid .cypk file: manifest too short"
+        );
+    }
+
+    
 }
 
 }
