@@ -17,9 +17,17 @@ FetchContent_Declare(
 	GIT_SHALLOW TRUE
 )
 
+FetchContent_Declare(
+	SDL3
+	GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+	GIT_TAG release-3.2.0
+	GIT_SHALLOW TRUE
+)
+
 # final fetch
 
 FetchContent_MakeAvailable(nlohmann_json)
+FetchContent_MakeAvailable(SDL3)
 
 # ------------
 
@@ -31,7 +39,9 @@ add_executable(ceng
 
 # dependencies usage
 
-target_link_libraries(ceng PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(ceng PRIVATE 
+		nlohmann_json::nlohmann_json
+		SDL3::SDL3)
 
 # ------------------
 
