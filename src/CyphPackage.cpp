@@ -78,6 +78,19 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     if (manifest_size > bytes.size() - header_size) {
         throw std::runtime_error("Invalid .cypk file: manifest too short");
     }
+
+    const std::size_t payload_offset = header_size + manifest_size;
+    const std::string manifest_text(
+        /* reinterpret_cast converts between types by telling the compiler 
+        to treat an expression's existing binary bit pattern as a 
+        different type */
+        reinterpret_cast<const char*>(bytes.data() + header_size), manifest_size
+    );
+
+    const auto manifest = nlohmann::json::parse(manifest_text);
+    if (!manifest.is_object()) {
+        throw std::runtime_error("Invalid .cypk manifest: root must be an object");
+    }
 }
 
 }
