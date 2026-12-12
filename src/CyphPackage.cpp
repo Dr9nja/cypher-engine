@@ -3,6 +3,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <limits>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
