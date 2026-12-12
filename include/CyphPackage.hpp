@@ -20,11 +20,16 @@ struct CyphPackage
     std::uint32_t build_number;
     std::vector<CyphAsset> assets;
 
+    // retained so asset is readable after parsion the manifest
     std::vector<std::uint8_t> file_bytes;
     std::uint64_t payload_offset;
     std::uint64_t payload_size;
 };
 
-
+CyphPackage read_cyph_package(const std::string& filepath);
+std::vector<std::uint8_t> read_cyph_package(
+    const CyphPackage& package,
+    const CyphPackage& asset
+);
 
 }
