@@ -13,4 +13,18 @@ struct CyphAsset {
     std::uint64_t size;
 };
 
+struct CyphPackage
+{
+    std::string name;
+    std::string engine_version;
+    std::uint32_t build_number;
+    std::vector<CyphAsset> assets;
+
+    std::vector<std::uint8_t> file_bytes;
+    std::uint64_t payload_offset;
+    std::uint64_t payload_size;
+};
+
+
+
 }
