@@ -9,21 +9,21 @@ namespace ceng {
 struct CyphAsset {
     std::string path;
     std::string type;
-    std::uint64_t offset;
-    std::uint64_t size;
+    std::uint64_t offset{};
+    std::uint64_t size{};
 };
 
 struct CyphPackage
 {
     std::string name;
     std::string engine_version;
-    std::uint32_t build_number;
+    std::uint32_t build_number{};
     std::vector<CyphAsset> assets;
 
     // retained so asset is readable after parsing the manifest
     std::vector<std::uint8_t> file_bytes;
-    std::uint64_t payload_offset;
-    std::uint64_t payload_size;
+    std::uint64_t payload_offset{};
+    std::uint64_t payload_size{};
 };
 
 CyphPackage read_cyph_package(const std::string& filepath);
