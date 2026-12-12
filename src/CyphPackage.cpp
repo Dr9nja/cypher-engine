@@ -3,9 +3,11 @@
 
 #include <nlohmann/json.hpp>
 
+#include <cstddef>
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace ceng {
@@ -27,7 +29,7 @@ std::uint16_t read_u16_le(
 
 std::uint32_t read_u32_le(
     const std::vector<std::uint8_t>& bytes,
-    std::size_t = offset
+    std::size_t offset
 ){
     //the same as read_u16_le, but this one makes byte into 32-bit
     return static_cast<std::uint32_t>(bytes[offset]) |
@@ -45,13 +47,12 @@ std::uint64_t read_unsigned(const nlohmann::json& value, const char* field) {
     }
     if (!value.is_number_unsigned() && value.get<std::int64_t>() < 0){
         throw std::runtime_error(
-            std::string("Invalid .cypk manifest: '") + filed +
+            std::string("Invalid .cypk manifest: '") + field +
             "' cannot be negative!"
-        )
+        );
     }
 
     return value.get<std::uint64_t>();
-
 }
 
 } // namespace 
@@ -60,18 +61,19 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     auto bytes = read_file_bytes(filepath);
 
     if (bytes.size() < header_size) {
-        throw std::runtime_error("Invalid .cypk file: too small header")
+        throw std::runtime_error("Invalid .cypk file: too small header");
     }
+
     // hardcoded .cypk file extension, yeah
     if (bytes[0] != 'C' || bytes[1] != 'Y' || bytes[2] != 'P' || bytes[3] != 'K') {
-        throw std::runtime_error(
-            "Invalid .cypk file: wrong magic");
+        throw std::runtime_error("Invalid .cypk file: wrong magic");
     }
 
     const auto version = read_u16_le(bytes, 4);
     if (version != supported_version) {
-        throw std::runtime_error("Unsupported .cypk version " +
-        std::to_string(version));
+        throw std::runtime_error(
+            "Unsupported .cypk version " + std::to_string(version)
+        );
     }
 
     const auto manifest_size = static_cast<std::size_t>(read_u32_le(bytes, 6));
@@ -84,7 +86,8 @@ CyphPackage read_cypk_package(const std::string& filepath) {
         /* reinterpret_cast converts between types by telling the compiler 
         to treat an expression's existing binary bit pattern as a 
         different type */
-        reinterpret_cast<const char*>(bytes.data() + header_size), manifest_size
+        reinterpret_cast<const char*>(bytes.data() + header_size),
+        manifest_size
     );
 
     const auto manifest = nlohmann::json::parse(manifest_text);
@@ -94,36 +97,21 @@ CyphPackage read_cypk_package(const std::string& filepath) {
 
     CyphPackage package{};
     package.name = manifest.at("name").get<std::string>();
-    package.engine_version = 
+    package.engine_version =
         manifest.at("engine_version").get<std::string>();
 
     const auto build_number = read_unsigned(
         manifest.at("build_number"),
         "build_number"
     );
-    if (build_number > std::numeric_limits<std::uint32_t>(build_number)){
+    if (build_number > std::numeric_limits<std::uint32_t>::max()) {
         throw std::runtime_error(
             "Invalid .cypk manifest: build number too big."
-        )
+        );
     }
     package.build_number = static_cast<std::uint32_t>(build_number);
 
-    const auto version = read_u16_le(bytes, 4);
-    if (version != supported_version) {
-        throw std::runtime_error(
-            "Unsupported .cypk version: " + std::to_string(version)
-        );
-    }
-
-    const auto manifest_size = static_cast<std::size_t>(read_u32_le(bytes,6));
-    if (manifest_size > bytes.size() - header_size) {
-        throw std::runtime_error(
-            "Invalid .cypk file: manifest too short"
-        );
-    }
-
-    
 }
 
-}
+} // namespace ceng
 
