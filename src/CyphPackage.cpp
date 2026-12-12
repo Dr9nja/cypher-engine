@@ -53,6 +53,21 @@ std::uint64_t read_unsigned(const nlohmann::json& value, const char* field) {
     return value.get<std::uint64_t>();
 
 }
+
+} // namespace 
+
+CyphPackage read_cypk_package(const std::string& filepath) {
+    auto bytes = read_file_bytes(filepath);
+
+    if (bytes.size() < header_size) {
+        throw std::runtime_error("Invalid .cypk file: too small header")
+    }
+    // hardcoded .cypk file extension, yeah
+    if (bytes[0] != 'C' || bytes[1] != 'Y' || bytes[2] != 'P' || bytes[3] != 'K') {
+        throw std::runtime_error(
+            "Invalid .cypk file: wrong magic");
+    }
 }
+
 }
 
