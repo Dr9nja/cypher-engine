@@ -127,7 +127,31 @@ CyphPackage read_cypk_package(const std::string& filepath) {
                 "Invalid .cypk manifest: each asset must be an object."
             );
         }
+        CyphAsset asset;
+
+        asset.path = entry.at("path").get<std::string>();
+        asset.type = entry.at("type").get<std::string>();
+        asset.offset = read_unsigned(entry.at("offset"), "offset");
+        asset.size = read_unsigned(entry.at("size"), "size");
+
+        if (asset.path.empty()){
+            throw std::runtime_error(
+                "Invalid .cypk manifest: asset path cannot be empty."
+            );
+        }
+
+        if (asset.offset > payload_size || 
+            asset.size > payload_size - asset.offset) {
+                throw std::runtime_error(
+                    "Invalid .cypk manifest: asset range is outside the payload"
+            );
+        }
+
+        package.assets.push_back(std::move(asset));
     }
+    
+
+    
 
 }
 
