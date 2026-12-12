@@ -156,6 +156,30 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     return package;
 }
 
+std::vector<std::uint8_t> read_cypk_asset(
+    const CyphPackage& package,
+    const CyphAsset& asset
+){
+    if (asset.offset > package.payload_size || 
+        asset.size > package.payload_size - asset.offset ||
+        package.payload_offset > package.file_bytes.size()){
+        throw std::runtime_error("Asset is outside the package payload");
+    } 
+
+    const auto start = package.payload_offset + asset.offset;
+    const auto end = start + asset.size;
+
+    if (end > package.file_bytes.size()){
+        throw std::runtime_error(
+            "Asset range is outside the package file"
+        );
+    }
+    
+    return{
+        package.file_bytes.begin() + static_cast<std::ptrdiff_t>(start),
+        package.file_bytes.begin() + static_cast<std::ptrdiff_t>(end)
+    };
+}
 
 } // namespace ceng
 
