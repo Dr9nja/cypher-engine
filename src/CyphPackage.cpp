@@ -111,6 +111,24 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     }
     package.build_number = static_cast<std::uint32_t>(build_number);
 
+    //assets
+    const auto& assets = manifest.at("assets");
+    if (!assets.is_array()) {
+        throw std::runtime_error(
+            "Invalid .cypk manifest: 'assets' must be an array"
+        );
+    }
+
+    const auto payload_size = bytes.size() - payload_offset;
+
+    for (const auto& entry : assets){
+        if (!entry.is_object()){
+            throw std::runtime_error(
+                "Invalid .cypk manifest: each asset must be an object."
+            );
+        }
+    }
+
 }
 
 } // namespace ceng
