@@ -91,6 +91,21 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     if (!manifest.is_object()) {
         throw std::runtime_error("Invalid .cypk manifest: root must be an object");
     }
+
+    CyphPackage package{};
+    package.name = manifest.at("name").get<std::string>();
+    package.engine_version = 
+        manifest.at("engine_version").get<std::string>();
+
+    const auto build_number = read_unsigned(
+        manifest.at("build_number"),
+        "build_number"
+    );
+    if (build_number > std::numeric_limits<std::uint32_t>(build_number)){
+        throw std::runtime_error(
+            "Invalid .cypk manifest: build number too big."
+        )
+    }
 }
 
 }
