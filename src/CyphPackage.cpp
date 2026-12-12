@@ -33,6 +33,24 @@ std::uint32_t read_u32_le(
             (static_cast<std::uint32_t>(bytes[offset + 2]) << 16) |
             (static_cast<std::uint32_t>(bytes[offset + 3]) << 24);
 }
+
+std::uint64_t read_unsigned(const nlohmann::json& value, const char* field) {
+    if (!value.is_number_integer()) {
+        throw std::runtime_error(
+            std::string("Invalid .cypk manifest: '") + field + 
+            "' must be an unsigned integer!"
+        );
+    }
+    if (!value.is_number_unsigned() && value.get<std::int64_t>() < 0){
+        throw std::runtime_error(
+            std::string("Invalid .cypk manifest: '") + filed +
+            "' cannot be negative!"
+        )
+    }
+
+    return value.get<std::uint64_t>();
+
+}
 }
 }
 
