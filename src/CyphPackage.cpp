@@ -106,6 +106,14 @@ CyphPackage read_cypk_package(const std::string& filepath) {
             "Invalid .cypk manifest: build number too big."
         )
     }
+    package.build_number = static_cast<std::uint32_t>(build_number);
+
+    const auto version = read_u16_le(bytes, 4);
+    if (version != supported_version) {
+        throw std::runtime_error(
+            "Unsupported .cypk version: " + std::to_string(version)
+        );
+    }
 }
 
 }
