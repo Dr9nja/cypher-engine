@@ -29,7 +29,7 @@ struct CyphPackage
 CyphPackage read_cyph_package(const std::string& filepath);
 std::vector<std::uint8_t> read_cyph_package(
     const CyphPackage& package,
-    const CyphPackage& asset
+    const CyphAsset& asset
 );
 
 }
