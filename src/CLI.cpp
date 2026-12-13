@@ -67,5 +67,10 @@ int run_editor() {
     return 0;
 }
 
+bool has_cypk_extension(const std::string& filepath) {
+    std::string extension = 
+        std::filesystem::path(filepath).extension().string();
+}
+
 } // namespace
 } // ceng
