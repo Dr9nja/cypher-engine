@@ -141,6 +141,8 @@ int read_command(int argc, char* argv[]) {
     return read_file(filepath, key);
 }
 
+} // namespace
+
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
         std::cout << usage;
@@ -168,5 +170,4 @@ int run_cli(int argc, char* argv[]) {
     return 1;
 }
 
-} // namespace
 } // ceng
