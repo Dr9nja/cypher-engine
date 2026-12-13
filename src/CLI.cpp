@@ -119,5 +119,27 @@ int read_file(const std::string& filepath, const std::string& key) {
     }
 }
 
+int read_command(int argc, char* argv[]) {
+    std::string filepath;
+    std::string key;
+
+    for (int index = 2; index < argc; ++index) {
+        const std::string argument = argv[index];
+
+        if (argument == "-file" && index + 1 < argc) {
+            filepath = argv[++index];
+        } else if (argument == "-key" && index + 1 < argc) {
+            key = argv[++index];
+        }
+    }
+
+    if (filepath.empty()) {
+        std::cerr << "Error! Missing -file <path>\n";
+        return 1;
+    }
+
+    return read_file(filepath, key);
+}
+
 } // namespace
 } // ceng

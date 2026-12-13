@@ -25,31 +25,6 @@ int main(int argc, char* argv[]){
         cout << "ceng v0.1.1 \n";
     }
 
-    if (command == "read") { //simple .cyph package file reader
-        string filePath;
-        string key;
-
-        for (int i = 2; i < argc; ++i){
-            string arg = argv[i];
-            if (arg == "-file" && i + 1 < argc) {
-                filePath = argv[++i];
-            }else if (arg == "-key" && i + 1 < argc) {
-                key = argv[++i];
-            }
-        }
-
-        /* error fallback
-        cerr = error stream that works even if 
-        program freezed or crashed */
-
-        if (filePath.empty()) {
-            cerr << "Error! Missing -file <path>\n";
-            return 1; // 1 to indicate error
-        }
-
-        return 0;
-    }
-
     return 0; // 0 to indicate successful execution
     
 }
