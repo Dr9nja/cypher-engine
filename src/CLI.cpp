@@ -88,6 +88,13 @@ int read_file(const std::string& filepath, const std::string& key) {
     try {
         if (has_cypk_extension(filepath)) {
             CyphPackage package = read_cypk_package(filepath);
+
+            std::cout << "Opened package: " << filepath << "\n";
+            std::cout << "Name: " << package.name << "\n";
+            std::cout << "Engine version" << package.engine_version << "\n";
+            std::cout << "Build number " << package.build_number << "\n";
+            std::cout << "Assets: " << package.assets.size() << "\n";
+            
         }else{
 
         }
