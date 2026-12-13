@@ -152,7 +152,7 @@ int run_cli(int argc, char* argv[]) {
     const std::string command = argv[1];
 
     if (command == "--version" || command == "-v") {
-        std::cout << usage << "\n";
+        std::cout << ceng::second_line(ceng::usage) << "\n";
         return 0;
     }
 
@@ -166,7 +166,7 @@ int run_cli(int argc, char* argv[]) {
 
     std::cerr << "Error! Unknown command: " 
               << command << "\n";
-    std::cout << ceng::second_line(ceng::usage) << "\n";
+    std::cout << usage << "\n";
     return 1;
 }
 
