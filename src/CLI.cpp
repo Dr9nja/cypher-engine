@@ -70,7 +70,21 @@ int run_editor() {
 bool has_cypk_extension(const std::string& filepath) {
     std::string extension = 
         std::filesystem::path(filepath).extension().string();
+
+    std::transform(
+        extension.begin(),
+        extension.end(),
+        extension.begin(),
+        //use lambda expression  
+        [](unsigned char character) {
+            return static_cast<char>(std::tolower(character));
+        }
+    );
+
+    return extension == ".cypk";
 }
+
+
 
 } // namespace
 } // ceng
