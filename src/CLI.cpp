@@ -164,7 +164,7 @@ int run_cli(int argc, char* argv[]) {
 
     std::cerr << "Error! Unknown command: " 
               << command << "\n";
-    std::cout << usage;
+    std::cout << ceng::second_line(ceng::usage) << "\n";
     return 1;
 }
 

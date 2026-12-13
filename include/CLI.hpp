@@ -16,6 +16,15 @@ inline std::string_view second_line(std::string_view text) {
     if (first_newline == std::string_view::npos) {
         return text;
     }
+
+    text.remove_prefix(first_newline + 1);
+
+    const std::size_t second_line = text.find('\n');
+    return text.substr (
+        0, second_line == std::string_view::npos
+            ? text.size()
+            : second_line
+    );
 }
 
 int run_cli(int argc, char* argv[]);
