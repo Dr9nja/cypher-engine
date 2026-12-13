@@ -153,6 +153,19 @@ int run_cli(int argc, char* argv[]) {
         std::cout << usage << "\n";
         return 0;
     }
+
+    if (command == "studio") {
+        return run_editor();
+    }
+
+    if (command == "read") {
+        return read_command(argc, argv);
+    }
+
+    std::cerr << "Error! Unknown command: " 
+              << command << "\n";
+    std::cout << usage;
+    return 1;
 }
 
 } // namespace
