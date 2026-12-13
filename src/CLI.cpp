@@ -141,5 +141,19 @@ int read_command(int argc, char* argv[]) {
     return read_file(filepath, key);
 }
 
+int run_cli(int argc, char* argv[]) {
+    if (argc < 2) {
+        std::cout << usage;
+        return 0;
+    }
+
+    const std::string command = argv[1];
+
+    if (command == "--version" || command == "-v") {
+        std::cout << usage << "\n";
+        return 0;
+    }
+}
+
 } // namespace
 } // ceng

@@ -21,9 +21,7 @@ int main(int argc, char* argv[]){
 
     string command = argv[1];
 
-    if (command == "--version" || command == "-v") {
-        cout << "ceng v0.1.1 \n";
-    }
+    
 
     return 0; // 0 to indicate successful execution
     
