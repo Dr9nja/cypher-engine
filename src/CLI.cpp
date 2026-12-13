@@ -102,7 +102,13 @@ int read_file(const std::string& filepath, const std::string& key) {
             }
 
         }else{
+            auto bytes = read_file_bytes(filepath);
 
+            auto bytes_size = bytes.size();
+            double kilobytes = bytes_size / 1024.0;
+
+            std::cout << "Opened: " << filepath << " (" << bytes_size << " bytes) (" << std::fixed << std::setprecision(2) << kilobytes << " KiB)\n";
+            std::cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
         }
         
         return 0;

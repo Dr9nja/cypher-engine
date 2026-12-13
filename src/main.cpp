@@ -47,22 +47,7 @@ int main(int argc, char* argv[]){
             return 1; // 1 to indicate error
         }
 
-        // checks if the file exists and it can be opened
-
-        try {
-
-            auto bytes = read_file_bytes(filePath);
-
-            auto bytes_size = bytes.size();
-            double kilobytes = bytes_size / 1024.0;
-
-            cout << "Opened: " << filePath << " (" << bytes_size << " bytes) (" << fixed << setprecision(2) << kilobytes << " KiB)\n";
-            cout << "Key provided: " << (key.empty() ? "no" : "yes") << "\n";
-        }
-        catch (const exception& e) {
-            cerr << "Error! " << e.what() << "\n";
-            return 1;
-        }
+        return 0;
     }
 
     return 0; // 0 to indicate successful execution
