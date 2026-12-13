@@ -31,7 +31,7 @@ int main(int argc, char* argv[]){
             return 1;
         }
         SDL_Window* window = SDL_CreateWindow(
-            "Cypher Engine", 960, 540, SDL_WINDOW_RESIZABLE
+            "Cypher Studio", 960, 540, SDL_WINDOW_RESIZABLE
         );
         if (window == nullptr){
             cerr << "Error! SDL_CreateWindow failed: " << SDL_GetError() << "\n";
