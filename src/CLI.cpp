@@ -84,7 +84,21 @@ bool has_cypk_extension(const std::string& filepath) {
     return extension == ".cypk";
 }
 
+int read_file(const std::string& filepath, const std::string& key) {
+    try {
+        if (has_cypk_extension(filepath)) {
+            CyphPackage package = read_cypk_package(filepath);
+        }else{
 
+        }
+        
+        return 0;
+
+    } catch (const std::exception& error) {
+        std::cerr << "Error! " << error.what() << "\n";
+        return 1;
+    }
+}
 
 } // namespace
 } // ceng
