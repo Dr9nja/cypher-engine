@@ -25,57 +25,6 @@ int main(int argc, char* argv[]){
         cout << "ceng v0.1.1 \n";
     }
 
-    if (command == "run") {
-        if (!SDL_Init(SDL_INIT_VIDEO)){
-            cerr << "Error! SDL_Init failed: " << SDL_GetError() << "\n";
-            return 1;
-        }
-        SDL_Window* window = SDL_CreateWindow(
-            "Cypher Studio", 960, 540, SDL_WINDOW_RESIZABLE
-        );
-        if (window == nullptr){
-            cerr << "Error! SDL_CreateWindow failed: " << SDL_GetError() << "\n";
-            SDL_Quit();
-            return 1;
-        }
-
-        SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
-        if (renderer == nullptr) {
-            cerr << "Error! SDL_CreateRenderer failed: " << SDL_GetError() << "\n";
-            SDL_DestroyWindow(window);
-            SDL_Quit();
-            return 1;
-        }
-
-        bool running = true;
-        SDL_Event event;
-
-        while (running) {
-            while (SDL_PollEvent(&event)) {
-                if (event.type == SDL_EVENT_QUIT) {
-                    running = false;
-                }
-            }
-
-            if (!SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255) ||
-                !SDL_RenderClear(renderer) ||
-                !SDL_RenderPresent(renderer)) {
-                cerr << "Error! SDL rendering failed: " << SDL_GetError() << "\n";
-                SDL_DestroyRenderer(renderer);
-                SDL_DestroyWindow(window);
-                SDL_Quit();
-                return 1;
-            }
-
-            SDL_Delay(16);
-        }
-
-        SDL_DestroyRenderer(renderer);
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-        return 0;
-    }
-
     if (command == "read") { //simple .cyph package file reader
         string filePath;
         string key;
