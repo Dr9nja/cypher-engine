@@ -94,7 +94,13 @@ int read_file(const std::string& filepath, const std::string& key) {
             std::cout << "Engine version" << package.engine_version << "\n";
             std::cout << "Build number " << package.build_number << "\n";
             std::cout << "Assets: " << package.assets.size() << "\n";
-            
+
+            for (const CyphAsset& asset : package.assets) {
+                std::cout << " " << asset.path
+                          << " (" << asset.type << ", "
+                          << asset.size << " bytes)\n";
+            }
+
         }else{
 
         }
