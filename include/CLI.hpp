@@ -10,6 +10,14 @@ inline constexpr std::string_view usage =
     "       ceng studio\n"
     "       ceng --version\n";
 
+// read second line so no need to declare version somewhere else
+inline std::string_view second_line(std::string_view text) {
+    const std::size_t first_newline = text.find('\n');
+    if (first_newline == std::string_view::npos) {
+        return text;
+    }
+}
+
 int run_cli(int argc, char* argv[]);
 
 }
