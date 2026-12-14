@@ -69,10 +69,21 @@ void show_progress(std::uint64_t downloaded, std::uint64_t total){
         std::cout << (index < filled ? "=" : " ");
     }
 
-    std::cout << "] "
-              << downloaded / 1024 << "KiB/"
-              << total / 1024 << "KiB"
-              << std::flush;
+    constexpr std::uint64_t mib = 1024 * 1024;
+
+    if (downloaded >= mib || total >= mib) {
+        std::cout << "] "
+                  << downloaded / mib << "."
+                  << (downloaded % mib) * 10 / mib << "MiB/"
+                  << total / mib << "."
+                  << (total % mib) * 10 / mib << "MiB"
+                  << std::flush;
+    } else {
+        std::cout << "] "
+                  << downloaded / 1024 << "KiB/"
+                  << total / 1024 << "KiB"
+                  << std::flush;
+    }
 }
 
 //the download progress
