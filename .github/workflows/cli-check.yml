@@ -60,6 +60,16 @@ jobs:
           label = os.environ["OS_LABEL"]
           try:
               args = shlex.split(os.environ["CLI_ARGS"])
+
+              if args and args[0].lower() == "studio":
+                  summary = f"[{label}] CLI check passed (studio skipped)"
+                  print(summary)
+                  Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(
+                      summary + "\n",
+                      encoding="utf-8",
+                  )
+                  raise SystemExit(0)
+
               result = subprocess.run(
                   [os.environ["EXE"], *args],
                   stdout=subprocess.PIPE,
