@@ -156,13 +156,14 @@ std::string executable_asset_name() {
 
 std::string executable_path() {
 #ifdef _WIN32
-    char buffer[MAX_PATH]{};
-    const DWORD length = 
-        GetModuleFileNameA(nullptr, buffer, sizeof(buffer));
-    if (lenght == 0 || lenght >= sizeof(buffer)) {
+    wchar_t buffer[MAX_PATH]{};
+    const DWORD length =
+        GetModuleFileNameW(nullptr, buffer, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH) {
         throw std::runtime_error("Cannot locate the executable");
     }
-    return std::string(buffer, length);
+    const std::wstring wide(buffer, length);
+    return std::filesystem::path(wide).string();
 #elif defined(__APPLE__)
     std::uint32_t size = 0;
     _NSGetExecutablePath(nullptr, &size);
