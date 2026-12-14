@@ -188,6 +188,16 @@ DownloadProgress download_file(
     const std::string& url,
     const std::filesystem::path& destination
 ) {
+    CURL* curl = curl_easy_init();
+    if (!curl) {throw std::runtime_error("Cannot initialize libcurl");}
+
+    std::ofstream output(destination, std::ios::binary | std::ios::trunc);
+
+    if (!output) {
+        curl_easy_cleanup(curl);
+        throw std::runtime_error("Cannot create temp file: " + destination.string());
+    }
+
     
 }
 
