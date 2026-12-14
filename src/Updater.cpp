@@ -97,6 +97,11 @@ std::string get_url(const std::string& url) {
     CURL* curl = curl_easy_init();
     if (!curl) {throw std::runtime_error("Cannot initialize libcurl");}
 
+    std::string response;
+    curl_slist* headers = nullptr;
+
+    headers = curl_slist_append(headers, "Accept: application/vnd.github+json");
+    headers = curl_slist_append(headers, "User-Agent: cypher-engine-updater");
     
 }
 
