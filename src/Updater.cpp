@@ -1,4 +1,4 @@
-//#ifndef CENG_CI_BUILD
+#ifndef CENG_CI_BUILD
 
 #include "Updater.hpp"
 
@@ -159,7 +159,7 @@ std::string executable_path() {
     char buffer[MAX_PATH]{};
     const DWORD length = 
         GetModuleFileNameA(nullptr, buffer, sizeof(buffer));
-    if (lenght == 0 || lenght >= sizeof(buffer)) {
+    if (length == 0 || length >= sizeof(buffer)) {
         throw std::runtime_error("Cannot locate the executable");
     }
     return std::string(buffer, length);
@@ -179,7 +179,7 @@ std::string executable_path() {
     if (length <= 0) {
         throw std::runtime_error("Cannot locate the executable");
     }
-    buffer[length] = '\0'
+    buffer[length] = '\0';
     return std::filesystem::canonical(buffer).string();
 #endif
 }
@@ -241,35 +241,35 @@ bool install_download(
     const std::filesystem::path& executable
 ) {
 #ifdef _WIN32 
-    const std::filesystem::path old_executable = 
-        executable.string() + L".old"; //workaround with the fact that Windows cannot replace files that are executed now
+    std::filesystem::path old_executable = executable;
+    old_executable += L".old";
     
     std::error_code ignored;
     std::filesystem::remove(old_executable, ignored);
 
-    if (!MoveFileExA(
-            executable.string().c_str(),
-            old_executable.string().c_str(),
+    if (!MoveFileExW(
+            executable.c_str(),
+            old_executable.c_str(),
             MOVEFILE_REPLACE_EXISTING
         )){
         return false;
     }
 
-    if (!MoveFileExA(
-            downloaded.string().c_str(),
-            executable.string().c_str(),
+    if (!MoveFileExW(
+            downloaded.c_str(),
+            executable.c_str(),
             MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH
         )) {
-        MoveFileExA(
-            old_executable.string().c_str(),
-            executable.string().c_str(),
+        MoveFileExW(
+            old_executable.c_str(),
+            executable.c_str(),
             MOVEFILE_REPLACE_EXISTING
         );
         return false;
     }
 
-    MoveFileExA(
-        old_executable.string().c_str(),
+    MoveFileExW(
+        old_executable.c_str(),
         nullptr,
         MOVEFILE_DELAY_UNTIL_REBOOT
     );
@@ -340,7 +340,7 @@ int update_ceng() {
                   << "KiB)\n";
 
 #ifdef _WIN32 
-        std::cout << "Restart ceng to use new version."
+        std::cout << "Restart ceng to use new version.\n";
 #endif
         return 0;
     } catch (const std::exception& error) {
