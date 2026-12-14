@@ -198,7 +198,20 @@ DownloadProgress download_file(
         throw std::runtime_error("Cannot create temp file: " + destination.string());
     }
 
-    
+    curl_slist* headers = nullptr;
+    headers = curl_slist_append(headers, "Accept: application/octet-stream");
+    headers = curl_slist_append(headers, "User-Agent: cypher-engine-updater");
+
+    DownloadProgress progress;
+    curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+    curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_file);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &output);
+    curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 0L);
+    curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, curl_progress);
+    curl_easy_setopt(curl, CURLOPT_XFERINFODATA, &progress);
+    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 0L);
 }
 
 } // namespace
