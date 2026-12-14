@@ -171,6 +171,16 @@ std::string executable_path() {
         throw std::runtime_error("Cannot locate the executable");
     }
     return std::filesystem::canonical(buffer.data()).string();
+#else
+    char buffer[4096]{};
+    //ssize_t signed, meaning supports negative numbs
+    const ssize_t length = 
+        readlink("/proc/self/exe", buffer, sizeof(buffer) - 1);
+    if (length <= 0) {
+        throw std::runtime_error("Cannot locate the executable");
+    }
+    buffer[length] = '\0'
+    return std::filesystem::canonical(buffer).string();
 #endif
 }
 
