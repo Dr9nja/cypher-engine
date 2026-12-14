@@ -93,6 +93,13 @@ int curl_progress(
     return 0;
 }
 
+std::string get_url(const std::string& url) {
+    CURL* curl = curl_easy_init();
+    if (!curl) {throw std::runtime_error("Cannot initialize libcurl");}
+
+    
+}
+
 } // namespace
 
 int update_ceng() {
