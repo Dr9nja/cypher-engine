@@ -73,6 +73,18 @@ void show_progress(std::uint64_t downloaded, std::uint64_t total){
               << std::flush;
 }
 
+//the download progress
+int curl_progress(
+    void* destination,
+    curl_off_t,
+    curl_off_t total,
+    curl_off_t donwloaded,
+    curl_off_t
+){
+    auto* progress = static_cast<DownloadProgress*>(destination);
+
+}
+
 } // namespace
 
 int update_ceng() {
