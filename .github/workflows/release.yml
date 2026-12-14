@@ -1,0 +1,198 @@
+name: Create release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  metadata:
+    name: Read release metadata
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+      channel: ${{ steps.metadata.outputs.channel }}
+      name: ${{ steps.metadata.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derive release metadata
+        id: metadata
+        shell: bash
+        run: |
+          cmake_version="$(
+            sed -n 's/^project([^)]*VERSION \([^ ]*\).*/\1/p' CMakeLists.txt
+          )"
+          cmake_channel="$(
+            sed -n 's/^set(CENG_RELEASE_CHANNEL "\([^"]*\)".*/\1/p' CMakeLists.txt
+          )"
+
+          tag="${GITHUB_REF_NAME}"
+          if [[ "$tag" != v* ]]; then
+            echo "Tag must start with v" >&2
+            exit 1
+          fi
+
+          tag_version="${tag#v}"
+          tag_channel="stable"
+
+          if [[ "$tag_version" == *-* ]]; then
+            tag_channel="${tag_version#*-}"
+            tag_version="${tag_version%%-*}"
+          fi
+
+          if [[ "$tag_version" != "$cmake_version" ]]; then
+            echo "Tag version $tag_version does not match CMake version $cmake_version" >&2
+            exit 1
+          fi
+
+          if [[ "$tag_channel" != "$cmake_channel" ]]; then
+            echo "Tag channel $tag_channel does not match CMake channel $cmake_channel" >&2
+            exit 1
+          fi
+
+          case "$tag_channel" in
+            nightly|alpha|beta|rc|stable) ;;
+            *)
+              echo "Unsupported release channel: $tag_channel" >&2
+              exit 1
+              ;;
+          esac
+
+          echo "version=$tag_version" >> "$GITHUB_OUTPUT"
+          echo "channel=$tag_channel" >> "$GITHUB_OUTPUT"
+          echo "name=ceng-$tag_version-$tag_channel" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.asset }}
+    needs: metadata
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: amd64
+            asset: ceng-linux-amd64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+            asset: ceng-linux-arm64
+          - os: macos-15-intel
+            arch: amd64
+            asset: ceng-macos-amd64
+          - os: macos-15
+            arch: arm64
+            asset: ceng-macos-arm64
+          - os: windows-latest
+            arch: amd64
+            asset: ceng-windows-amd64.exe
+          - os: windows-11-arm
+            arch: arm64
+            asset: ceng-windows-arm64.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libx11-dev libgl1-mesa-dev
+
+      - name: Configure
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            cmake_arch="${{ matrix.arch }}"
+            if [[ "$cmake_arch" == "amd64" ]]; then
+              cmake_arch="x64"
+            elif [[ "$cmake_arch" == "arm64" ]]; then
+              cmake_arch="ARM64"
+            fi
+
+            cmake -S . -B build \
+              -A "$cmake_arch" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCENG_RELEASE_CHANNEL="${{ needs.metadata.outputs.channel }}" \
+              -DCENG_CI_BUILD=OFF
+          elif [[ "$RUNNER_OS" == "macOS" ]]; then
+            cmake -S . -B build \
+              -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch == 'amd64' && 'x86_64' || 'arm64' }}" \
+              -DCENG_RELEASE_CHANNEL="${{ needs.metadata.outputs.channel }}" \
+              -DCENG_CI_BUILD=OFF
+          else
+            cmake -S . -B build \
+              -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCENG_RELEASE_CHANNEL="${{ needs.metadata.outputs.channel }}" \
+              -DCENG_CI_BUILD=OFF
+          fi
+
+      - name: Build
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            cmake --build build --config Release --parallel
+          else
+            cmake --build build --parallel
+          fi
+
+      - name: Copy release asset
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            cp build/Release/ceng.exe "${{ matrix.asset }}"
+          else
+            cp build/ceng "${{ matrix.asset }}"
+          fi
+
+      - name: Generate SHA-256 checksum
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            sha256sum "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"
+          else
+            shasum -a 256 "${{ matrix.asset }}" > "${{ matrix.asset }}.sha256"
+          fi
+
+      - name: Upload release asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            ${{ matrix.asset }}
+            ${{ matrix.asset }}.sha256
+          if-no-files-found: error
+
+  release:
+    name: Publish ${{ needs.metadata.outputs.name }}
+    needs:
+      - metadata
+      - build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ceng-*
+          path: assets
+          merge-multiple: true
+
+      - name: Show release files
+        run: find assets -maxdepth 1 -type f -printf '%f\n' | sort
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ needs.metadata.outputs.name }}
+          tag_name: ${{ github.ref_name }}
+          prerelease: ${{ needs.metadata.outputs.channel != 'stable' }}
+          generate_release_notes: true
+          files: |
+            assets/*
