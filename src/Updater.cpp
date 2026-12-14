@@ -82,7 +82,15 @@ int curl_progress(
     curl_off_t
 ){
     auto* progress = static_cast<DownloadProgress*>(destination);
+    //go to the pointer object and check it
+    progress->downloaded = 
+        donwloaded > 0 ? static_cast<std::uint64_t>(donwloaded) : 0;
+    progress->total = 
+        total > 0 ? static_cast<std::uint64_t>(total) : 0;
 
+    show_progress(progress->downloaded, progress->total);
+    
+    return 0;
 }
 
 } // namespace
