@@ -254,6 +254,21 @@ bool install_download(
         )){
         return false;
     }
+
+    if (!MoveFileExA(
+            downloaded.string().c_str(),
+            executable.string().c_str(),
+            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH
+        )) {
+        MoveFileExA(
+            old_executable.string().c_str(),
+            executable.string().c_str(),
+            MOVEFILE_REPLACE_EXISTING
+        );
+        return false;
+    }
+
+    MoveFileExA()
 }
 
 } // namespace
