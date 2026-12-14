@@ -130,6 +130,19 @@ std::string get_url(const std::string& url) {
     return response;
 }
 
+//get which asset should updater pick
+
+std::string executable_asset_name() {
+#if defined(_WIN32)
+#if defined(_M_ARM64)
+    return "ceng-windows-arm64.exe";
+#else
+    return "ceng-windows-amd64.exe";
+#endif
+
+#endif
+}
+
 } // namespace
 
 int update_ceng() {
