@@ -327,7 +327,23 @@ int update_ceng() {
         const std::filesystem::path downloaded = executable.string() + ".download";
 
         std::cout << "Updating " << latest_version << "... \n";
-    }
+
+        const DownloadProgress progress = download_file(download_url, downloaded);
+
+        if (!install_download(downloaded, executable)) {
+            throw std::runtime_error("Could not replace the running executable");
+        }
+
+        std::cout << "Updated to " << latest_version;
+        std::cout << " (" << progress.downloaded / 1024
+                  << "KiB/" << progress.total / 1024
+                  << "KiB)\n";
+
+#ifdef _WIN32 
+        std::cout << "Restart ceng to use new version."
+#endif
+        return 0;
+    } 
     
 }
 
