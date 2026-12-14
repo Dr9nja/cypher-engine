@@ -56,4 +56,18 @@ std::size_t write_file(
     output->write(data, static_cast<std::streamsize>(bytes));
     return output -> good() ? bytes : 0;
 }
+
+void show_progress(std::uint64_t downloaded, std::uint64_t total){
+    constexpr std::size_t width = 40;
+    const std::size_t filled = total == 0 ? 0 :
+        static_cast<std::size_t>(downloaded * width / total);
+    
+    std::cout << "\rUpdating... [";
+    for (std::size_t index = 0; index < width; ++index) {
+        std::cout << (index < filled ? "=" : " ");
+    }
 }
+
+} // namespace ceng
+
+#endif
