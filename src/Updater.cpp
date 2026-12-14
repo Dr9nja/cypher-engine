@@ -317,8 +317,7 @@ std::string release_channel(const std::string& version) {
     return "stable";
 }
 
-bool is_allowed_update(const std::string& installed_channel,
-                       const std::string& latest_channel) {
+bool is_allowed_update(const std::string& installed_channel, const std::string& latest_channel) {
     const int installed_rank = release_channel_rank(installed_channel);
     const int latest_rank = release_channel_rank(latest_channel);
     return installed_rank >= 0 &&
