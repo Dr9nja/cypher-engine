@@ -184,6 +184,13 @@ std::string executable_path() {
 #endif
 }
 
+DownloadProgress download_file(
+    const std::string& url,
+    const std::filesystem::path& destination
+) {
+    
+}
+
 } // namespace
 
 int update_ceng() {
