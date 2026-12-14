@@ -2,10 +2,20 @@
 
 #include <string_view>
 
+#ifdef _WIN32
+#define CENG_PLATFORM "Windows"
+#elif defined(__APPLE__)
+#define CENG_PLATFORM "macOS"
+#elif defined(__linux__)
+#define CENG_PLATFORM "Linux"
+#else
+#define CENG_PLATFORM "Unknown"
+#endif
+
 namespace ceng {
 inline constexpr std::string_view usage =
     "Cypher Engine CLI\n"
-    "ceng v0.1.2.1\n"
+    "ceng v0.1.3\n"
     "Usage: \n\n"
     "ceng read -file <path> [-key <hex>] \n"
     "ceng studio\n"
