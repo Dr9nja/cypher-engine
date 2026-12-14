@@ -163,9 +163,14 @@ std::string executable_path() {
         throw std::runtime_error("Cannot locate the executable");
     }
     return std::string(buffer, length);
-
-
-
+#elif defined(__APPLE__)
+    std::uint32_t size = 0;
+    _NSGetExecutablePath(nullptr, &size);
+    std::vector<char> buffer(size);
+    if (_NSGetExecutablePath(buffer.data(), &size) != 0){
+        throw std::runtime_error("Cannot locate the executable");
+    }
+    return std::filesystem::canonical(buffer.data()).string();
 #endif
 }
 
