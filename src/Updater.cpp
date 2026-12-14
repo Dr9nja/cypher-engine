@@ -318,6 +318,15 @@ int update_ceng() {
                 download_url = asset.at("browser_download_url").get<std::string>(); break;
             } 
         }
+
+        if (download_url.empty()) {
+            throw std::runtime_error("Release does not contain asset " + wanted_asset);
+        }
+
+        const std::filesystem::path executable = executable_path();
+        const std::filesystem::path downloaded = executable.string() + ".download";
+
+        std::cout << "Updating " << latest_version << "... \n";
     }
     
 }
