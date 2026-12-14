@@ -21,6 +21,9 @@ FetchContent_Declare(
 )
 
 if(NOT CENG_CI_BUILD)
+	set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as a shared library" FORCE)
+	set(SDL_STATIC ON CACHE BOOL "Build SDL3 as a static library" FORCE)
+
 	FetchContent_Declare(
 		SDL3
 		GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
@@ -71,7 +74,7 @@ target_compile_definitions(ceng PRIVATE
 
 if(NOT CENG_CI_BUILD)
     target_link_libraries(ceng PRIVATE
-		SDL3::SDL3
+		SDL3::SDL3-static
 		CURL::libcurl
 	)
 else()
