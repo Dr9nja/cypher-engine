@@ -298,7 +298,10 @@ std::string normalize_version(const std::string& version) {
 } // namespace
 
 int update_ceng() {
-    
+    try {
+        const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
+        const std::string latest_version = release.at("tag_name").get<std::string>();
+    }
     return 0;
 }
 
