@@ -118,7 +118,16 @@ std::string get_url(const std::string& url) {
     curl_slist_free_all(headers);
     curl_easy_cleanup(curl);
 
-    
+    if (result != CURLE_OK) {
+        throw std:: runtime_error(curl_easy_strerror(result));
+    }
+    if (status < 200 || status >= 300) {
+        throw std::runtime_error(
+            "GitHub API returned HTTP status " + std::to_string(status)
+        );
+    }
+
+    return response;
 }
 
 } // namespace
