@@ -45,5 +45,15 @@ std::size_t write_string(
     return bytes;
 }
 
+std::size_t write_file(
+    char* data,
+    std::size_t size,
+    std::size_t count,
+    void* destination
+) {
+    const std::size_t bytes = size * count;
+    auto* output = static_cast<std::ofstream*>(destination);
+    output->write(data, static_cast<std::streamsize>(bytes));
+    return output -> good() ? bytes : 0;
 }
 }
