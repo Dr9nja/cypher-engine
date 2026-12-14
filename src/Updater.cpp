@@ -343,10 +343,21 @@ int update_ceng() {
         std::cout << "Restart ceng to use new version."
 #endif
         return 0;
-    } 
+    } catch (const std::exception& error) {
+        std::cerr << "Error! " << error.what() << "\n";
+        return 1;
+    }
     
 }
 
 } // namespace ceng
 
-//#endif
+#else // if its vitualized
+
+namespace ceng {
+    
+    int update_ceng(){
+        return 0;
+    }
+}
+#endif
