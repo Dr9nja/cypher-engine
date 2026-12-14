@@ -58,6 +58,7 @@ add_executable(ceng
 	src/CLI.cpp
 	src/ReadFile.cpp
 	src/CyphPackage.cpp
+	src/Updater.cpp
 )
 
 # dependencies usage
