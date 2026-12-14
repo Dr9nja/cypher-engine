@@ -1,4 +1,4 @@
-//#ifndef CENG_CI_BUILD
+#ifndef CENG_CI_BUILD
 
 #include "Updater.hpp"
 
@@ -357,6 +357,7 @@ int update_ceng() {
 namespace ceng {
     
     int update_ceng(){
+        std::cerr << "Updates are unavailable in CI builds\n";
         return 0;
     }
 }
