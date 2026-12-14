@@ -1,4 +1,4 @@
-#ifndef CENG_CI_BUILD
+//#ifndef CENG_CI_BUILD
 
 #include "Updater.hpp"
 
@@ -73,6 +73,12 @@ void show_progress(std::uint64_t downloaded, std::uint64_t total){
               << std::flush;
 }
 
+} // namespace
+
+int update_ceng() {
+    return 0;
+}
+
 } // namespace ceng
 
-#endif
+//#endif
