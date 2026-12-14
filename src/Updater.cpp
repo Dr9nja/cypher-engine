@@ -301,8 +301,25 @@ int update_ceng() {
     try {
         const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
         const std::string latest_version = release.at("tag_name").get<std::string>();
+
+#ifdef CENG_VERSION
+        
+        if (normalize_version(latest_version) == CENG_VERSION) {
+            std::cout << "Version " << CENG_VERSION << " is up to date! \n";
+            return 0;
+        }
+#endif
+
+        const std::string wanted_asset = executable_asset_name();
+
+        std::string download_url;
+        for(const auto& asset : release.at("assets")) {
+            if (asset.at("name").get<std::string>() == wanted_asset) {
+                download_url = asset.at("browser_download_url").get<std::string>(); break;
+            } 
+        }
     }
-    return 0;
+    
 }
 
 } // namespace ceng
