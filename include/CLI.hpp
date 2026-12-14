@@ -33,9 +33,14 @@ inline constexpr std::string_view logo =
     "\n";
 
 namespace ceng {
+
+#ifndef CENG_RELEASE_CHANNEL
+#define CENG_RELEASE_CHANNEL "stable"
+#endif
+
 inline constexpr std::string_view usage =
     "Cypher Engine CLI\n"
-    "ceng v0.1.3 (" CENG_PLATFORM ")\n"
+    "ceng v" CENG_VERSION "-" CENG_RELEASE_CHANNEL " (" CENG_PLATFORM ")\n"
     "Usage examples: \n"
     "ceng read -file <path> [-key <hex>] \n"
     "ceng studio\n"
