@@ -78,15 +78,15 @@ void show_progress(std::uint64_t downloaded, std::uint64_t total){
 //the download progress
 int curl_progress(
     void* destination,
-    curl_off_t,
     curl_off_t total,
-    curl_off_t donwloaded,
+    curl_off_t downloaded,
+    curl_off_t,
     curl_off_t
 ){
     auto* progress = static_cast<DownloadProgress*>(destination);
     //go to the pointer object and check it
     progress->downloaded = 
-        donwloaded > 0 ? static_cast<std::uint64_t>(donwloaded) : 0;
+        downloaded > 0 ? static_cast<std::uint64_t>(downloaded) : 0;
     progress->total = 
         total > 0 ? static_cast<std::uint64_t>(total) : 0;
 
