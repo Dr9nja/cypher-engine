@@ -154,6 +154,21 @@ std::string executable_asset_name() {
 #endif
 }
 
+std::string executable_path() {
+#ifdef _WIN32
+    char buffer[MAX_PATH]{};
+    const DWORD length = 
+        GetModuleFileNameA(nullptr, buffer, sizeof(buffer));
+    if (lenght == 0 || lenght >= sizeof(buffer)) {
+        throw std::runtime_error("Cannot locate the executable");
+    }
+    return std::string(buffer, length);
+
+
+
+#endif
+}
+
 } // namespace
 
 int update_ceng() {
