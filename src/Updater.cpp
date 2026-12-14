@@ -66,6 +66,11 @@ void show_progress(std::uint64_t downloaded, std::uint64_t total){
     for (std::size_t index = 0; index < width; ++index) {
         std::cout << (index < filled ? "=" : " ");
     }
+
+    std::cout << "] "
+              << downloaded / 1024 << "KiB/"
+              << total / 1024 << "KiB"
+              << std::flush;
 }
 
 } // namespace ceng
