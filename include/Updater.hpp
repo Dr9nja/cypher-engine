@@ -2,5 +2,5 @@
 #include <string>
 
 namespace ceng {
-    int update_ceng();
+    [[nodiscard]] int update_ceng();
 }
