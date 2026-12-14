@@ -1,3 +1,5 @@
+#include <iostream>
+
 #ifndef CENG_CI_BUILD
 
 #include "Updater.hpp"
@@ -180,7 +182,7 @@ std::string executable_path() {
     if (length <= 0) {
         throw std::runtime_error("Cannot locate the executable");
     }
-    buffer[length] = '\0'
+    buffer[length] = '\0';
     return std::filesystem::canonical(buffer).string();
 #endif
 }
@@ -242,35 +244,35 @@ bool install_download(
     const std::filesystem::path& executable
 ) {
 #ifdef _WIN32 
-    const std::filesystem::path old_executable = 
-        executable.string() + L".old"; //workaround with the fact that Windows cannot replace files that are executed now
+    std::filesystem::path old_executable = executable;
+    old_executable += L".old";
     
     std::error_code ignored;
     std::filesystem::remove(old_executable, ignored);
 
-    if (!MoveFileExA(
-            executable.string().c_str(),
-            old_executable.string().c_str(),
+    if (!MoveFileExW(
+            executable.c_str(),
+            old_executable.c_str(),
             MOVEFILE_REPLACE_EXISTING
         )){
         return false;
     }
 
-    if (!MoveFileExA(
-            downloaded.string().c_str(),
-            executable.string().c_str(),
+    if (!MoveFileExW(
+            downloaded.c_str(),
+            executable.c_str(),
             MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH
         )) {
-        MoveFileExA(
-            old_executable.string().c_str(),
-            executable.string().c_str(),
+        MoveFileExW(
+            old_executable.c_str(),
+            executable.c_str(),
             MOVEFILE_REPLACE_EXISTING
         );
         return false;
     }
 
-    MoveFileExA(
-        old_executable.string().c_str(),
+    MoveFileExW(
+        old_executable.c_str(),
         nullptr,
         MOVEFILE_DELAY_UNTIL_REBOOT
     );
@@ -296,6 +298,34 @@ std::string normalize_version(const std::string& version) {
     return version.starts_with("v") ? version.substr(1) : version;
 }
 
+int release_channel_rank(const std::string& channel) {
+    if (channel == "nightly") return 0;
+    if (channel == "alpha") return 1;
+    if (channel == "beta") return 2;
+    if (channel == "rc") return 3;
+    if (channel == "stable") return 4;
+    return -1;
+}
+
+std::string release_channel(const std::string& version) {
+    for (const char* channel :
+         {"nightly", "alpha", "beta", "rc", "stable"}) {
+        if (version.find(channel) != std::string::npos) {
+            return channel;
+        }
+    }
+    return "stable";
+}
+
+bool is_allowed_update(const std::string& installed_channel,
+                       const std::string& latest_channel) {
+    const int installed_rank = release_channel_rank(installed_channel);
+    const int latest_rank = release_channel_rank(latest_channel);
+    return installed_rank >= 0 &&
+           latest_rank >= 0 &&
+           latest_rank >= installed_rank;
+}
+
 } // namespace
 
 int update_ceng() {
@@ -304,9 +334,22 @@ int update_ceng() {
         const std::string latest_version = release.at("tag_name").get<std::string>();
 
 #ifdef CENG_VERSION
-        
         if (normalize_version(latest_version) == CENG_VERSION) {
             std::cout << "Version " << CENG_VERSION << " is up to date! \n";
+            return 0;
+        }
+#endif
+
+        const std::string latest_channel =
+            release_channel(latest_version);
+
+#ifdef CENG_RELEASE_CHANNEL
+        if (!is_allowed_update(CENG_RELEASE_CHANNEL, latest_channel)) {
+            std::cout << "Update blocked: "
+                      << CENG_RELEASE_CHANNEL
+                      << " channel does not accept "
+                      << latest_channel
+                      << " releases\n";
             return 0;
         }
 #endif
@@ -331,6 +374,10 @@ int update_ceng() {
 
         const DownloadProgress progress = download_file(download_url, downloaded);
 
+        if (std::filesystem::file_size(downloaded) == 0) {
+            throw std::runtime_error("Downloaded executable is empty");
+        }
+
         if (!install_download(downloaded, executable)) {
             throw std::runtime_error("Could not replace the running executable");
         }
@@ -341,7 +388,7 @@ int update_ceng() {
                   << "KiB)\n";
 
 #ifdef _WIN32 
-        std::cout << "Restart ceng to use new version."
+        std::cout << "Restart ceng to use new version.\n";
 #endif
         return 0;
     } catch (const std::exception& error) {
