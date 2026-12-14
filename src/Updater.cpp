@@ -238,7 +238,7 @@ DownloadProgress download_file(
 
 bool install_download(
     const std::filesystem::path& downloaded,
-    const std::filesystem::path& executable,
+    const std::filesystem::path& executable
 ) {
 #ifdef _WIN32 
     const std::filesystem::path old_executable = 
@@ -291,10 +291,14 @@ bool install_download(
     return !error;
 #endif
 }
+std::string normalize_version(const std::string& version) {
+    return version.starts_with("v") ? version.substr(1) : version;
+}
 
 } // namespace
 
 int update_ceng() {
+    
     return 0;
 }
 
