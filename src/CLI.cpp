@@ -3,7 +3,9 @@
 #include "CyphPackage.hpp"
 #include "ReadFile.hpp"
 
+#ifndef CENG_CI_BUILD
 #include <SDL3/SDL.h>
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -16,6 +18,7 @@
 namespace ceng {
 namespace {
 
+#ifndef CENG_CI_BUILD
 int run_editor() {
     if (!SDL_Init(SDL_INIT_VIDEO)){
             std::cerr << "Error! SDL_Init failed: " << SDL_GetError() << "\n";
@@ -66,6 +69,7 @@ int run_editor() {
     SDL_Quit();
     return 0;
 }
+#endif
 
 bool has_cypk_extension(const std::string& filepath) {
     std::string extension = 

@@ -44,15 +44,17 @@ add_executable(ceng
 
 # dependencies usage
 
-target_link_libraries(ceng PRIVATE 
-		nlohmann_json::nlohmann_json
-		SDL3::SDL3)
-
-# ------------------
-
-if(CENG_CI_BUILD)
+if(NOT CENG_CI_BUILD)
+    target_link_libraries(ceng PRIVATE SDL3::SDL3)
+else()
     target_compile_definitions(ceng PRIVATE CENG_CI_BUILD=1)
 endif()
+
+target_link_libraries(ceng PRIVATE 
+		nlohmann_json::nlohmann_json
+		)
+
+# ------------------
 
 if(MSVC)
 	target_compile_options(ceng PRIVATE /W4)
