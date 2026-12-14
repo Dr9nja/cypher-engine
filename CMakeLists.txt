@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
-project(cypher-engine VERSION 0.1.2.1 LANGUAGES CXX)
+project(cypher-engine VERSION 0.1.3 LANGUAGES CXX)
+
+target_compile_definitions(ceng PRIVATE
+	CENG_VERSION="${PROJECT_VERSION}"
+)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
