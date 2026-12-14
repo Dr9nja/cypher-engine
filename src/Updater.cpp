@@ -242,7 +242,7 @@ bool install_download(
 ) {
 #ifdef _WIN32 
     const std::filesystem::path old_executable = 
-        executable.string() + ".old"; //workaround with the fact that Windows cannot replace files that are executed now
+        executable.string() + L".old"; //workaround with the fact that Windows cannot replace files that are executed now
     
     std::error_code ignored;
     std::filesystem::remove(old_executable, ignored);
@@ -274,6 +274,22 @@ bool install_download(
         MOVEFILE_DELAY_UNTIL_REBOOT
     );
     return true;
+#else
+    std::error_code error;
+    std::filesystem::rename(downloaded, executable, error);
+
+    if (!error) {
+        std::filesystem::permissions(
+            executable,
+            std::filesystem::perms::owner_exec |
+            std::filesystem::perms::group_exec |
+            std::filesystem::perms::others_exec,
+            std::filesystem::perm_options::add,
+            error
+        );
+    }
+    return !error;
+#endif
 }
 
 } // namespace
