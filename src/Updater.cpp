@@ -139,7 +139,18 @@ std::string executable_asset_name() {
 #else
     return "ceng-windows-amd64.exe";
 #endif
-
+#elif defined(__APPLE__)
+#if defined(__aarch64__)
+    return "ceng-macos-arm64";
+#else
+    return "ceng-macos-amd64";
+#endif
+#else
+#if defined(__aarch64__)
+    return "ceng-linux-arm64";
+#else
+    return "ceng-linux-amd64";
+#endif
 #endif
 }
 
