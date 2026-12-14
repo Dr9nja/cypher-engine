@@ -228,6 +228,12 @@ DownloadProgress download_file(
         std::filesystem::remove(destination, ignored);
         throw std::runtime_error(curl_easy_strerror(result));
     }
+    if (status < 200 || status >= 300) {
+        throw std::runtime_error("Download returned HTTP status " + std::to_string(status));
+    }
+
+    std::cout << "\n";
+    return progress;
 }
 
 } // namespace
