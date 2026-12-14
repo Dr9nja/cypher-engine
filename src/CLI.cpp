@@ -150,7 +150,7 @@ int read_command(int argc, char* argv[]) {
 
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cout << usage;
+        std::cout << logo << usage;
         return 0;
     }
 
