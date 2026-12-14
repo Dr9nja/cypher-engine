@@ -6,6 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
+option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
+
 include(FetchContent)
 
 # dependencies
@@ -45,6 +47,10 @@ target_link_libraries(ceng PRIVATE
 		SDL3::SDL3)
 
 # ------------------
+
+if(CENG_CI_BUILD)
+    target_compile_definitions(ceng PRIVATE CENG_CI_BUILD=1)
+endif()
 
 if(MSVC)
 	target_compile_options(ceng PRIVATE /W4)

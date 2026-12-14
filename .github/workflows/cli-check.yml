@@ -42,7 +42,9 @@ jobs:
 
       - name: Configure and build
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCENG_CI_BUILD=ON
           cmake --build build --config Release
 
       - name: Test CLI

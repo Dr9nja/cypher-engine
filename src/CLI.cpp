@@ -156,9 +156,16 @@ int run_cli(int argc, char* argv[]) {
         return 0;
     }
 
+    #ifdef CENG_CI_BUILD
     if (command == "studio") {
-        return run_editor();
+        std::cerr << "Studio is unavailable in CI builds\n";
+        return 1;
     }
+    #else
+        if (command == "studio") {
+            return run_editor();
+        }
+    #endif
 
     if (command == "read") {
         return read_command(argc, argv);
