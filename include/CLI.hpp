@@ -15,7 +15,7 @@
 namespace ceng {
 inline constexpr std::string_view usage =
     "Cypher Engine CLI\n"
-    "ceng v0.1.3\n"
+    "ceng v0.1.3 (" CENG_PLATFORM ")\n"
     "Usage: \n\n"
     "ceng read -file <path> [-key <hex>] \n"
     "ceng studio\n"
