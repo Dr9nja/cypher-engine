@@ -1,6 +1,8 @@
 # cypher-engine — a custom game engine
 
-Cypher Engine (ceng) is a custom 2D game engine written in C++ and built using CMake.
+<img width="256" height="256" alt="cypher-engine-logo" src="https://github.com/user-attachments/assets/39b73a35-38ae-40e7-81d5-f29f1ab52773"/>
+
+## Cypher Engine (ceng) is a custom 2D game engine written in C++ and built using CMake.
 
 > [!NOTE]
 > Cypher Engine is currently in early development. Features and plans are subject to change.
@@ -13,7 +15,7 @@ While primarily a 2D engine, experimental 3D capabilities and optional Lua-inspi
 
 ## Platform support
 
-The goal is to be anyOS, but macOS is currently the primary development platform.
+The goal is to be anyOS (Cross-OS), but macOS is currently the primary development platform.
 
 ## Building
 
@@ -29,14 +31,20 @@ cmake --build build
 ## CLI usage
 
 ```bash
-./build/ceng --version
-./build/ceng read -file <path> [-key <hex>]
-./build/ceng studio"
+ceng --version
+ceng read -file <path> [-key <hex>]
+ceng studio
+ceng update - to be added
 ```
+
+## Currently developed
+
+- make CLI command `ceng update` to request this repository for an update.
 
 ## Plans
 
-- [x] Custom `.cyph` asset packages and encryption
+- [x] Custom `.cypk` asset packages and encryption
+- [ ] Be able to download via Homebrew/Winget
 - [ ] Native graphics backends for macOS, Linux and Windows
 - [ ] Native C++ game development API
 - [ ] 2D rendering, physics and audio
