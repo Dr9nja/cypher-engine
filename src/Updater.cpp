@@ -212,6 +212,22 @@ DownloadProgress download_file(
     curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, curl_progress);
     curl_easy_setopt(curl, CURLOPT_XFERINFODATA, &progress);
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, 0L);
+
+    const CURLcode result = curl_easy_perform(curl);
+
+    output.flush();
+    output.close();
+
+    long status = 0;
+    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
+    curl_slist_free_all(headers);
+    curl_easy_cleanup(curl);
+
+    if (result != CURLE_OK) {
+        std::error_code ignored;
+        std::filesystem::remove(destination, ignored);
+        throw std::runtime_error(curl_easy_strerror(result));
+    }
 }
 
 } // namespace
