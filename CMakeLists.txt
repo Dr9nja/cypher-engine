@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
+set(CENG_RELEASE_CHANNEL "stable" CACHE STRING "Update channel: nightly, alpha, beta, rc, or stable")
 
 include(FetchContent)
 
@@ -65,6 +66,7 @@ add_executable(ceng
 
 target_compile_definitions(ceng PRIVATE
 	CENG_VERSION="${PROJECT_VERSION}"
+	CENG_RELEASE_CHANNEL="${CENG_RELEASE_CHANNEL}"
 )
 
 if(NOT CENG_CI_BUILD)
