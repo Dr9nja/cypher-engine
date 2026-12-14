@@ -19,17 +19,19 @@ FetchContent_Declare(
 	GIT_SHALLOW TRUE
 )
 
-FetchContent_Declare(
-	SDL3
-	GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-	GIT_TAG release-3.2.0
-	GIT_SHALLOW TRUE
-)
+if(NOT CENG_CI_BUILD)
+	FetchContent_Declare(
+		SDL3
+		GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+		GIT_TAG release-3.2.0
+		GIT_SHALLOW TRUE
+	)
+	FetchContent_MakeAvailable(SDL3)
+endif()
 
 # final fetch
 
 FetchContent_MakeAvailable(nlohmann_json)
-FetchContent_MakeAvailable(SDL3)
 
 # ------------
 
