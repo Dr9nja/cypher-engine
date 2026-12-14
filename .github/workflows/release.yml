@@ -82,7 +82,7 @@ jobs:
           - os: macos-15-intel
             arch: amd64
             asset: ceng-macos-amd64
-          - os: macos-15
+          - os: macos-latest
             arch: arm64
             asset: ceng-macos-arm64
           - os: windows-latest
