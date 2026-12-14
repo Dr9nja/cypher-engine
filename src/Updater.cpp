@@ -236,6 +236,26 @@ DownloadProgress download_file(
     return progress;
 }
 
+bool install_download(
+    const std::filesystem::path& downloaded,
+    const std::filesystem::path& executable,
+) {
+#ifdef _WIN32 
+    const std::filesystem::path old_executable = 
+        executable.string() + ".old"; //workaround with the fact that Windows cannot replace files that are executed now
+    
+    std::error_code ignored;
+    std::filesystem::remove(old_executable, ignored);
+
+    if (!MoveFileExA(
+            executable.string().c_str(),
+            old_executable.string().c_str(),
+            MOVEFILE_REPLACE_EXISTING
+        )){
+        return false;
+    }
+}
+
 } // namespace
 
 int update_ceng() {
