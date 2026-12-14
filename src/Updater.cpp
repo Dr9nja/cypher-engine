@@ -20,5 +20,15 @@
 #endif
 
 namespace ceng {
-    int update_ceng();
+namespace {
+
+constexpr const char* release_api =
+    "https://api.github.com/repos/Dr9nja/cypher-engine/releases/latest";
+
+struct DownloadProgress{
+    std::uint64_t downloaded = 0;
+    std::uint64_t total = 0;
+};
+
+}
 }
