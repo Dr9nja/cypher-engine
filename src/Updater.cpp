@@ -33,5 +33,17 @@ struct DownloadProgress{
     std::uint64_t total{};
 };
 
+std::size_t write_string(
+    char* data,
+    std::size_t size,
+    std::size_t count,
+    void* destination
+) {
+    const std::size_t bytes = size * count;
+    auto* output = static_cast<std::string*>(destination);
+    output->append(data, bytes);
+    return bytes;
+}
+
 }
 }
