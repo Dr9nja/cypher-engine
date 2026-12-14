@@ -268,7 +268,12 @@ bool install_download(
         return false;
     }
 
-    MoveFileExA()
+    MoveFileExA(
+        old_executable.string().c_str(),
+        nullptr,
+        MOVEFILE_DELAY_UNTIL_REBOOT
+    );
+    return true;
 }
 
 } // namespace
