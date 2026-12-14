@@ -358,7 +358,7 @@ namespace ceng {
     
     int update_ceng(){
         std::cerr << "Updates are unavailable in CI builds\n";
-        return 0;
+        return 1;
     }
 }
 #endif
