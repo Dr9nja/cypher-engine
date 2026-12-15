@@ -426,6 +426,15 @@ int install_release(const nlohmann::json& release) {
     const std::filesystem::path executable = executable_path();
     const std::filesystem::path downloaded = 
         executable.string() + ".download";
+
+    create_backup(executable);
+
+    std::cout << "Updating " << selected_version << "... \n";
+
+    const DownloadProgress progress = 
+        download_file(asset_download_url(release), downloaded);
+
+    
 }
 
 std::string normalize_version(const std::string& version) {
