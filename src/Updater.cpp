@@ -434,7 +434,21 @@ int install_release(const nlohmann::json& release) {
     const DownloadProgress progress = 
         download_file(asset_download_url(release), downloaded);
 
-    
+    if (std::filesystem::file_size(downloaded) == 0) {
+        throw std::runtime_error("Downloaded executable is empty");
+    }
+
+    if (!install_download(downloaded, executable)) {
+        throw std::runtime_error("Cannot replace the running executable");
+    }
+
+    std::cout << "Updated to " << selected_version << "\n";
+
+#ifdef _WIN32
+    std::cout << "Restart ceng to use new version.\n";
+#endif 
+
+    return 0;
 }
 
 std::string normalize_version(const std::string& version) {
