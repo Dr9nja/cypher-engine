@@ -39,6 +39,14 @@ std::filesystem::path backup_path(
     return std::filesystem::path(executable.string() + ".backup");
 }
 
+std::filesystem::path backup_metadata_path(
+    const std::filesystem::path& executable
+){
+    return std::filesystem::path(executable.string() + "backup.json");
+}
+
+
+
 struct DownloadProgress{
     std::uint64_t downloaded{};
     std::uint64_t total{};
