@@ -628,6 +628,15 @@ int downgrade_ceng(int argc, char* argv[]) {
             std::cout << "Restart ceng to use the restored version.\n";
             return 0;
         }
+        char executable_name[] = "ceng";
+        char update_name[] = "update";
+        char stable_flag[] = "-stable";
+        char* arguments[] = {executable_name, update_name, stable_flag};
+
+        return update_ceng(3,arguments);
+    }catch (const std::exception& error) {
+        std::cerr << "Error! " << error.what() << "\n";
+        return 1;
     }
 }
 

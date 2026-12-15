@@ -238,7 +238,10 @@ int run_cli(int argc, char* argv[]) {
             return run_editor();
         }
         if (command == "update") {
-            return update_ceng();
+            return update_ceng(argc, argv);
+        }
+        if (command == "downgrade") {
+            return update_ceng(argc, argv);
         }
     #endif
 
