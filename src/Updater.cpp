@@ -11,10 +11,12 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <system_error>
 #include <vector>
+#include <array>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -29,6 +31,13 @@ namespace {
 
 constexpr const char* release_api =
     "https://api.github.com/repos/Dr9nja/cypher-engine/releases/latest";
+
+
+std::filesystem::path backup_path(
+    const std::filesystem::path& executable
+){
+    return std::filesystem::path(executable.string() + ".backup");
+}
 
 struct DownloadProgress{
     std::uint64_t downloaded{};
