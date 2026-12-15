@@ -592,6 +592,25 @@ int downgrade_ceng(int argc, char* argv[]) {
             }
 
             nlohmann::json metadata = read_backup_metadata(executable);
+
+            const std::filesystem::path temporary = executable.string() + ".current";
+
+            std::error_code error;
+
+            std::filesystem::rename(executable,temporary,error);
+
+            if (error) {
+                throw std::runtime_error("Cannot preserve the current executable");
+            }
+
+            std::filesystem::rename(backup,executable,error);
+
+            if (error) {
+                std::filesystem::rename(temporary,executable,error);
+                throw std::runtime_error(
+                    "Could not restore the local backup"
+                );
+            }
         }
     }
 }
