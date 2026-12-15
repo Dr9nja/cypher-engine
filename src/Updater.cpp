@@ -73,6 +73,10 @@ nlohmann::json read_backup_metadata(
     if (!input){
         throw std::runtime_error("Backup metadata is missing");
     }
+
+    nlohmann::json metadata;
+    input >> metadata;
+    return metadata;
 }
 
 
