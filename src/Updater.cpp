@@ -495,6 +495,19 @@ bool is_allowed_update(const std::string& installed_channel, const std::string& 
 
 int update_ceng() {
     try {
+        bool select_prerelease = false;
+
+        for (int index = 2; index < argc; ++index) {
+            const std::string argument == argv[index];
+
+            if (argument == "-nightly" ||
+                argument == "-alpha" ||
+                argument == "-beta" ||
+                argument == "-rc") {
+                select_prerelease = true;
+            }
+        }
+
         const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
         const std::string latest_version = release.at("tag_name").get<std::string>();
 
