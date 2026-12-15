@@ -569,9 +569,25 @@ int update_ceng() {
                         }
                     }
                 }
-
-
+                
+                std::cout << (index + 1) << ") " << version << " - " << description << "\n";
+                
             }
+
+            std::cout << "0) Cancel\n";
+            std::cout << "Select a pre-release " << std::flush;
+
+            std::string selection;
+            if (!std::getline(std::cin, selection)) {
+                return 0;
+            }
+            if (selection == "0"){
+                return 0;
+            }
+
+            std::size_t selected_index;
+
+            
         }
 
         
