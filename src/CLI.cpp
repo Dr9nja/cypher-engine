@@ -233,6 +233,10 @@ int run_cli(int argc, char* argv[]) {
         std::cerr << "Updates are unavailable in CI builds\n";
         return 1;
     }
+    if (command == "downgrade") {
+        std::cerr << "Downgrades are unavailable in CI builds\n";
+        return 1;
+    }
     #else
         if (command == "studio") {
             return run_editor();
