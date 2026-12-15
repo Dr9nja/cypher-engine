@@ -133,6 +133,18 @@ int run_shell() {
 
     while (true) { 
         std::cout << "ceng> " <<std::flush;
+
+        if (!std::getline(std::cin, line)) {
+            break;
+        }
+        if (line == "exit" || line == "quir") {
+            break;
+        }
+        if (line == "help") {
+            std::cout << usage << "\n";
+            continue;
+        }
+        if (line.empty()){continue;}
     }
 }
 
