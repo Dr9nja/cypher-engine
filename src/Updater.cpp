@@ -45,6 +45,15 @@ std::filesystem::path backup_metadata_path(
     return std::filesystem::path(executable.string() + "backup.json");
 }
 
+void write_backup_metadata(
+    const std::filesystem::path& executable,
+    const std::string& version
+){
+    nlohmann::json metadata{
+        {"version", version}
+    };
+}
+
 
 
 struct DownloadProgress{
