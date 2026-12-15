@@ -4,9 +4,9 @@
 
 ### Description
 
-- Several improvements that i did not included in the previous release.
-
 **Released:** December 15, 2026
+
+- Several improvements that i did not included in the previous release.
 
 ### Added
 - Fixed inconsistent download size units: the `ceng update` progress bar and completion summary now both use KiB or MiB consistently.
