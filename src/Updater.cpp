@@ -508,7 +508,25 @@ int update_ceng() {
             }
         }
 
-        const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
+        if (select_prerelease) {
+            const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
+
+            std::vector<nlohmann::json> prereleases;
+
+            for (const auto& release : release) {
+                if (release.contains("draft") && release["draft"].get<bool>()) {
+                    continue;
+                }
+
+                if (!release.contains("prerelease") || !release["prerelease"].get<bool>()) {
+                    continue;
+                }
+
+                
+            }
+        }
+
+        
         const std::string latest_version = release.at("tag_name").get<std::string>();
 
 #ifdef CENG_VERSION
