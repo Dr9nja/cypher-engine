@@ -157,7 +157,7 @@ int run_cli(int argc, char* argv[]) {
     const std::string command = argv[1];
 
     if (command == "--version" || command == "-v") {
-        std::cout << ceng::second_line(ceng::usage) << "\n";
+        std::cout << ceng::third_line(ceng::usage) << "\n";
         return 0;
     }
 

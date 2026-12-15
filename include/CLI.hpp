@@ -51,13 +51,13 @@ inline constexpr std::string_view usage =
     "ceng update";
 
 // read second line so no need to declare version somewhere else
-inline std::string_view second_line(std::string_view text) {
+inline std::string_view third_line(std::string_view text) {
     const std::size_t first_newline = text.find('\n');
     if (first_newline == std::string_view::npos) {
         return text;
     }
 
-    text.remove_prefix(first_newline + 1);
+    text.remove_prefix(first_newline + 2);
 
     const std::size_t second_line = text.find('\n');
     return text.substr (
