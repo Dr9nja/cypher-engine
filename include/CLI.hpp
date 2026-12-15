@@ -49,7 +49,8 @@ inline constexpr std::string_view usage =
     "GUI:\n"
     "ceng studio\n\n"
     "Maintenance:\n"
-    "ceng update";
+    "ceng update [-nightly|-alpha|-beta|-rc|-stable]\n"
+    "ceng downgrade [-local]";
 
 inline std::string_view print_line(
     std::string_view text,
