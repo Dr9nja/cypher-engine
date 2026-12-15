@@ -581,7 +581,18 @@ int downgrade_ceng(int argc, char* argv[]) {
                 use_local_backup = true;
             }
         }
-        
+
+        const std::filesystem::path executable = executable_path();
+        const std::filesystem::path backup = backup_path(executable);
+
+        if (use_local_backup) {
+            if (!std::filesystem::is_regular_file(backup)) {
+                std::cout << "No local backup available.\n";
+                return 0;
+            }
+
+            nlohmann::json metadata = read_backup_metadata(executable);
+        }
     }
 }
 
