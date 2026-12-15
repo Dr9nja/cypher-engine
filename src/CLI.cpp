@@ -245,7 +245,7 @@ int run_cli(int argc, char* argv[]) {
             return update_ceng(argc, argv);
         }
         if (command == "downgrade") {
-            return update_ceng(argc, argv);
+            return downgrade_ceng(argc, argv);
         }
     #endif
 
