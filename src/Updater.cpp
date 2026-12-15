@@ -79,6 +79,23 @@ nlohmann::json read_backup_metadata(
     return metadata;
 }
 
+void create_backup(const std::filesystem::path& executable) {
+    std::error_code error;
+
+    std::filesystem::copy_file(
+        executable,
+        backup_path(executable),
+        std::filesystem::copy_options::overwrite_existing,
+        error
+    );
+
+    if (error) {
+        throw std::runtime_error(
+            "Can't create executable backup: " + error.message()
+        );
+    }
+}
+
 
 
 struct DownloadProgress{
