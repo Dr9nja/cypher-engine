@@ -94,6 +94,12 @@ void create_backup(const std::filesystem::path& executable) {
             "Can't create executable backup: " + error.message()
         );
     }
+
+#ifdef CENG_VERSION
+    write_backup_metadata(executable, CENG_VERSION);
+#else
+    write_backup_metadata(executable, "unknown");
+#endif
 }
 
 
