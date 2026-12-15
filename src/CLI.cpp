@@ -155,20 +155,24 @@ int run_shell() {
     std::cout << "Cypher Engine text interface shell\n";
     std::cout << "Type 'help' or 'exit' to quit.\n";
 
+    std::string line;
+
     while (true) { 
         std::cout << "ceng> " <<std::flush;
 
         if (!std::getline(std::cin, line)) {
             break;
         }
-        if (line == "exit" || line == "quir") {
+        if (line == "exit" || line == "quit") {
             break;
         }
         if (line == "help") {
             std::cout << usage << "\n";
             continue;
         }
-        if (line.empty()){continue;}
+        if (line.empty()) {
+            continue;
+        }
 
         std::istringstream input(line);
         std::vector<std::string> arguments;
@@ -184,6 +188,16 @@ int run_shell() {
             std::cerr << "Shell mode is already active!\n";
             continue;
         }
+
+        std::vector<char*> argv;
+        argv.reserve(arguments.size() + 1);
+        argv.push_back(const_cast<char*>("ceng"));
+
+        for (std::string& shell_argument : arguments) {
+            argv.push_back(shell_argument.data());
+        }
+
+        run_cli(static_cast<int>(argv.size()), argv.data());
     }
     return 0;
 }
