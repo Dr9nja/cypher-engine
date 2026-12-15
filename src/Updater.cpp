@@ -31,6 +31,8 @@ namespace {
 
 constexpr const char* release_api =
     "https://api.github.com/repos/Dr9nja/cypher-engine/releases/latest";
+constexpr const char* releases_api =
+    "https://api.github.com/repos/Dr9nja/cypher-engine/releases";
 
 
 std::filesystem::path backup_path(
@@ -42,7 +44,7 @@ std::filesystem::path backup_path(
 std::filesystem::path backup_metadata_path(
     const std::filesystem::path& executable
 ){
-    return std::filesystem::path(executable.string() + "backup.json");
+    return std::filesystem::path(executable.string() + ".backup.json");
 }
 
 void write_backup_metadata(
@@ -59,7 +61,7 @@ void write_backup_metadata(
     );
 
     if (!output) {
-        std::runtime_error("Cannot write backup metadata");
+        throw std::runtime_error("Cannot write backup metadata");
     }
 
     output << metadata.dump(2);
@@ -421,7 +423,7 @@ bool install_download(
 
 int install_release(const nlohmann::json& release) {
     const std::string selected_version = 
-        release.at("tag_name").get<std::string>>();
+        release.at("tag_name").get<std::string>();
 
     const std::filesystem::path executable = executable_path();
     const std::filesystem::path downloaded = 
@@ -493,178 +495,119 @@ bool is_allowed_update(const std::string& installed_channel, const std::string& 
 
 } // namespace
 
-int update_ceng() {
+int update_ceng(int argc, char* argv[]) {
     try {
-        bool select_prerelease = false;
+        std::string requested_channel =
+#ifdef CENG_RELEASE_CHANNEL
+            CENG_RELEASE_CHANNEL;
+#else
+            "stable";
+#endif
+        bool interactive = false;
 
         for (int index = 2; index < argc; ++index) {
-            const std::string argument == argv[index];
-
+            const std::string argument = argv[index];
             if (argument == "-nightly" ||
                 argument == "-alpha" ||
                 argument == "-beta" ||
-                argument == "-rc") {
-                select_prerelease = true;
+                argument == "-rc" ||
+                argument == "-stable") {
+                requested_channel = argument.substr(1);
+                interactive = true;
             }
         }
 
-        if (select_prerelease) {
-            const nlohmann::json release = nlohmann::json::parse(get_url(release_api));
+        const nlohmann::json releases =
+            nlohmann::json::parse(get_url(releases_api));
 
-            std::vector<nlohmann::json> prereleases;
+        std::vector<nlohmann::json> matches;
+        for (const auto& release : releases) {
+            if (release.contains("draft") &&
+                release["draft"].get<bool>()) {
+                continue;
+            }
 
-            for (const auto& release : release) {
-                if (release.contains("draft") && release["draft"].get<bool>()) {
+            const std::string version =
+                release.at("tag_name").get<std::string>();
+            if (release_channel(version) != requested_channel) {
+                continue;
+            }
+
+            if (requested_channel != "stable") {
+                if (!release.contains("prerelease") ||
+                    !release["prerelease"].get<bool>()) {
                     continue;
                 }
-
-                if (!release.contains("prerelease") || !release["prerelease"].get<bool>()) {
-                    continue;
-                }
-
-                const std::string version = 
-                    release.at("tag_name").get<std::string>();
-                const std::string channel = release_channel(version);
-
-                if (channel == "nightly" ||
-                    channel == "alpha" ||
-                    channel == "beta" ||
-                    channel == "rc") {
-                    prereleases.push_back(release);
-                }
-            }
-            if (prereleases.empty()) {
-                std::cout << "No pre-releases are availavle.\n";
-                return 0;
             }
 
-            std::cout << "Available pre-releases:\n";
+            matches.push_back(release);
+        }
 
-            for (std::size_t index = 0; index < prereleases.size(); ++index){
-                const nlohmann::json& release = prereleases[index];
-                const std::string version = release.at("tag_name").get<std::string>();
+        if (matches.empty()) {
+            throw std::runtime_error(
+                "No " + requested_channel + " releases are available"
+            );
+        }
 
-                std::string description = "No description";
-
-                if (release.contains("body") && !release["body"].is_null()){
-                    std::string body = release["body"].get<std::string>>();
-                    
-                    std::istringstream lines(body);
-                    std::string line;
-
-                    while (std::getline(lines,line)){
-                        const std::size_t first = line.find_first_not_of( "\t\r");
-
-                        if (first == std::string::npos) {
-                            continue;
-                        }
-
-                        const std::size_t last = line.find_last_not_of( "\t\r");
-                        
-                        line = line.substr(first, last - first + 1);
-
-                        if (!line.empty() && line.front() != '#') {
-                            description = line;
-                            break;
-                        }
-                    }
-                }
-                
-                std::cout << (index + 1) << ") " << version << " - " << description << "\n";
-                
+        nlohmann::json selected = matches.front();
+        if (interactive) {
+            std::cout << "Available " << requested_channel
+                      << " releases:\n";
+            for (std::size_t index = 0;
+                 index < matches.size();
+                 ++index) {
+                std::cout << (index + 1) << ") "
+                          << matches[index].at("tag_name").get<std::string>()
+                          << " - "
+                          << release_description(matches[index])
+                          << "\n";
             }
-
             std::cout << "0) Cancel\n";
-            std::cout << "Select a pre-release " << std::flush;
+            std::cout << "Select a release: " << std::flush;
 
             std::string selection;
             if (!std::getline(std::cin, selection)) {
                 return 0;
             }
-            if (selection == "0"){
+            if (selection == "0") {
                 return 0;
             }
 
             std::size_t selected_index;
+            try {
+                selected_index =
+                    static_cast<std::size_t>(std::stoul(selection));
+            } catch (...) {
+                std::cerr << "Invalid selection\n";
+                return 1;
+            }
 
-            
+            if (selected_index < 1 ||
+                selected_index > matches.size()) {
+                std::cerr << "Invalid selection\n";
+                return 1;
+            }
+
+            selected = matches[selected_index - 1];
         }
 
-        
-        const std::string latest_version = release.at("tag_name").get<std::string>();
+        const std::string selected_version =
+            selected.at("tag_name").get<std::string>();
 
 #ifdef CENG_VERSION
-        if (normalize_version(latest_version) == CENG_VERSION) {
-            std::cout << "Version " << CENG_VERSION << " is up to date! \n";
+        if (normalize_version(selected_version) == CENG_VERSION &&
+            release_channel(selected_version) == requested_channel) {
+            std::cout << "Version " << CENG_VERSION
+                      << " is up to date!\n";
             return 0;
         }
 #endif
 
-        const std::string latest_channel =
-            release_channel(latest_version);
-
-#ifdef CENG_RELEASE_CHANNEL
-        if (!is_allowed_update(CENG_RELEASE_CHANNEL, latest_channel)) {
-            std::cout << "Update blocked: "
-                      << CENG_RELEASE_CHANNEL
-                      << " channel does not accept "
-                      << latest_channel
-                      << " releases\n";
-            return 0;
-        }
-#endif
-
-        const std::string wanted_asset = executable_asset_name();
-
-        std::string download_url;
-        for(const auto& asset : release.at("assets")) {
-            if (asset.at("name").get<std::string>() == wanted_asset) {
-                download_url = asset.at("browser_download_url").get<std::string>(); break;
-            } 
-        }
-
-        if (download_url.empty()) {
-            throw std::runtime_error("Release does not contain asset " + wanted_asset);
-        }
-
-        const std::filesystem::path executable = executable_path();
-        const std::filesystem::path downloaded = executable.string() + ".download";
-
-        std::cout << "Updating " << latest_version << "... \n";
-
-        const DownloadProgress progress = download_file(download_url, downloaded);
-
-        if (std::filesystem::file_size(downloaded) == 0) {
-            throw std::runtime_error("Downloaded executable is empty");
-        }
-
-        if (!install_download(downloaded, executable)) {
-            throw std::runtime_error("Could not replace the running executable");
-        }
-
-        constexpr std::uint64_t mib = 1024 * 1024;
-
-        std::cout << "Updated to " << latest_version << " (";
-        if (progress.downloaded >= mib || progress.total >= mib) {
-            std::cout << progress.downloaded / mib << "."
-                      << (progress.downloaded % mib) * 10 / mib << "MiB/"
-                      << progress.total / mib << "."
-                      << (progress.total % mib) * 10 / mib << "MiB";
-        } else {
-            std::cout << progress.downloaded / 1024 << "KiB/"
-                      << progress.total / 1024 << "KiB";
-        }
-        std::cout << ")\n";
-
-#ifdef _WIN32 
-        std::cout << "Restart ceng to use new version.\n";
-#endif
-        return 0;
+        return install_release(selected);
     } catch (const std::exception& error) {
         std::cerr << "Error! " << error.what() << "\n";
         return 1;
     }
-    
 }
 
 int downgrade_ceng(int argc, char* argv[]) {
