@@ -40,11 +40,15 @@ namespace ceng {
 
 inline constexpr std::string_view usage =
     "Cypher Engine CLI\n"
+    "------------------\n"
     "ceng v" CENG_VERSION "-" CENG_RELEASE_CHANNEL " (" CENG_PLATFORM ")\n"
-    "Usage examples: \n"
-    "ceng read -file <path> [-key <hex>] \n"
+    "Usage examples:\n"
+    "ceng read -file <path> [-key <hex>]\n"
+    "ceng --version\n\n"
+    "GUI:\n"
     "ceng studio\n"
-    "ceng --version\n";
+    "Maintenance:\n"
+    "ceng update";
 
 // read second line so no need to declare version somewhere else
 inline std::string_view second_line(std::string_view text) {
