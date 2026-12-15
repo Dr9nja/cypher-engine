@@ -109,6 +109,22 @@ std::string release_description(const nlohmann::json& release) {
 
     std::istringstream input(release["body"].get<std::string>());
     std::string line;
+
+    while (std::getline(input, line)) {
+        const std::size_t first = line.find_first_not_of(" \t\r");
+        if (first == std::string::npos) {
+            continue;
+        }
+
+        const std::size_t last = line.find_last_not_of(" \t\r");
+        line = line.substr(first, last - first + 1);
+
+        if (!line.empty() && line.front() != "#"){
+            return line;
+        }
+    }
+
+    return "No description";
 }
 
 
