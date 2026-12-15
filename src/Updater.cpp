@@ -121,7 +121,7 @@ std::string release_description(const nlohmann::json& release) {
         const std::size_t last = line.find_last_not_of(" \t\r");
         line = line.substr(first, last - first + 1);
 
-        if (!line.empty() && line.front() != "#"){
+        if (!line.empty() && line.front() != '#'){
             return line;
         }
     }
