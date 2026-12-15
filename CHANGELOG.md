@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.0.5-stable
+
+### Description
+
+- Several improvements that i did not included in the previous release.
+
+**Released:** December 15, 2026
+
+### Added
+- Fixed inconsistent download size units: the `ceng update` progress bar and completion summary now both use KiB or MiB consistently.
+- Fixed version normalization so `ceng update` correctly reports that it is up to date when the installed and latest versions match.
+
 ## v0.2.0.4-stable
 
 ### Description
