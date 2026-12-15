@@ -16,6 +16,9 @@
 #include <iostream>
 #include <string>
 
+#include <sstream>
+#include <vector>
+
 namespace ceng {
 namespace {
 
@@ -121,6 +124,15 @@ int read_file(const std::string& filepath, const std::string& key) {
     } catch (const std::exception& error) {
         std::cerr << "Error! " << error.what() << "\n";
         return 1;
+    }
+}
+
+int run_shell() {
+    std::cout << "Cypher Engine text interface shell\n";
+    std::cout << "Type 'help' or 'exit' to quit.\n";
+
+    while (true) { 
+        std::cout << "ceng> " <<std::flush;
     }
 }
 
