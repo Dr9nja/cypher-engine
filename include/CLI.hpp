@@ -54,16 +54,22 @@ inline constexpr std::string_view usage =
 inline std::string_view third_line(std::string_view text) {
     const std::size_t first_newline = text.find('\n');
     if (first_newline == std::string_view::npos) {
-        return text;
+        return {};
     }
 
-    text.remove_prefix(first_newline + 2);
+    const std::size_t second_newline =
+        text.find('\n', first_newline + 1);
+    if (second_newline == std::string_view::npos) {
+        return {};
+    }
 
-    const std::size_t second_line = text.find('\n');
-    return text.substr (
-        0, second_line == std::string_view::npos
-            ? text.size()
-            : second_line
+    const std::size_t third_start = second_newline + 1;
+    const std::size_t third_end = text.find('\n', third_start);
+    return text.substr(
+        third_start,
+        third_end == std::string_view::npos
+            ? text.size() - third_start
+            : third_end - third_start
     );
 }
 
