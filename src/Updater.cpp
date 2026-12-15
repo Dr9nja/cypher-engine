@@ -646,8 +646,13 @@ int downgrade_ceng(int argc, char* argv[]) {
 
 namespace ceng {
     
-    int update_ceng(){
-        std::cerr << "Updates are unavailable in CI builds\n";
+    int update_ceng(int, char*[]) {
+    std::cerr << "Updates are unavailable in CI builds\n";
+    return 1;
+}
+
+    int downgrade_ceng(int, char*[]) {
+        std::cerr << "Downgrades are unavailable in CI builds\n";
         return 1;
     }
 }
