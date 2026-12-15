@@ -611,6 +611,22 @@ int downgrade_ceng(int argc, char* argv[]) {
                     "Could not restore the local backup"
                 );
             }
+
+            std::filesystem::rename(temporary,backup,error);
+
+            if (error) {
+                throw std::runtime_error(
+                    "Cannot save the current executable as backup"
+                );
+            }
+#ifdef CENG_VERSION
+            write_backup_metadata(executable, CENG_VERSION);
+#else
+            write_backup_metadata(executable, "unknown");
+#endif
+            std::cout << "Local version restored.\n";
+            std::cout << "Restart ceng to use the restored version.\n";
+            return 0;
         }
     }
 }
