@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.1-nightly
+
+> [!WARNING]
+> This is a beta build. It may contain unstable or experimental features. Bug reports are appreciated!!
+
+### Description
+
+**Released:** December 15, 2026
+
+- Early `ceng -s` and `ceng --shell` test.
+
+### Added 
+- New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it.
+
+
 ## v0.2.0.5-stable
 
 ### Description
@@ -8,7 +23,7 @@
 
 - Several improvements that i did not included in the previous release.
 
-### Added
+### Fixed
 - Fixed inconsistent download size units: the `ceng update` progress bar and completion summary now both use KiB or MiB consistently.
 - Fixed version normalization so `ceng update` correctly reports that it is up to date when the installed and latest versions match.
 
