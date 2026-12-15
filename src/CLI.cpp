@@ -127,27 +127,6 @@ int read_file(const std::string& filepath, const std::string& key) {
     }
 }
 
-int run_shell() {
-    std::cout << "Cypher Engine text interface shell\n";
-    std::cout << "Type 'help' or 'exit' to quit.\n";
-
-    while (true) { 
-        std::cout << "ceng> " <<std::flush;
-
-        if (!std::getline(std::cin, line)) {
-            break;
-        }
-        if (line == "exit" || line == "quir") {
-            break;
-        }
-        if (line == "help") {
-            std::cout << usage << "\n";
-            continue;
-        }
-        if (line.empty()){continue;}
-    }
-}
-
 int read_command(int argc, char* argv[]) {
     std::string filepath;
     std::string key;
@@ -172,6 +151,43 @@ int read_command(int argc, char* argv[]) {
 
 } // namespace
 
+int run_shell() {
+    std::cout << "Cypher Engine text interface shell\n";
+    std::cout << "Type 'help' or 'exit' to quit.\n";
+
+    while (true) { 
+        std::cout << "ceng> " <<std::flush;
+
+        if (!std::getline(std::cin, line)) {
+            break;
+        }
+        if (line == "exit" || line == "quir") {
+            break;
+        }
+        if (line == "help") {
+            std::cout << usage << "\n";
+            continue;
+        }
+        if (line.empty()){continue;}
+
+        std::istringstream input(line);
+        std::vector<std::string> arguments;
+        std::string argument;
+
+        while (input >> argument) {
+            arguments.push_back(argument);
+        }
+        if (arguments.empty()) {
+            continue;
+        }
+        if (arguments[0] == "--shell" || arguments[0] == "-s") {
+            std::cerr << "Shell mode is already active!\n";
+            continue;
+        }
+    }
+    return 0;
+}
+
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
         std::cout << logo << usage;
@@ -185,7 +201,7 @@ int run_cli(int argc, char* argv[]) {
         return 0;
     }
 
-    if (command == "-shell" || command == "-s") {
+    if (command == "--shell" || command == "-s") {
         return run_shell();
     }
 
