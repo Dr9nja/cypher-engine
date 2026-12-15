@@ -392,10 +392,19 @@ int update_ceng() {
             throw std::runtime_error("Could not replace the running executable");
         }
 
-        std::cout << "Updated to " << latest_version;
-        std::cout << " (" << progress.downloaded / 1024
-                  << "KiB/" << progress.total / 1024
-                  << "KiB)\n";
+        constexpr std::uint64_t mib = 1024 * 1024;
+
+        std::cout << "Updated to " << latest_version << " (";
+        if (progress.downloaded >= mib || progress.total >= mib) {
+            std::cout << progress.downloaded / mib << "."
+                      << (progress.downloaded % mib) * 10 / mib << "MiB/"
+                      << progress.total / mib << "."
+                      << (progress.total % mib) * 10 / mib << "MiB";
+        } else {
+            std::cout << progress.downloaded / 1024 << "KiB/"
+                      << progress.total / 1024 << "KiB";
+        }
+        std::cout << ")\n";
 
 #ifdef _WIN32 
         std::cout << "Restart ceng to use new version.\n";
