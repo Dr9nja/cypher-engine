@@ -418,6 +418,16 @@ bool install_download(
     return !error;
 #endif
 }
+
+int install_release(const nlohmann::json& release) {
+    const std::string selected_version = 
+        release.at("tag_name").get<std::string>>();
+
+    const std::filesystem::path executable = executable_path();
+    const std::filesystem::path downloaded = 
+        executable.string() + ".download";
+}
+
 std::string normalize_version(const std::string& version) {
     std::string normalized =
         version.starts_with("v") ? version.substr(1) : version;
