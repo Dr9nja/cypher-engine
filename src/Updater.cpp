@@ -65,6 +65,16 @@ void write_backup_metadata(
     output << metadata.dump(2);
 }
 
+nlohmann::json read_backup_metadata(
+    const std::filesystem::path& executable
+) {
+    std::ifstream input(backup_metadata_path(executable));
+
+    if (!input){
+        throw std::runtime_error("Backup metadata is missing");
+    }
+}
+
 
 
 struct DownloadProgress{
