@@ -572,6 +572,19 @@ int update_ceng() {
     
 }
 
+int downgrade_ceng(int argc, char* argv[]) {
+    try {
+        bool use_local_backup = false;
+
+        for (int index = 2; index < argc; ++index) {
+            if (std::string(argv[index]) == "-local") {
+                use_local_backup = true;
+            }
+        }
+        
+    }
+}
+
 } // namespace ceng
 
 #else // if its vitualized
