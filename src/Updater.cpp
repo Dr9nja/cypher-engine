@@ -349,6 +349,20 @@ DownloadProgress download_file(
     return progress;
 }
 
+std::string asset_download_url(const nlohmann::json& release) {
+    const std::string wanted_asset = executable_asset_name();
+
+    for (const auto& asset : release.at("assets")) {
+        if (asset.at("name").get<std::string>() == wanted_asset) {
+            return asset.at("browser_download_url").get<std::string>();
+        }
+    }
+
+    throw std::runtime_error(
+        "Release does not contain asset: " + wanted_asset
+    );
+}
+
 bool install_download(
     const std::filesystem::path& downloaded,
     const std::filesystem::path& executable
