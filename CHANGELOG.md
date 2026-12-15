@@ -3,6 +3,9 @@
 ## v0.2.0.4-stable
 
 ### Description
+
+**Released:** December 15, 2026
+
 - This is the first public release of Cypher Engine!!!
 
 ### Added
@@ -24,4 +27,4 @@
 - ASCII Cypher Engine CLI logo and platform-aware version output.
 
 ### Notes
-- The Linux release asset is currently larger because it includes a broader set of system and graphics dependencies.
+- The Linux release asset is currently larger because it includes a broader set of system and graphics dependencies :P
