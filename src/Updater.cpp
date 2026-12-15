@@ -102,6 +102,15 @@ void create_backup(const std::filesystem::path& executable) {
 #endif
 }
 
+std::string release_description(const nlohmann::json& release) {
+    if (!release.contains("body") || release["body"].is_null()) {
+        return "No description";
+    }
+
+    std::istringstream input(release["body"].get<std::string>());
+    std::string line;
+}
+
 
 
 struct DownloadProgress{
