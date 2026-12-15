@@ -1,18 +1,19 @@
 # Changelog
 
-## v0.3.0-nightly
+## v0.3.0-beta
 
 > [!WARNING]
 > This is a beta build. It may contain unstable or experimental features. Bug reports are appreciated!!
 
 ### Description
 
-**Released:** December 15, 2026
+**Released:** December 16, 2026
 
-- Early `ceng -s` and `ceng --shell` test.
+- New CLI test
 
 ### Added 
-- New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it.
+- New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it. (introduced in v0.3.0-nightly)
+- New CLI command `ceng downgrade` to get older stable release version and also updated `ceng upgrade` to support tags: `-nightly`, `-alpha`, `-beta`, `-rc`. without a flag, `-stable` used by default
 
 
 ## v0.2.0.5-stable
