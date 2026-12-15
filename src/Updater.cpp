@@ -522,8 +522,23 @@ int update_ceng() {
                     continue;
                 }
 
-                
+                const std::string version = 
+                    release.at("tag_name").get<std::string>();
+                const std::string channel = release_channel(version);
+
+                if (channel == "nightly" ||
+                    channel == "alpha" ||
+                    channel == "beta" ||
+                    channel == "rc") {
+                    prereleases.push_back(release);
+                }
             }
+            if (prereleases.empty()) {
+                std::cout << "No pre-releases are availavle.\n";
+                return 0;
+            }
+
+            
         }
 
         
