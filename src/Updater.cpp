@@ -52,6 +52,17 @@ void write_backup_metadata(
     nlohmann::json metadata{
         {"version", version}
     };
+
+    std::ofstream output(  
+        backup_metadata_path(executable),
+        std::ios::trunc
+    );
+
+    if (!output) {
+        std::runtime_error("Cannot write backup metadata");
+    }
+
+    output << metadata.dump(2);
 }
 
 
