@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.1-nightly
+## v0.3.0-nightly
 
 > [!WARNING]
 > This is a beta build. It may contain unstable or experimental features. Bug reports are appreciated!!
