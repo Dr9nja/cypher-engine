@@ -538,7 +538,40 @@ int update_ceng() {
                 return 0;
             }
 
-            
+            std::cout << "Available pre-releases:\n";
+
+            for (std::size_t index = 0; index < prereleases.size(); ++index){
+                const nlohmann::json& release = prereleases[index];
+                const std::string version = release.at("tag_name").get<std::string>();
+
+                std::string description = "No description";
+
+                if (release.contains("body") && !release["body"].is_null()){
+                    std::string body = release["body"].get<std::string>>();
+                    
+                    std::istringstream lines(body);
+                    std::string line;
+
+                    while (std::getline(lines,line)){
+                        const std::size_t first = line.find_first_not_of( "\t\r");
+
+                        if (first == std::string::npos) {
+                            continue;
+                        }
+
+                        const std::size_t last = line.find_last_not_of( "\t\r");
+                        
+                        line = line.substr(first, last - first + 1);
+
+                        if (!line.empty() && line.front() != '#') {
+                            description = line;
+                            break;
+                        }
+                    }
+                }
+
+
+            }
         }
 
         
