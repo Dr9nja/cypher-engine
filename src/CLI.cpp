@@ -161,6 +161,10 @@ int run_cli(int argc, char* argv[]) {
         return 0;
     }
 
+    if (command == "-shell" || command == "-s") {
+        return run_shell();
+    }
+
     if (command == "read") {
         return read_command(argc, argv);
     }
