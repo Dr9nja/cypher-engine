@@ -50,26 +50,31 @@ inline constexpr std::string_view usage =
     "Maintenance:\n"
     "ceng update";
 
-// read second line so no need to declare version somewhere else
-inline std::string_view third_line(std::string_view text) {
-    const std::size_t first_newline = text.find('\n');
-    if (first_newline == std::string_view::npos) {
+inline std::string_view print_line(
+    std::string_view text,
+    std::size_t line_number
+) {
+    if (line_number == 0) {
         return {};
     }
 
-    const std::size_t second_newline =
-        text.find('\n', first_newline + 1);
-    if (second_newline == std::string_view::npos) {
-        return {};
+    std::size_t line_start = 0;
+    for (std::size_t current_line = 1;
+         current_line < line_number;
+         ++current_line) {
+        const std::size_t newline = text.find('\n', line_start);
+        if (newline == std::string_view::npos) {
+            return {};
+        }
+        line_start = newline + 1;
     }
 
-    const std::size_t third_start = second_newline + 1;
-    const std::size_t third_end = text.find('\n', third_start);
+    const std::size_t line_end = text.find('\n', line_start);
     return text.substr(
-        third_start,
-        third_end == std::string_view::npos
-            ? text.size() - third_start
-            : third_end - third_start
+        line_start,
+        line_end == std::string_view::npos
+            ? text.size() - line_start
+            : line_end - line_start
     );
 }
 
