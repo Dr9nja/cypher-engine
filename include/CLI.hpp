@@ -77,7 +77,6 @@ inline std::string_view print_line(
             : line_end - line_start
     );
 }
-
+int run_shell();
 int run_cli(int argc, char* argv[]);
-
 }
