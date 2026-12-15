@@ -306,7 +306,16 @@ bool install_download(
 #endif
 }
 std::string normalize_version(const std::string& version) {
-    return version.starts_with("v") ? version.substr(1) : version;
+    std::string normalized =
+        version.starts_with("v") ? version.substr(1) : version;
+
+    const std::size_t channel_separator =
+        normalized.find('-');
+    if (channel_separator != std::string::npos) {
+        normalized.resize(channel_separator);
+    }
+
+    return normalized;
 }
 
 int release_channel_rank(const std::string& channel) {
