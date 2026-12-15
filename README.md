@@ -34,7 +34,7 @@ cmake --build build
 ceng --version
 ceng read -file <path> [-key <hex>]
 ceng studio
-ceng update - to be added
+ceng update
 ```
 
 ## Currently developed
@@ -44,6 +44,7 @@ ceng update - to be added
 ## Plans
 
 - [x] Custom `.cypk` asset packages and encryption
+- [x] Update packages using CLI command
 - [ ] Be able to download via Homebrew/Winget
 - [ ] Native graphics backends for macOS, Linux and Windows
 - [ ] Native C++ game development API
@@ -59,7 +60,7 @@ ceng update - to be added
 
 ## Development
 
-- 11.12.26: 0.1.1 version released, featuring first version of file reader along side with own CLI commands.
-- 14.12.26: Version 0.1.2 released, featuring a `.cypk` file reader and refactored CLI execution.
+Development details and full release history are maintained in
+[CHANGELOG.md](./CHANGELOG.md).
 
 ;3
