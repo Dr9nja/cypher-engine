@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cypher-engine VERSION 0.3.0.2 LANGUAGES CXX)
+project(cypher-engine VERSION 0.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,7 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
-set(CENG_RELEASE_CHANNEL "beta" CACHE STRING "Update channel: nightly, alpha, beta, rc, or stable")
+set(CENG_RELEASE_CHANNEL "stable" CACHE STRING "Update channel: nightly, alpha, beta, rc, or stable")
 
 include(FetchContent)
 

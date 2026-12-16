@@ -1,15 +1,12 @@
 # Changelog
 
-## v0.3.0.2-beta
-
-> [!WARNING]
-> This is a beta build. It may contain unstable or experimental features. Bug reports are appreciated!!
+## v0.3.0-stable
 
 ### Description
 
 **Released:** December 16, 2026
 
-- New CLI test
+- Refactoring and extending CLI commands.
 
 ### Added 
 - New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it. (introduced in v0.3.0-nightly)
