@@ -109,6 +109,15 @@ bool is_deprecated_version(const std::string& version) {
 }
 
 void create_backup(const std::filesystem::path& executable) {
+#ifdef CENG_VERSION
+    if (is_deprecated_version(CENG_VERSION)) {
+        std::cout << "Deprecated version "
+                  << CENG_VERSION
+                  << " will not be stored as a local backup.\n";
+        return;
+    }
+#endif
+
     std::error_code error;
 
     std::filesystem::copy_file(
@@ -148,8 +157,18 @@ std::string release_description(const nlohmann::json& release) {
         const std::size_t last = line.find_last_not_of(" \t\r");
         line = line.substr(first, last - first + 1);
 
-        if (!line.empty() && line.front() != '#'){
-            return line;
+        if (line == "### Description") {
+            in_description = true;
+            continue;
+        }
+
+        if (in_description) {
+            if (line.starts_with("- ")) {
+                return line.substr(2);
+            }
+            if (line.starts_with("### ") || line.starts_with("## ")) {
+                break;
+            }
         }
     }
 
