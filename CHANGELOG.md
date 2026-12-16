@@ -20,13 +20,7 @@
 
 ### Special thanks!!
 
-<a href="https://github.com/nekit00">
-  <img src="https://github.com/nekit00.png?size=64" width="64" alt="@nekit00">
-  <br>
-  @nekit00
-</a>
-
-— Tested the Windows CLI
+- <a href="https://github.com/nekit00"><img src="https://github.com/nekit00.png?size=32" width="32" alt="@nekit00"></a> [@nekit00](https://github.com/nekit00) — Tested the Windows CLI
 
 ## v0.2.0.5-stable
 
