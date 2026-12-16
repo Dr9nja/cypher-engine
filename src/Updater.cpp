@@ -147,6 +147,7 @@ std::string release_description(const nlohmann::json& release) {
 
     std::istringstream input(release["body"].get<std::string>());
     std::string line;
+    bool in_description = false;
 
     while (std::getline(input, line)) {
         const std::size_t first = line.find_first_not_of(" \t\r");
@@ -575,6 +576,9 @@ int update_ceng(int argc, char* argv[]) {
 
             const std::string version =
                 release.at("tag_name").get<std::string>();
+            if (is_deprecated_version(version)) {
+                continue;
+            }
             if (release_channel(version) != requested_channel) {
                 continue;
             }
@@ -676,6 +680,15 @@ int downgrade_ceng(int argc, char* argv[]) {
             }
 
             nlohmann::json metadata = read_backup_metadata(executable);
+            const std::string backup_version =
+                metadata.value("version", "unknown");
+
+            if (is_deprecated_version(backup_version)) {
+                std::cout << "The local backup "
+                          << backup_version
+                          << " is deprecated and cannot be restored.\n";
+                return 0;
+            }
 
             const std::filesystem::path temporary = executable.string() + ".current";
 
@@ -709,7 +722,9 @@ int downgrade_ceng(int argc, char* argv[]) {
             write_backup_metadata(executable, "unknown");
 #endif
             std::cout << "Local version restored.\n";
-            std::cout << "Restart ceng to use the restored version.\n";
+#if defined(_WIN32)
+            std::cout << "\nRestart ceng to use the restored version.\n";
+#endif
             return 0;
         }
         char executable_name[] = "ceng";
