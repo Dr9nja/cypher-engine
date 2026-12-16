@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.0.1-beta
+## v0.3.0.2-beta
 
 > [!WARNING]
 > This is a beta build. It may contain unstable or experimental features. Bug reports are appreciated!!
