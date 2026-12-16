@@ -15,6 +15,14 @@
 - New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it. (introduced in v0.3.0-nightly)
 - New CLI command `ceng downgrade` to get older stable release version and also updated `ceng upgrade` to support tags: `-nightly`, `-alpha`, `-beta`, `-rc`. without a flag, `-stable` used by default
 
+### Fixed
+- Fixed Windows version of a build, when `ceng update` was returning "Error! Unsupported protocol."
+
+### Beta testers
+
+- [@nekit00](https://github.com/nekit00) — Testing Windows version of a CLI
+
+
 
 ## v0.2.0.5-stable
 
