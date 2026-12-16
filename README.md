@@ -17,34 +17,19 @@ While primarily a 2D engine, experimental 3D capabilities and optional Lua-inspi
 
 The goal is to be anyOS (Cross-OS), but macOS is currently the primary development platform.
 
-## Building
+## Where can i install it?
 
-Requirements:
-- C++20 compatible compiler
-- CMake 3.20 or newer
-
-```bash
-cmake -S . -B build
-cmake --build build
-```
-
-## CLI usage
-
-```bash
-ceng --version
-ceng read -file <path> [-key <hex>]
-ceng studio
-ceng update
-```
+You can install the latest version on the [Cypher Engine Releases page](https://github.com/Dr9nja/cypher-engine/releases).
 
 ## Currently developed
 
-- make CLI command `ceng update` to request this repository for an update.
+- Refactoring and extending CLI commands and theit functionality.
 
 ## Plans
 
 - [x] Custom `.cypk` asset packages and encryption
 - [x] Update packages using CLI command
+- [x] Backup system so user can get back to the version they had before update
 - [ ] Be able to download via Homebrew/Winget
 - [ ] Native graphics backends for macOS, Linux and Windows
 - [ ] Native C++ game development API
@@ -63,4 +48,4 @@ ceng update
 Development details and full release history are maintained in
 [CHANGELOG.md](./CHANGELOG.md).
 
-;3
+>;3
