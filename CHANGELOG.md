@@ -18,6 +18,9 @@
 
 ## v0.2.0.5-stable
 
+> [!WARNING]
+> Deprecated: This version is no longer supported. It cannot be downloaded as a downgrade or restored from a local backup.
+
 ### Description
 
 **Released:** December 15, 2026
@@ -29,6 +32,9 @@
 - Fixed version normalization so `ceng update` correctly reports that it is up to date when the installed and latest versions match.
 
 ## v0.2.0.4-stable
+
+> [!WARNING]
+> Deprecated: This version is no longer supported. It cannot be downloaded as a downgrade or restored from a local backup.
 
 ### Description
 
