@@ -81,6 +81,33 @@ nlohmann::json read_backup_metadata(
     return metadata;
 }
 
+bool is_deprecated_version(const std::string& version) {
+    std::string normalized =
+        version.starts_with("v") ? version.substr(1) : version;
+
+    const std::size_t channel_separator =
+        normalized.find('-');
+    if (channel_separator != std::string::npos) {
+        normalized.resize(channel_separator);
+    }
+
+    std::istringstream parts(normalized);
+    std::string major;
+    std::string minor;
+
+    if (!std::getline(parts, major, '.') ||
+        !std::getline(parts, minor, '.')) {
+        return false;
+    }
+
+    try {
+        return std::stoi(major) == 0 &&
+               std::stoi(minor) == 2;
+    } catch (...) {
+        return false;
+    }
+}
+
 void create_backup(const std::filesystem::path& executable) {
     std::error_code error;
 
