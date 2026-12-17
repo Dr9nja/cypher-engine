@@ -232,3 +232,32 @@ jobs:
           body_path: release-notes.md
           files: |
             assets/*
+  homebrew:
+    name: Update Homebrew Tap
+    needs: 
+      - metadata
+      - release
+    # runs on -stable only
+    if: needs.metadata.outputs.channel == 'stable'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Unix Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ceng-*
+          path: assets
+          merge-multiple: true
+
+      - name: Checkout homebrew-tap
+        uses: actions/checkout@v4
+        with:
+          # my specialized homebrew-tap page :3
+          repository: Dr9nja/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+
+      - name: Generate Formula/ceng.rb
+        shell: bash
+        run: |
+          
+          
