@@ -284,3 +284,24 @@ jobs:
                 sha256 "${SHA_MAC_AMD}"
               end
             end
+
+            on_linux do
+              if Hardware::CPU.arm?
+                url "https://github.com{REPO}/releases/download/${TAG}/ceng-linux-arm64"
+                sha256 "${SHA_LINUX_ARM}"
+              else
+                url "https://github.com{REPO}/releases/download/${TAG}/ceng-linux-amd64"
+                sha256 "${SHA_LINUX_AMD}"
+              end
+            end
+
+            def install
+              binary_name = Dir["ceng-*"].first
+              bin.install binary_name => "ceng"
+            end
+
+            test do
+              system "#{bin}/ceng", "-v"
+            end
+          end
+
