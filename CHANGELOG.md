@@ -4,13 +4,14 @@
 
 ### Description
 
-**Released:** December 16, 2026
+**Released:** December 17, 2026
 
 - Refactoring and extending CLI commands.
 
 ### Added 
 - New CLI command `ceng --shell` and `ceng -s` for dedicated shell mode with provided controls for it. (introduced in v0.3.0-nightly)
 - New CLI command `ceng downgrade` to get older stable release version and also updated `ceng upgrade` to support tags: `-nightly`, `-alpha`, `-beta`, `-rc`. without a flag, `-stable` used by default
+- Homebrew install with `brew install Dr9nja/tap/ceng`!
 
 ### Fixed
 - Fixed Windows version of a build, when `ceng update` was returning "Error! Unsupported protocol."
