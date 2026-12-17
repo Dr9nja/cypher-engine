@@ -259,5 +259,28 @@ jobs:
       - name: Generate Formula/ceng.rb
         shell: bash
         run: |
+          VERSION="${{ needs.metadata.outputs.version }}"
+          TAG="${{ github.ref_name }}"
+          REPO="${{ github.repository }}"
+
+          SHA_MAC_ARM=$(awk 'print $1') assets/ceng-macos-arm64.sha256)
+          SHA_MAC_AMD=$(awk 'print $1') assets/ceng-macos-amd64.sha256)
+          SHA_LINUX_ARM=$(awk 'print $1') assets/ceng-linux-arm64.sha256)
+          SHA_INUX_AMD=$(awk 'print $1') assets/ceng-linux-amd64.sha256)
           
-          
+          mkdir -p tap/Formula
+          cat <<EOF > tap/Formula/ceng.rb
+          class Ceng < Formula
+            desc "Ceng CLI"
+            homepage "https://github.com{REPO}"
+            version "${VERSION}"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com{REPO}/releases/download/${TAG}/ceng-macos-arm64"
+                sha256 "${SHA_MAC_ARM}"
+              else
+                url "https://github.com{REPO}/releases/download/${TAG}/ceng-macos-amd64"
+                sha256 "${SHA_MAC_AMD}"
+              end
+            end
