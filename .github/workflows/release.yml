@@ -304,4 +304,17 @@ jobs:
               system "#{bin}/ceng", "-v"
             end
           end
+          EOF
+      - name: Commit and push formula
+        working-directory: tap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add Formula/ceng.rb
+          if git diff --staged --quiet; then
+            echo "No formula changes to commit :_("
+          else
+            git commit -m "ceng ${{ needs.metadata.outputs.version }}"
+            git push
+          fi
 
