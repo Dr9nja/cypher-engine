@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.1-stable
+
+**Released:** 
+
+- Bug fixes and CLI expansions.
+
+### Fixed
+- 
+
 ## v0.3.0-stable
 
 ### Description
