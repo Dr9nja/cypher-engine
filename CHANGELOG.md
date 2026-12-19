@@ -2,9 +2,15 @@
 
 ## v0.3.1-stable
 
-**Released:** 
+### Description
 
-- Bug fixes and CLI expansions.
+**Released:** December X, 2026
+
+- App bundles, bug fixes, and CLI expansions.
+
+### Added
+- macOS app shortcut that starts `ceng studio`
+- Icon package `.icns` in `/source` for macOS
 
 ### Fixed
 - 
