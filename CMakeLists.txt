@@ -148,20 +148,31 @@ endif()
 
 # Installation
 
-install(TARGETS ceng
-    RUNTIME DESTINATION bin
-)
-
 if(APPLE AND NOT CENG_CI_BUILD)
+    install(TARGETS ceng-app
+        BUNDLE DESTINATION .
+    )
+	
+    install(TARGETS ceng
+        RUNTIME DESTINATION "Cypher Studio.app/Contents/MacOS"
+    )
+
     set(CPACK_GENERATOR "DragNDrop")
     set(CPACK_PACKAGE_NAME "Cypher Studio")
     set(CPACK_PACKAGE_VENDOR "Dr9nja")
     set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
-    set(CPACK_PACKAGE_FILE_NAME
-        "Cypher-Studio-${PROJECT_VERSION}"
-    )
+    set(CPACK_PACKAGE_FILE_NAME "Cypher-Studio-${PROJECT_VERSION}")
     set(CPACK_DMG_VOLUME_NAME "Cypher Studio")
-    set(CPACK_PACKAGE_INSTALL_DIRECTORY "Cypher Studio")
-    set(CPACK_COMPONENTS_ALL Unspecified)
+    set(CPACK_DMG_DISABLE_APPLICATIONS_SYMLINK OFF)
+
+    # Visual polish hooks
+    set(CPACK_DMG_BACKGROUND_IMAGE "${CMAKE_CURRENT_SOURCE_DIR}/assets/dmg-bg.tiff")
+    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/setup_dmg.scpt")
+    set(CPACK_PACKAGE_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns")
+
     include(CPack)
+else()
+    install(TARGETS ceng
+        RUNTIME DESTINATION bin
+    )
 endif()
