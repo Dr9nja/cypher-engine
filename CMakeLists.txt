@@ -105,7 +105,7 @@ if(APPLE AND NOT CENG_CI_BUILD)
     add_executable(ceng-app MACOSX_BUNDLE ${CENG_SOURCES})
 
     set_target_properties(ceng-app PROPERTIES
-        OUTPUT_NAME "ceng"
+        OUTPUT_NAME "ceng-visual"
         MACOSX_BUNDLE_BUNDLE_NAME "Cypher Studio"
         MACOSX_BUNDLE_GUI_IDENTIFIER "com.dr9nja.cypher-engine"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
