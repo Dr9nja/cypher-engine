@@ -153,7 +153,15 @@ install(TARGETS ceng
 )
 
 if(APPLE AND NOT CENG_CI_BUILD)
-    install(TARGETS ceng-app
-        BUNDLE DESTINATION Applications
+    set(CPACK_GENERATOR "DragNDrop")
+    set(CPACK_PACKAGE_NAME "Cypher Studio")
+    set(CPACK_PACKAGE_VENDOR "Dr9nja")
+    set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+    set(CPACK_PACKAGE_FILE_NAME
+        "Cypher-Studio-${PROJECT_VERSION}"
     )
+    set(CPACK_DMG_VOLUME_NAME "Cypher Studio")
+    set(CPACK_PACKAGE_INSTALL_DIRECTORY "Cypher Studio")
+    set(CPACK_COMPONENTS_ALL Unspecified)
+    include(CPack)
 endif()
