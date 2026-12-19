@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cypher-engine VERSION 0.3.0 LANGUAGES CXX)
+project(cypher-engine VERSION 0.3.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,95 +7,142 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
-set(CENG_RELEASE_CHANNEL "stable" CACHE STRING "Update channel: nightly, alpha, beta, rc, or stable")
+set(
+    CENG_RELEASE_CHANNEL
+    "stable"
+    CACHE STRING
+    "Update channel: nightly, alpha, beta, rc, or stable"
+)
 
 include(FetchContent)
 
-# dependencies
+# Dependencies
 
 FetchContent_Declare(
-	nlohmann_json
-	GIT_REPOSITORY https://github.com/nlohmann/json.git
-	GIT_TAG v3.11.1
-	GIT_SHALLOW TRUE
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.1
+    GIT_SHALLOW TRUE
 )
 
 if(NOT CENG_CI_BUILD)
-	set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as a shared library" FORCE)
-	set(SDL_STATIC ON CACHE BOOL "Build SDL3 as a static library" FORCE)
+    set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as a shared library" FORCE)
+    set(SDL_STATIC ON CACHE BOOL "Build SDL3 as a static library" FORCE)
 
-	FetchContent_Declare(
-		SDL3
-		GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-		GIT_TAG release-3.2.0
-		GIT_SHALLOW TRUE
-	)
-	FetchContent_MakeAvailable(SDL3)
+    FetchContent_Declare(
+        SDL3
+        GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+        GIT_TAG release-3.2.0
+        GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(SDL3)
 
-	find_package(CURL QUIET)
+    find_package(CURL QUIET)
 
-	if(NOT CURL_FOUND)
-		FetchContent_Declare(
-			curl
-			GIT_REPOSITORY https://github.com/curl/curl.git
-			GIT_TAG curl-8_11_1
-			GIT_SHALLOW TRUE
-		)
+    if(NOT CURL_FOUND)
+        FetchContent_Declare(
+            curl
+            GIT_REPOSITORY https://github.com/curl/curl.git
+            GIT_TAG curl-8_11_1
+            GIT_SHALLOW TRUE
+        )
 
-		set(BUILD_CURL_EXE OFF CACHE BOOL "" FORCE)
-		set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-		set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
-		set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-		set(CURL_USE_SCHANNEL ON CACHE BOOL "" FORCE)
+        set(BUILD_CURL_EXE OFF CACHE BOOL "" FORCE)
+        set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+        set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+        set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+        set(CURL_USE_SCHANNEL ON CACHE BOOL "" FORCE)
 
-		FetchContent_MakeAvailable(curl)
-	endif()
+        FetchContent_MakeAvailable(curl)
+    endif()
 endif()
-
-# final fetch
 
 FetchContent_MakeAvailable(nlohmann_json)
 
-# ------------
-
-add_executable(ceng 
-	src/main.cpp
-	src/CLI.cpp
-	src/ReadFile.cpp
-	src/CyphPackage.cpp
-	src/Updater.cpp
+set(CENG_SOURCES
+    src/main.cpp
+    src/CLI.cpp
+    src/ReadFile.cpp
+    src/CyphPackage.cpp
+    src/Updater.cpp
 )
 
-# dependencies usage
+# CLI executable
+
+add_executable(ceng ${CENG_SOURCES})
 
 target_compile_definitions(ceng PRIVATE
-	CENG_VERSION="${PROJECT_VERSION}"
-	CENG_RELEASE_CHANNEL="${CENG_RELEASE_CHANNEL}"
+    CENG_VERSION="${PROJECT_VERSION}"
+    CENG_RELEASE_CHANNEL="${CENG_RELEASE_CHANNEL}"
 )
 
-if(NOT CENG_CI_BUILD)
-    target_link_libraries(ceng PRIVATE
-		SDL3::SDL3-static
-		CURL::libcurl
-	)
-else()
+if(CENG_CI_BUILD)
     target_compile_definitions(ceng PRIVATE CENG_CI_BUILD=1)
-endif()
-
-target_link_libraries(ceng PRIVATE 
-		nlohmann_json::nlohmann_json
-		)
-
-# ------------------
-
-if(MSVC)
-	target_compile_options(ceng PRIVATE /W4)
 else()
-	target_compile_options(ceng PRIVATE -Wall -Wextra -Wpedantic)
+    target_link_libraries(ceng PRIVATE
+        SDL3::SDL3-static
+        CURL::libcurl
+    )
 endif()
+
+target_link_libraries(ceng PRIVATE
+    nlohmann_json::nlohmann_json
+)
 
 target_include_directories(ceng PRIVATE
-	${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-install(TARGETS ceng DESTINATION bin)
+if(MSVC)
+    target_compile_options(ceng PRIVATE /W4)
+else()
+    target_compile_options(ceng PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+# macOS application bundle
+
+if(APPLE AND NOT CENG_CI_BUILD)
+    add_executable(ceng-app MACOSX_BUNDLE ${CENG_SOURCES})
+
+    set_target_properties(ceng-app PROPERTIES
+        OUTPUT_NAME "ceng"
+        MACOSX_BUNDLE_BUNDLE_NAME "ceng"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "com.dr9nja.cypher-engine"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+    )
+
+    target_compile_definitions(ceng-app PRIVATE
+        CENG_APP_BUNDLE=1
+        CENG_VERSION="${PROJECT_VERSION}"
+        CENG_RELEASE_CHANNEL="${CENG_RELEASE_CHANNEL}"
+    )
+
+    target_link_libraries(ceng-app PRIVATE
+        SDL3::SDL3-static
+        CURL::libcurl
+        nlohmann_json::nlohmann_json
+    )
+
+    target_include_directories(ceng-app PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+    )
+
+    if(MSVC)
+        target_compile_options(ceng-app PRIVATE /W4)
+    else()
+        target_compile_options(ceng-app PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endif()
+
+# Installation
+
+install(TARGETS ceng
+    RUNTIME DESTINATION bin
+)
+
+if(APPLE AND NOT CENG_CI_BUILD)
+    install(TARGETS ceng-app
+        BUNDLE DESTINATION Applications
+    )
+endif()
