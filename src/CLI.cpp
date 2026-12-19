@@ -53,7 +53,12 @@ int run_editor() {
             if (event.type == SDL_EVENT_QUIT ||
                 event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
                 running = false;
+                break;
             }
+        }
+
+        if (!running) {
+            break;
         }
 
         if (!SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255) ||
@@ -100,7 +105,7 @@ int read_file(const std::string& filepath, const std::string& key) {
 
             std::cout << "Opened package: " << filepath << "\n";
             std::cout << "Name: " << package.name << "\n";
-            std::cout << "Engine version" << package.engine_version << "\n";
+            std::cout << "Engine version " << package.engine_version << "\n";
             std::cout << "Build number " << package.build_number << "\n";
             std::cout << "Assets: " << package.assets.size() << "\n";
 
@@ -158,7 +163,7 @@ int run_shell() {
 
     std::string line;
 
-    while (true) { 
+    while (true) {
         std::cout << "ceng> " <<std::flush;
 
         if (!std::getline(std::cin, line)) {
