@@ -110,7 +110,18 @@ if(APPLE AND NOT CENG_CI_BUILD)
         MACOSX_BUNDLE_GUI_IDENTIFIER "com.dr9nja.cypher-engine"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+		MACOSX_BUNDLE_ICON_FILE "ceng.icns"
     )
+
+	target_sources(ceng-app PRIVATE
+    	"${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns"
+	)
+
+	set_source_files_properties(
+		"${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns"
+		PROPERTIES
+			MACOSX_PACKAGE_LOCATION Resources
+	)
 
     target_compile_definitions(ceng-app PRIVATE
         CENG_APP_BUNDLE=1
