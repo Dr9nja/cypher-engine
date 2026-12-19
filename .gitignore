@@ -3,3 +3,5 @@ build-ci/
 .DS_Store
 .vscode/
 dev_tools/
+_CPack_Packages/
+Cypher-Studio*
