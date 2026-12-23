@@ -197,12 +197,19 @@ void write_cypk_asset(
 
     std::ofstream out_file(output_path, std::ios::binary);
     if (!out_file.is_open()) {
-        throw std::runtime_error("Failed to open file " + out_file.to_string());
+        throw std::runtime_error("Failed to open file " + out_file.string());
     }
 
+    if (!data.empty){
+        out_file.write(
+            reinterpret_cast<const char*>(data.data()),
+            static_cast<std::streamsize>(data.size())
+        );
+    }
 
-
-
+    if (!out_file) {
+        throw std::runtime_error("Cannot write into the file " + output_path.string());
+    }
 }
 
 } // namespace ceng
