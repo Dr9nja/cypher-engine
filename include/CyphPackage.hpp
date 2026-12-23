@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <filesystem>
 
 namespace ceng {
 
@@ -30,6 +31,12 @@ CyphPackage read_cypk_package(const std::string& filepath);
 std::vector<std::uint8_t> read_cypk_package(
     const CyphPackage& package,
     const CyphAsset& asset
+);
+
+void write_cypk_asset(
+    const CyphPackage& package,
+    const CyphAsset& asset,
+    const std::filesystem::path& path
 );
 
 }

@@ -128,7 +128,7 @@ CyphPackage read_cypk_package(const std::string& filepath) {
                 "Invalid .cypk manifest: each asset must be an object."
             );
         }
-        CyphAsset asset;
+        CyphAsset asset{};
 
         asset.path = entry.at("path").get<std::string>();
         asset.type = entry.at("type").get<std::string>();
@@ -182,7 +182,7 @@ std::vector<std::uint8_t> read_cypk_asset(
     };
 }
 
-void write_cypk_asset(
+void write_cypk_package(
     const CyphPackage& package,
     const CyphAsset& asset,
     const std::filesystem::path& output_path
@@ -195,7 +195,6 @@ void write_cypk_asset(
     }
 
     // opening file as a binary
-
     std::ofstream out_file(output_path, std::ios::binary);
     if (!out_file.is_open()) {
         throw std::runtime_error("Failed to open file " + output_path.string());
