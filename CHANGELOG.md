@@ -4,16 +4,14 @@
 
 ### Description
 
-**Released:** December X, 2026
+**Released:** December 23, 2026
 
 - App bundles, bug fixes, and CLI expansions.
 
 ### Added
 - macOS app shortcut that starts `ceng studio`
 - Icon package `.icns` in `/source` for macOS
-
-### Fixed
-- 
+- Early stages for write and template file handling
 
 ## v0.3.0-stable
 
