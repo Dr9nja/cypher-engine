@@ -1,4 +1,5 @@
 #include "CLI.hpp"
+#include "Ansi.hpp"
 
 #include "CyphPackage.hpp"
 #include "ReadFile.hpp"
@@ -210,7 +211,7 @@ int run_shell() {
 
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cout << logo << usage;
+        std::cout << std::string(ansi::green) << logo << std::string(ansi::reset) << usage;
         return 0;
     }
 
