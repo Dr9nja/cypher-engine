@@ -181,5 +181,14 @@ std::vector<std::uint8_t> read_cypk_asset(
     };
 }
 
+std::vector<std::uint8_t> write_cypk_asset(
+    const CyphPackage& package,
+    const CyphAsset& asset,
+    const std::filesystem::path& output_path
+){
+    
+
+}
+
 } // namespace ceng
 
