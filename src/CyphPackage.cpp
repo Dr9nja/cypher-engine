@@ -189,6 +189,18 @@ void write_cypk_asset(
     // get raw data with vector
     const std::vector<std::uint8_t> data = read_cypk_package(package, asset);
 
+    if (output_path.has_parent_path()){
+        std::filesystem::create_directories(output_path.parent_path());
+    }
+
+    // opening file as a binary
+
+    std::ofstream out_file(output_path, std::ios::binary);
+    if (!out_file.is_open()) {
+        throw std::runtime_error("Failed to open file " + out_file.to_string());
+    }
+
+
 
 
 }
