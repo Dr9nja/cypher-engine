@@ -24,10 +24,27 @@ jobs:
         shell: bash
         run: |
           cmake_version="$(
-            sed -n 's/^project([^)]*VERSION \([^ ]*\).*/\1/p' CMakeLists.txt
+            awk '
+              /project\(/ {
+                if (match($0, /VERSION[[:space:]]+[^[:space:])]+/)) {
+                  value = substr($0, RSTART, RLENGTH)
+                  sub(/^VERSION[[:space:]]+/, "", value)
+                  print value
+                  exit
+                }
+              }
+            ' CMakeLists.txt
           )"
+
           cmake_channel="$(
-            sed -n 's/^set(CENG_RELEASE_CHANNEL "\([^"]*\)".*/\1/p' CMakeLists.txt
+            awk '
+              /CENG_RELEASE_CHANNEL/ { found=1; next }
+              found && /^[[:space:]]*"[^"]+"/ {
+                gsub(/"/, "")
+                print $1
+                exit
+              }
+            ' CMakeLists.txt
           )"
 
           tag="${GITHUB_REF_NAME}"
