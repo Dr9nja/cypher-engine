@@ -128,7 +128,7 @@ CyphPackage read_cypk_package(const std::string& filepath) {
                 "Invalid .cypk manifest: each asset must be an object."
             );
         }
-        CyphAsset asset{};
+        CyphAsset asset;
 
         asset.path = entry.at("path").get<std::string>();
         asset.type = entry.at("type").get<std::string>();
@@ -157,7 +157,7 @@ CyphPackage read_cypk_package(const std::string& filepath) {
     return package;
 }
 
-std::vector<std::uint8_t> read_cypk_asset(
+std::vector<std::uint8_t> read_cypk_package(
     const CyphPackage& package,
     const CyphAsset& asset
 ){

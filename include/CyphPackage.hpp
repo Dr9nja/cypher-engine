@@ -28,6 +28,7 @@ struct CyphPackage
 };
 
 CyphPackage read_cypk_package(const std::string& filepath);
+
 std::vector<std::uint8_t> read_cypk_package(
     const CyphPackage& package,
     const CyphAsset& asset
