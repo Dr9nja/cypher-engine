@@ -197,7 +197,7 @@ void write_cypk_asset(
 
     std::ofstream out_file(output_path, std::ios::binary);
     if (!out_file.is_open()) {
-        throw std::runtime_error("Failed to open file " + out_file.string());
+        throw std::runtime_error("Failed to open file " + output_path.string());
     }
 
     if (!data.empty()){
