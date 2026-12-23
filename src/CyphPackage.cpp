@@ -200,7 +200,7 @@ void write_cypk_asset(
         throw std::runtime_error("Failed to open file " + out_file.string());
     }
 
-    if (!data.empty){
+    if (!data.empty()){
         out_file.write(
             reinterpret_cast<const char*>(data.data()),
             static_cast<std::streamsize>(data.size())
