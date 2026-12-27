@@ -75,8 +75,11 @@ bool ceng_ui_add_button(CengUI *ui, CengUIButton button);
 
 void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event);
 
-
-
+size_t ceng_ui_build_draw_commands(
+    const CengUI *ui,
+    CengUIDrawCommand *commands,
+    size_t capacity
+);
 
 #ifdef _cplusplus
 }
