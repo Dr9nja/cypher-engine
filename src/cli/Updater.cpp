@@ -2,8 +2,8 @@
 
 #ifndef CENG_CI_BUILD
 
-#include "Updater.hpp"
-#include "Ansi.hpp"
+#include "cli/Updater.hpp"
+#include "cli/Ansi.hpp"
 
 #include <nlohmann/json.hpp>
 #include <curl/curl.h>

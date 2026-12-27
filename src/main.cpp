@@ -1,4 +1,4 @@
-#include "CLI.hpp"
+#include "cli/CLI.hpp"
 
 int main(int argc, char* argv[]) {
 

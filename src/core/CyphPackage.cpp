@@ -1,5 +1,5 @@
-#include "CyphPackage.hpp"
-#include "ReadFile.hpp"
+#include "core/CyphPackage.hpp"
+#include "core/ReadFile.hpp"
 
 #include <nlohmann/json.hpp>
 
