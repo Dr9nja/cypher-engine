@@ -3,7 +3,6 @@
 #include <fstream>
 #include <iterator>
 #include <stdexcept>
-#include "Ansi.hpp"
 
 std::vector<std::uint8_t> read_file_bytes(
     const std::string& filepath
@@ -13,7 +12,7 @@ std::vector<std::uint8_t> read_file_bytes(
     if (!file){ /*using rintime error so CLI can then use e.what()
                 to declare what went wrong */
         throw std::runtime_error (
-           ansi::red_text("Could not open file: " + filepath)
+           "Could not open file: " + filepath
         );
     }
 
