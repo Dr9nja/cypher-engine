@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.4.0-stable
+
+### Description
+
+**Released** December X, 2026
+
+- Colors, visual changes, app bundles finetunes.
+
+### Added
+- Colorful CLI!!
+- Tab autocomplete for CLI commands. !!! need to add
+- Small improvements.
+-
+
+### Fixed
+- Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release. !!! need to fix
+-
+
 ## v0.3.1-stable
 
 ### Description
