@@ -1,6 +1,6 @@
 # cypher-engine — a custom game engine
 
-<img width="256" height="256" alt="cypher-engine-logo" src="assets/ceng.iconset/icon_256x256.png"/>
+<img width="256" height="256" alt="cypher-engine-logo" src="branding/ceng.iconset/icon_256x256.png"/>
 
 ## Cypher Engine (ceng) is a custom 2D game engine written in C++ and built using CMake.
 
