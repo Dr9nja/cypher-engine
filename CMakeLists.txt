@@ -167,7 +167,7 @@ if(APPLE AND NOT CENG_CI_BUILD)
 
     # Visual polish hooks
     set(CPACK_DMG_BACKGROUND_IMAGE "${CMAKE_CURRENT_SOURCE_DIR}/branding/packaging/macOS/dmg-bg.tiff")
-    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/branding/packaging/macOS/setup_dmg.applescript")
+    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/branding/packaging/macOS/setup_dmg.applescript")
     set(CPACK_PACKAGE_ICON "${CMAKE_CURRENT_SOURCE_DIR}/branding/ceng.icns")
 
     include(CPack)
