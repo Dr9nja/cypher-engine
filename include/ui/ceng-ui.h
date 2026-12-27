@@ -8,4 +8,27 @@
 extern "C" {
 #endif
 
+#define CENG_UI_MAX_BUTTONS 8
+
+typedef struct 
+{
+    unsigned char r, g, b, a;
+} CengUIColor;
+
+typedef struct 
+{
+    float x, y, width, height;
+} CengUIRect;
+
+typedef void (*CengUIClickHandler)(void *user_data);
+
+typedef struct 
+{
+    const char *label;
+    CengUIColor background;
+    CengUIColor foreground;
+    CengUIClickHandler on_click;
+    void *user_data'
+} CengUIButton;
+
 }
