@@ -8,7 +8,7 @@ on run argv
             set current view of container window to icon view
             set toolbar visible of container window to false
             set statusbar visible of container window to false
-            set the bounds of container window to {400, 100, 1000, 500}
+            set the bounds of container window to {400, 100, 1000, 550}
 
             set viewOptions to icon view options of container window
             set arrangement of viewOptions to not arranged
