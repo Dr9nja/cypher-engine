@@ -48,6 +48,12 @@ typedef enum
     CENG_UI_POINTER_UP
 } CengUIEventType;
 
+typedef struct {
+    CengUIEventType type;
+    float x;
+    float y;
+} CengUIEvent;
+
 typedef enum
 {
     CENG_UI_DRAW_RECT,
@@ -64,6 +70,12 @@ typedef struct
 
 void ceng_ui_init(CengUI *ui);
 void ceng_ui_resize(CengUI *ui, float width, float height);
+
+bool ceng_ui_add_button(CengUI *ui, CengUIButton button);
+
+void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event);
+
+
 
 
 #ifdef _cplusplus
