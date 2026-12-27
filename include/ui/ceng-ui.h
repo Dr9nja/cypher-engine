@@ -62,5 +62,12 @@ typedef struct
     const char *text;
 } CengUIDrawCommand;
 
+void ceng_ui_init(CengUI *ui);
+void ceng_ui_resize(CengUI *ui, float width, float height);
 
+
+#ifdef _cplusplus
 }
+#endif
+
+#endif
