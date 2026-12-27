@@ -48,6 +48,19 @@ typedef enum
     CENG_UI_POINTER_UP
 } CengUIEventType;
 
+typedef enum
+{
+    CENG_UI_DRAW_RECT,
+    CENG_UI_DRAW_TEXT
+} CengUIDrawType;
+
+typedef struct 
+{
+    CengUIDrawType type;
+    CengUIRect rect;
+    CengUIColor color;
+    const char *text;
+} CengUIDrawCommand;
 
 
 }
