@@ -16,7 +16,10 @@
 
 ### Fixed
 - Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release. !!! need to fix
--
+
+### Changed
+- Sources and headers are organized into `cli/`, `core/`, and `studio/`
+modules under `src/` and `include/`.
 
 ## v0.3.1-stable
 
