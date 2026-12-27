@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#ifdef _cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -28,7 +28,7 @@ typedef struct
     CengUIColor background;
     CengUIColor foreground;
     CengUIClickHandler on_click;
-    void *user_data
+    void *user_data;
 } CengUIButton;
 
 typedef struct
@@ -81,7 +81,7 @@ size_t ceng_ui_build_draw_commands(
     size_t capacity
 );
 
-#ifdef _cplusplus
+#ifdef __cplusplus
 }
 #endif
 
