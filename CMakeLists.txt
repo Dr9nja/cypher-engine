@@ -106,19 +106,19 @@ if(APPLE AND NOT CENG_CI_BUILD)
 
     set_target_properties(ceng-app PROPERTIES
         OUTPUT_NAME "Cypher Studio"
-        MACOSX_BUNDLE_BUNDLE_NAME "ceng-visual"
-        MACOSX_BUNDLE_GUI_IDENTIFIER "com.dr9nja.cypher-engine"
+        MACOSX_BUNDLE_BUNDLE_NAME "Cypher Studio"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "org.cypherhub.cypher-engine"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
 		MACOSX_BUNDLE_ICON_FILE "ceng.icns"
     )
 
 	target_sources(ceng-app PRIVATE
-    	"${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns"
+    	"${CMAKE_CURRENT_SOURCE_DIR}/branding/ceng.icns"
 	)
 
 	set_source_files_properties(
-		"${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns"
+		"${CMAKE_CURRENT_SOURCE_DIR}/branding/ceng.icns"
 		PROPERTIES
 			MACOSX_PACKAGE_LOCATION Resources
 	)
@@ -166,9 +166,9 @@ if(APPLE AND NOT CENG_CI_BUILD)
     set(CPACK_DMG_DISABLE_APPLICATIONS_SYMLINK OFF)
 
     # Visual polish hooks
-    set(CPACK_DMG_BACKGROUND_IMAGE "${CMAKE_CURRENT_SOURCE_DIR}/assets/dmg-bg.tiff")
-    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/setup_dmg.scpt")
-    set(CPACK_PACKAGE_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/ceng.icns")
+    set(CPACK_DMG_BACKGROUND_IMAGE "${CMAKE_CURRENT_SOURCE_DIR}/branding/packaging/macOS/dmg-bg.tiff")
+    set(CPACK_DMG_DS_STORE_SETUP_SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/branding/packaging/macOS/setup_dmg.applescript")
+    set(CPACK_PACKAGE_ICON "${CMAKE_CURRENT_SOURCE_DIR}/branding/ceng.icns")
 
     include(CPack)
 else()
