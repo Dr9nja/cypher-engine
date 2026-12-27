@@ -28,7 +28,26 @@ typedef struct
     CengUIColor background;
     CengUIColor foreground;
     CengUIClickHandler on_click;
-    void *user_data'
+    void *user_data
 } CengUIButton;
+
+typedef struct
+{
+    CengUIButton buttons[CENG_UI_MAX_BUTTONS];
+    size_t button_count;
+
+    float width;
+    float height;
+
+    int pressed_button;
+} CengUI;
+
+typedef enum 
+{
+    CENG_UI_POINTER_DOWN,
+    CENG_UI_POINTER_UP
+} CengUIEventType;
+
+
 
 }
