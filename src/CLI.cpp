@@ -129,7 +129,10 @@ int read_file(const std::string& filepath, const std::string& key) {
         return 0;
 
     } catch (const std::exception& error) {
-        std::cerr << "Error! " << error.what() << "\n";
+        std::cerr << ansi::red_text(
+                         std::string("Error! ") + error.what()
+                     )
+                  << "\n";
         return 1;
     }
 }
@@ -211,7 +214,7 @@ int run_shell() {
 
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cout << std::string(ansi::green) << logo << std::string(ansi::reset) << usage;
+        std::cout << ansi::green << logo << ansi::reset << usage;
         return 0;
     }
 

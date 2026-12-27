@@ -3,6 +3,7 @@
 #ifndef CENG_CI_BUILD
 
 #include "Updater.hpp"
+#include "Ansi.hpp"
 
 #include <nlohmann/json.hpp>
 #include <curl/curl.h>
@@ -655,7 +656,10 @@ int update_ceng(int argc, char* argv[]) {
 
         return install_release(selected);
     } catch (const std::exception& error) {
-        std::cerr << "Error! " << error.what() << "\n";
+        std::cerr << ansi::red_text(
+                         std::string("Error! ") + error.what()
+                     )
+                  << "\n";
         return 1;
     }
 }
@@ -734,14 +738,17 @@ int downgrade_ceng(int argc, char* argv[]) {
 
         return update_ceng(3,arguments);
     }catch (const std::exception& error) {
-        std::cerr << "Error! " << error.what() << "\n";
+        std::cerr << ansi::red_text(
+                         std::string("Error! ") + error.what()
+                     )
+                  << "\n";
         return 1;
     }
 }
 
 } // namespace ceng
 
-#else // if its vitualized
+#else // if its virtualized
 
 namespace ceng {
     

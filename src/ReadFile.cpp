@@ -13,7 +13,7 @@ std::vector<std::uint8_t> read_file_bytes(
     if (!file){ /*using rintime error so CLI can then use e.what()
                 to declare what went wrong */
         throw std::runtime_error (
-           std::string(ansi::red) + "Could not open file: " + filepath + std::string(ansi::reset)
+           ansi::red_text("Could not open file: " + filepath)
         );
     }
 
