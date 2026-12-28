@@ -74,6 +74,9 @@ if(NOT CENG_CI_BUILD)
         ceng-ui
         SDL3::SDL3-static
     )
+
+    add_executable(ceng-ui-test EXCLUDE_FROM_ALL tests/main.c)
+    target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui)
 endif()
 
 set(CENG_SOURCES

@@ -22,6 +22,12 @@ static bool contains(CengUIRect rect, float x, float y)
            y < rect.y + rect.height;
 }
 
+void ceng_ui_init(CengUI *ui)
+{
+    *ui = (CengUI){0};
+    ui->pressed_button = -1;
+}
+
 void ceng_ui_resize(CengUI *ui, float width, float height)
 {
     ui->width = width;

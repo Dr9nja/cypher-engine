@@ -53,7 +53,7 @@ int main(void)
         return 1;
     }
 
-    bool running = false;
+    bool running = true;
     int exit_code = 0;
 
     while (running) {
@@ -65,18 +65,15 @@ int main(void)
             break;
         }
 
-        if (width <= 0 || height <= 0){
-            SDL_Delay(16);
-            continue;
-        }
+        if (width > 0 && height > 0) {
+            ceng_ui_resize(&ui, (float)width, (float)height);
 
-        ceng_ui_resize(&ui, (float)width, (float)height);
-
-        if (!SDL_SetRenderLogicalPresentation(
-                renderer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH)){
-            fprintf(stderr, "Logical presentation: %s\n", SDL_Error());
-            exit_code = 1;
-            break;
+            if (!SDL_SetRenderLogicalPresentation(
+                    renderer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH)){
+                fprintf(stderr, "Logical presentation: %s\n", SDL_GetError());
+                exit_code = 1;
+                break;
+            }
         }
 
         SDL_Event event;
@@ -87,6 +84,15 @@ int main(void)
             }else{
                 ceng_sdl3_ui_handle_event(&ui, &event);
             }
+        }
+
+        if (!running) {
+            break;
+        }
+
+        if (width <= 0 || height <= 0) {
+            SDL_Delay(16);
+            continue;
         }
 
         CengUIDrawCommand commands[CENG_UI_MAX_BUTTONS * 2];
