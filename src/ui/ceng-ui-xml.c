@@ -29,6 +29,15 @@ static void fail(ParserState *state, const char *message)
     
     state->failed = true;
 
-    
+    snprintf(
+        state->error->message,
+        sizeof(state->error->message),
+        "%s", message
+    );
+
+    state->error->message = (unsigned long)XML_GetCurrentLineNumber(state->parser);
+
+    XML_StopParser(state->parser, XML_FALSE);
 }
+
 
