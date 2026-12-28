@@ -1,10 +1,12 @@
 #include "ceng-ui.h"
+#include "ceng-ui-xml.h"
 #include "ceng-sdl3-ui.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
 #include <stdio.h>
+#include <string.h>
 
 static void new_project(void *user_data)
 {
@@ -12,8 +14,17 @@ static void new_project(void *user_data)
     puts("New project clicked");
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
+    const char *path = argc > 1 ? argv[1] : "tests/ui.xml";
+    CengUIDocument document;
+    CengUIXMLError error;
+
+    if (!ceng_ui_xml_load(path, &document, &error)){
+        fprintf(stderr, "UI XML error at line %lu: %s\n", error.line, error.message);
+        return 1;
+    }
+
     if (!SDL_Init(SDL_INIT_VIDEO)){
         fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
         return 1;
@@ -37,20 +48,27 @@ int main(void)
     CengUI ui;
     ceng_ui_init(&ui);
 
-    CengUIButton button = {
-        .label = "New Project",
-        .background = {98, 70, 234, 255},
-        .foreground = {255, 255, 255, 255},
-        .on_click = new_project,
-        .user_data = NULL
-    };
+    for (size_t i = 0; i < document.count; ++i) {
+        CengUIElement *element = &document.elements[i];
+        if (element->type != CENG_UI_ELEMENT_BUTTON) {
+            continue;
+        }
 
-    if (!ceng_ui_add_button(&ui, button)){
-        fprintf(stderr, "Cannot add button\n");
-        SDL_DestroyRenderer(renderer);
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-        return 1;
+        CengUIButton button = {
+            .label = element->text,
+            .background = {98, 70, 234, 255},
+            .foreground = {255, 255, 255, 255},
+            .on_click = strcmp(element->id, "new-project") == 0 ? new_project : NULL,
+            .user_data = NULL
+        };
+
+        if (!ceng_ui_add_button(&ui, button)){
+            fprintf(stderr, "Cannot add button: %s\n", element->id);
+            SDL_DestroyRenderer(renderer);
+            SDL_DestroyWindow(window);
+            SDL_Quit();
+            return 1;
+        }
     }
 
     bool running = true;
