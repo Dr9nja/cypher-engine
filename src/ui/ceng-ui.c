@@ -37,3 +37,32 @@ bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
     ui->buttons[ui->button_count++] = button;
     return true;
 }
+
+void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
+{
+    if (event->type == CENG_UI_POINTER_DOWN){
+        ui->pressed_button = -1;
+
+        for (size_t i = 0; i < ui->button_count; i++){
+            if (contains(button_rect(ui, i), event->x, event->y)){
+                ui->pressed_button = (int)i;
+                break;
+            }
+        }
+    }else if (event->type == CENG_UI_POINTER_UP){
+        int pressed = ui->pressed_button;
+        ui->pressed_button = -1;
+
+        if (pressed < 0 || (size_t)pressed >= ui->button_count){
+            return;
+        }
+
+        if (contains(button_rect(ui, (size_t)pressed), event->x, event->y)){
+            CengUIButton *button = &ui->button_count[pressed];
+
+            if (button->on_click) {
+                button->on_click(button->user_data);
+            }
+        }
+    }
+}
