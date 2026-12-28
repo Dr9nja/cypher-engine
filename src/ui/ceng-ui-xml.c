@@ -137,5 +137,16 @@ static void XMLCALL text_data(
         }
         return;
     }
+
+    size_t added = (size_t)lenght;
+
+    if (added >= CENG_UI_XML_MAX_TEXT - element->text_lenght){
+        fail(state, "Button text is too long.");
+        return;
+    }
+
+    memcpy(element->text + element->text_lenght, text, added);
+    element->text_lenght += added;
+    element->text[element->text_lenght] = '\0';
 }
 
