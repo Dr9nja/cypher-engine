@@ -248,5 +248,24 @@ bool ceng_ui_xml_load(
                     "Cannot create XML parser");
         return false;
     }
+
+    ParserState state = {
+        .parser = parser,
+        .error = error,
+        .current = -1
+    };
+
+    XML_SetUserData(parser, &state);
+    XML_SetElementHandler(parser, start_element, end_element);
+    XML_SetCharacterDataHandler(parser, text_data);
+    XML_SetStartDoctypeDeclHandler(parser, reject_doctype);
+
+    enum XML_Status status = XML_Parse(parser, buffer, (int)lenght, XML_TRUE);
+
+    if (status == XML_STATUS_ERROR && !state.failed){
+        error->line = (unsigned long)XML_GetCurrentLineNumber(parser);
+
+        
+    }
 }
 
