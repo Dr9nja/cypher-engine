@@ -105,4 +105,10 @@ int main(void)
             }
         SDL_Delay(16);
     }
+
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+
+    return exit_code;
 }
