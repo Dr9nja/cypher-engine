@@ -58,11 +58,45 @@ void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
         }
 
         if (contains(button_rect(ui, (size_t)pressed), event->x, event->y)){
-            CengUIButton *button = &ui->button_count[pressed];
+            CengUIButton *button = &ui->buttons[pressed];
 
             if (button->on_click) {
                 button->on_click(button->user_data);
             }
         }
     }
+}
+
+size_t ceng_ui_build_draw_commands(
+    const CengUI *ui,
+    CengUIDrawCommand *commands,
+    size_t capacity
+){
+    size_t required = ui->button_count * 2;
+
+    if (!commands || capacity < required){
+        return required;
+    }
+
+    for (size_t i = 0; i < ui->button_count; i++){
+        const CengUIButton *button = &ui->buttons[i];
+        CengUIRect rect = button_rect(ui, i);
+
+        commands[i * 2] = (CengUIDrawCommand){
+            .type = CENG_UI_DRAW_RECT,
+            .rect = rect,
+            .color = button->background
+        };
+
+        commands[i * 2 + 1] = (CengUIDrawCommand){
+            .type = CENG_UI_DRAW_TEXT,
+            .rect = {
+                .x = rect.x + 12.0f,
+                .y = rect.y + 16.0f
+            },
+            .color = button->foreground,
+            .text = button->label
+        };
+    }
+    return required;
 }
