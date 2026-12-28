@@ -53,5 +53,25 @@ int main(void)
         return 1;
     }
 
-    
+    bool running = false;
+    int exit_code = 0;
+
+    while (running) {
+        int width, height;
+
+        if (!SDL_GetWindowSize(window, &width, &height)){
+            fprintf(stderr, "Window size: %s\n", SDL_GetError());
+            exit_code = 1;
+            break;
+        }
+
+        if (width <= 0 || height <= 0){
+            SDL_Delay(16);
+            continue;
+        }
+
+        ceng_ui_resize(&ui, (float)width, (float)height);
+
+        
+    }
 }
