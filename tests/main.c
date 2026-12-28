@@ -72,6 +72,21 @@ int main(void)
 
         ceng_ui_resize(&ui, (float)width, (float)height);
 
-        
+        if (!SDL_SetRenderLogicalPresentation(
+                renderer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH)){
+            fprintf(stderr, "Logical presentation: %s\n", SDL_Error());
+            exit_code = 1;
+            break;
+        }
+
+        SDL_Event event;
+
+        while (SDL_PollEvent(&event)){
+            if (event.type == SDL_EVENT_QUIT){
+                running = false;
+            }else{
+                ceng_sdl3_ui_handle_event(&ui, &event);
+            }
+        }
     }
 }
