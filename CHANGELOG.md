@@ -12,7 +12,9 @@
 - Colorful CLI!!
 - Tab autocomplete for CLI commands. !!! need to add
 - Small improvements.
--
+- Portable `ceng-ui` foundation with button layout, click handling, and draw commands.
+- `ceng-sdl3-ui` adapter for SDL3 input and rendering.
+- Manual UI test app, available through the `ceng-ui-test` build target.
 
 ### Fixed
 - Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release. !!! need to fix
