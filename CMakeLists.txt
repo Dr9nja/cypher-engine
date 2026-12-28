@@ -61,12 +61,33 @@ FetchContent_MakeAvailable(nlohmann_json)
 
 # UI libraries
 
-add_library(ceng-ui STATIC src/ui/ceng-ui.c)
+find_package(EXPAT QUIET)
+if(NOT EXPAT_FOUND)
+    set(EXPAT_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+    set(EXPAT_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(EXPAT_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+    set(EXPAT_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+    set(EXPAT_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(
+        expat
+        GIT_REPOSITORY https://github.com/libexpat/libexpat.git
+        GIT_TAG R_2_6_4
+        GIT_SHALLOW TRUE
+        SOURCE_SUBDIR expat
+    )
+    FetchContent_MakeAvailable(expat)
+endif()
+
+add_library(ceng-ui STATIC src/ui/ceng-ui.c src/ui/ceng-ui-xml.c)
 target_compile_features(ceng-ui PUBLIC c_std_11)
+target_link_libraries(ceng-ui PUBLIC EXPAT::EXPAT)
 target_include_directories(ceng-ui PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/include/ui
 )
+
+add_executable(ceng-ui-xml-test EXCLUDE_FROM_ALL tests/ui-xml-test.c)
+target_link_libraries(ceng-ui-xml-test PRIVATE ceng-ui)
 
 if(NOT CENG_CI_BUILD)
     add_library(ceng-sdl3-ui STATIC src/ui/ceng-sdl3-ui.c)
@@ -77,6 +98,7 @@ if(NOT CENG_CI_BUILD)
 
     add_executable(ceng-ui-test EXCLUDE_FROM_ALL tests/main.c)
     target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui)
+    configure_file(tests/ui.xml tests/ui.xml COPYONLY)
 endif()
 
 set(CENG_SOURCES
