@@ -7,13 +7,15 @@
 
 #ifdef __cplusplus
 extern "C" {
+#endif
 
+void ceng_sdl3_ui_handle_event(CengUI *ui, const SDL_Event *event);
 
-
-
-
-
-
+bool ceng_sdl3_ui_draw(
+    SDL_Renderer *renderer,
+    const CengUIDrawCommand *commands,
+    size_t count
+);
 
 #ifdef __cplusplus
 }
