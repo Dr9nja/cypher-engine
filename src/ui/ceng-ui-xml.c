@@ -172,20 +172,20 @@ static void XMLCALL end_element(
         while (start < end && is_space(element->text[start])){
             ++start;
         }
-        while (end > end && is_space(element->text[end - 1])){
+        while (end > start && is_space(element->text[end - 1])){
             --end;
         }
 
-        size_t lenght = end - start;
+        size_t length = end - start;
 
-        if (lenght == 0){
+        if (length == 0){
             fail(state, "Button text cannot be empty.");
             return;
         }
 
-        memmove(element->text, element->text + start, lenght);
-        element->text[lenght] = '\0';
-        element->text_length = lenght;
+        memmove(element->text, element->text + start, length);
+        element->text[length] = '\0';
+        element->text_length = length;
     }
     state->current = element->parent;
 }
