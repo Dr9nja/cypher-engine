@@ -28,8 +28,28 @@ typedef struct
     char id[CENG_UI_XML_MAX_ID];
     char text[CENG_UI_XML_MAX_TEXT];
     size_t text_lenght;
-} CengUIElement
+} CengUIElement;
 
+typedef struct
+{
+    CengUIElement elements[CENG_UI_XML_MAX_ELEMENTS];
+    size_t count;
+} CengUIDocument;
+
+typedef struct
+{
+    char message[256];
+    unsigned long line;
+} CengUIXMLError;
+
+bool ceng_ui_xml_load(
+    const char *path,
+    CengUIDocument *document,
+    CengUIXMLError *error
+);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
-}
