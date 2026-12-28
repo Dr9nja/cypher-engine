@@ -22,5 +22,19 @@ int main(void)
     SDL_Window *window = NULL;
     SDL_Renderer *renderer = NULL;
 
-    
+    if (!SDL_CreateWindowAndRenderer(
+            "Test UI",
+            640,
+            480,
+            SDL_WINDOW_RESIZABLE,
+            &window,
+            &renderer)) {
+        fprintf(stderr, "Window creation: %s\n", SDL_GetError());
+        SDL_Quit();
+        return 1;
+    }
+
+    CengUI ui;
+    ceng_ui_init(&ui);
+
 }
