@@ -32,3 +32,22 @@ void ceng_sdl3_ui_handle_event(CengUI *ui, const SDL_Event *event)
     
     ceng_ui_handle_event(ui, &translated);
 }
+
+bool ceng_sdl3_ui_draw(
+    SDL_Renderer *renderer,
+    const CengUIDrawCommand *commands,
+    size_t count
+){
+    for (size_t i = 0; i < count; i++){
+        const CengUIDrawCommand *command = &commands[i];
+
+        if (!SDL_SetRenderDrawColor(
+                renderer,
+                command->color.r,
+                command->color.g,
+                command->color.b,
+                command->color.a)) {
+            return false;
+        }
+    }
+}
