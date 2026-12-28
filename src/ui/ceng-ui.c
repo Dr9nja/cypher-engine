@@ -21,3 +21,19 @@ static bool contains(CengUIRect rect, float x, float y)
            x < rect.x + rect.width &&
            y < rect.y + rect.height;
 }
+
+void ceng_ui_resize(CengUI *ui, float width, float height)
+{
+    ui->width = width;
+    ui->height = height;
+}
+
+bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
+{
+    if (ui->button_count >= CENG_UI_MAX_BUTTONS || !button.label){
+        return false;
+    }
+
+    ui->buttons[ui->button_count++] = button;
+    return true;
+}
