@@ -16,3 +16,19 @@ typedef struct
     bool failed;
 } ParserState;
 
+static bool is_space(char c)
+{
+    return c == ' ' || c == '\t' || c == '\r' || c == '\n';
+}
+
+static void fail(ParserState *state, const char *message)
+{
+    if (state->failed){
+        return;
+    }
+    
+    state->failed = true;
+
+    
+}
+
