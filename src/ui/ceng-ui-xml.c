@@ -223,5 +223,30 @@ bool ceng_ui_xml_load(
                     "Cannot open XML file: %s", path);
         return false;
     }
+    char buffer[MAX_XML_BYTES + 1];
+    size_t lenght = fread(buffer, 1, sizeof(buffer), file);
+    bool read_failed = ferror(file) != 0;
+
+    fclose(file);
+
+    if (read_failed){
+        snprintf(error->message, sizeof(error->message),
+                    "Cannot read XML file");
+        return false;
+    }
+
+    if (lenght > MAX_XML_BYTES){
+        snprintf(error->message, sizeof(error->message),
+                    "XML file is too large");
+        return false;
+    }
+
+    XML_Parser parser = XML_ParserCreate(NULL);
+
+    if (!parser){
+        snprintf(error->message, sizeof(error->message),
+                    "Cannot create XML parser");
+        return false;
+    }
 }
 
