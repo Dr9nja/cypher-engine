@@ -1,10 +1,10 @@
 # Changelog
 
-## v0.4.0-alpha
+## v0.4.0-beta
 
 ### Description
 
-**Released** December 27-28, 2026
+**Released** December 27-29, 2026
 
 - Colors, visual changes, UI libraries.
 
@@ -19,9 +19,10 @@
 - Portable `ceng-ui` foundation with button layout, click handling, and draw commands.
 - `ceng-sdl3-ui` adapter for SDL3 input and rendering.
 - Manual UI test app, available through the `ceng-ui-test` build target.
+- `ceng-ui-xml` and `ceng-ui-style` foundations for web-like ui format.
 
 ### Fixed
-- Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release. !!! need to fix
+- Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release.
 
 ### Changed
 - Sources and headers are organized into `cli/`, `core/`, and `studio/`
