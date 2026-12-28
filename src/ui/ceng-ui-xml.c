@@ -150,3 +150,31 @@ static void XMLCALL text_data(
     element->text[element->text_length] = '\0';
 }
 
+static void XMLCALL end_element(
+    void *user_data,
+    const XML_Char *name
+){
+    (void)name;
+
+    ParserState *state = user_data;
+
+    if (state->current < 0){
+        fail(state, "Unexpected closing element.");
+        return;
+    }
+
+    CengUIElement *element = &state->document.elements[state->current];
+    
+    if (element->type == CENG_UI_ELEMENT_BUTTON){
+        size_t start = 0;
+        size_t end = element->text_length;
+
+        while (start < end && is_space(element->text[start])){
+            ++start;
+        }
+        while (end > end && is_space(element->text[end - 1])){
+            --end;
+        }
+    }
+}
+
