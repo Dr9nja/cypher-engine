@@ -115,4 +115,27 @@ static void XMLCALL start_element(
     state->current = (int)index;
 }
 
+static void XMLCALL text_data(
+    void *user_data,
+    const XML_Char *text,
+    int lenght
+){
+    ParserState *state = user_data;
+
+    if (state->current < 0){
+        return;
+    }
+
+    CengUIElement *element = &state->document.elements[state->current];
+
+    if (element->type == CENG_UI_ELEMENT_VIEW){
+        for (int i = 0; i < lenght; ++i){
+            if (!is_space(text[i])){
+                fail(state, "A view cannot contain text directly.");
+                return;
+            }
+        }
+        return;
+    }
+}
 
