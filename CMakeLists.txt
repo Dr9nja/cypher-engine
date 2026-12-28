@@ -76,6 +76,7 @@ if(NOT EXPAT_FOUND)
         SOURCE_SUBDIR expat
     )
     FetchContent_MakeAvailable(expat)
+    add_library(EXPAT::EXPAT ALIAS expat)
 endif()
 
 add_library(ceng-ui STATIC src/ui/ceng-ui.c src/ui/ceng-ui-xml.c)
