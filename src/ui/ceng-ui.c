@@ -13,3 +13,11 @@ static CengUIRect button_rect(const CengUI *ui, size_t index)
         .height = 40.0f
     };
 }
+
+static bool contains(CengUIRect rect, float x, float y)
+{
+    return x >= rect.x &&
+           y >= rect.y &&
+           x < rect.x + rect.width &&
+           y < rect.y + rect.height;
+}
