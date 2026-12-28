@@ -265,7 +265,27 @@ bool ceng_ui_xml_load(
     if (status == XML_STATUS_ERROR && !state.failed){
         error->line = (unsigned long)XML_GetCurrentLineNumber(parser);
 
-        
+        snprintf(
+            error->message,
+            sizeof(error->message),
+            "XML Error: %s",
+            XML_ErrorString(XML_GetErrorCode(parser))
+        );
     }
+
+    if (status == XML_STATUS_OK && state.document.count == 0){
+        snprintf(error->message, sizeof(error->message),
+                    "The document is empty");
+        status = XML_STATUS_ERROR;
+    }
+
+    XML_ParserFree(parser);
+
+    if (status != XML_STATUS_OK){
+        return false;
+    }
+    
+    *document = state.document;
+    return true;
 }
 
