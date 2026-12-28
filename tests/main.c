@@ -88,5 +88,21 @@ int main(void)
                 ceng_sdl3_ui_handle_event(&ui, &event);
             }
         }
+
+        CengUIDrawCommand commands[CENG_UI_MAX_BUTTONS * 2];
+
+        size_t count = ceng_ui_build_draw_commands(
+            &ui, commands, CENG_UI_MAX_BUTTONS * 2
+        );
+
+        if (!SDL_SetRenderDrawColor(renderer, 23, 25, 35, 255) || 
+            !SDL_RenderClear(renderer) ||
+            !ceng_sdl3_ui_draw(renderer, commands, count) ||
+            !SDL_RenderPresent(renderer)) {
+                fprintf(stderr, "Rendering: %s\n", SDL_GetError());
+                exit_code = 1;
+                break;
+            }
+        SDL_Delay(16);
     }
 }
