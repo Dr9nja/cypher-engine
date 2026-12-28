@@ -62,6 +62,17 @@ static void XMLCALL start_element(
             fail(state, "The root element must be a view.");
             return;
         }
+    }else if (
+        state->document.elements[state->current].type != CENG_UI_ELEMENT_VIEW
+    ){
+        fail(state, "Only views can contain elements");
+        return;
     }
+
+    if (state->document.count >= CENG_UI_XML_MAX_ELEMENTS){
+        fail(state, "Too many UI elements");
+        return;
+    }
+
 }
 
