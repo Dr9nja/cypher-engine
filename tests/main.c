@@ -37,4 +37,21 @@ int main(void)
     CengUI ui;
     ceng_ui_init(&ui);
 
+    CengUIButton button = {
+        .label = "New Project",
+        .background = {98, 70, 234, 255},
+        .foreground = {255, 255, 255, 255},
+        .on_click = new_project,
+        .user_data = NULL
+    };
+
+    if (!ceng_ui_add_button(&ui, button)){
+        fprintf(stderr, "Cannot add button\n");
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return 1;
+    }
+
+    
 }
