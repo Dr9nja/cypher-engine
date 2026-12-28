@@ -7,8 +7,41 @@
 extern "C" {
 #endif
 
+#define CENG_UI_MAX_STYLE_RULES 128
+#define CENG_UI_MAX_SELECTOR 256
 
+typedef struct 
+{
+    char selector[CENG_UI_MAX_SELECTOR];
+    CengUIColor background;
+    CengUIColor foreground;
+    bool has_background;
+    bool has_foreground;
+} CengUIStyleRule;
 
+typedef struct
+{
+    CengUIStyleRule rules[CENG_UI_MAX_STYLE_RULES];
+    size_t count;
+} CengUIStylesheet;
+
+typedef struct
+{
+    char message[256];
+    unsigned long line;
+} CengUIStyleError;
+
+bool ceng_ui_style_load(
+    const char *path,
+    CengUIStylesheet *stylesheet,
+    CengUIStyleError *error
+);
+
+bool ceng_ui_style_button(
+    const CengUIStylesheet *stylesheet,
+    const char *id,
+    CengUIButton *button
+);
 
 #ifdef __cplusplus
 }
