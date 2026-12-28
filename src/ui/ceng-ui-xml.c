@@ -74,5 +74,33 @@ static void XMLCALL start_element(
         return;
     }
 
+    const char *id = NULL;
+
+    for (size_t i = 0; attributes[i] != NULL; i += 2){
+        if (strcmp(attributes[i], "id") != 0){
+            fail(state, "Unsupported attribute");
+            return;
+        }
+        id = attributes[i + 1];
+    }
+
+    if (type == CENG_UI_ELEMENT_BUTTON && (!id || !id[0])){
+        fail(state, "Every button should have an id");
+        return;
+    }
+
+    if (id){
+        if (strlen(id) >= CENG_UI_XML_MAX_ID){
+            fail(state, "Element id is too long");
+            return;
+        }
+        for (size_t i = 0; i < state->document.count; ++i){
+            if (strcmp(state->document.elements[i].id, id) == 0){
+                fail(state, "Dublicate element id");
+                return;
+            }
+        }
+    }
+
 }
 
