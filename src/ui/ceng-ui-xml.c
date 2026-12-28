@@ -40,4 +40,28 @@ static void fail(ParserState *state, const char *message)
     XML_StopParser(state->parser, XML_FALSE);
 }
 
+static void XMLCALL start_element(
+    void *user_data,
+    const XML_Char *name,
+    const XML_Char **attributes
+){
+    ParserState *state = user_data;
+    CengUIElementType type;
+
+    if (strcmp(name, "view") == 0){
+        type = CENG_UI_ELEMENT_VIEW;
+    }else if (strcmp(name, "button") == 0){
+        type = CENG_UI_ELEMENT_BUTTON;
+    }else{
+        fail(state, "Unsupported element");
+        return;
+    }
+
+    if (state->current == -1){
+        if (state->document.count != 0 || type != CENG_UI_ELEMENT_VIEW){
+            fail(state, "The root element must be a view.");
+            return;
+        }
+    }
+}
 
