@@ -190,3 +190,18 @@ static void XMLCALL end_element(
     state->current = element->parent;
 }
 
+static void XMLCALL reject_doctype(
+    void *user_data,
+    const XML_Char *name,
+    const XML_Char *system_id,
+    const XML_Char *public_id,
+    int has_internal_subset
+){
+    (void)name;
+    (void)system_id;
+    (void)public_id;
+    (void)has_internal_subset;
+
+    fail(user_data, "DOCTYPE is not supported.");
+}
+
