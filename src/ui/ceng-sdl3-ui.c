@@ -49,5 +49,28 @@ bool ceng_sdl3_ui_draw(
                 command->color.a)) {
             return false;
         }
+
+        if (command->type == CENG_UI_DRAW_RECT){
+            SDL_FRect rect = {
+                command->rect.x,
+                command->rect.y,
+                command->rect.width,
+                command->rect.height
+            };
+
+            if (!SDL_RenderFillRect(renderer, &rect)){
+                return false;
+            }
+        }else if (command->type == CENG_UI_DRAW_TEXT){
+            if (!SDL_RenderDebugText(
+                    renderer,
+                    command->rect.x,
+                    command->rect.y,
+                    command->text)){
+                return false;
+            }
+        }
     }
+
+    return true;
 }
