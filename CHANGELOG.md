@@ -1,12 +1,16 @@
 # Changelog
 
-## v0.4.0-stable
+## v0.4.0-alpha
 
 ### Description
 
-**Released** December X, 2026
+**Released** December 27-28, 2026
 
-- Colors, visual changes, app bundles finetunes.
+- Colors, visual changes, UI libraries.
+
+> [!WARNING]
+> This is a alpha release. Features may be incomplete, unstable, or
+> change without notice.
 
 ### Added
 - Colorful CLI!!
