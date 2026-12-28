@@ -102,5 +102,17 @@ static void XMLCALL start_element(
         }
     }
 
+    size_t index = state->document.count++;
+    CengUIElement *element = &state->document.elements[index];
+
+    element->type = type;
+    element->parent = state->current;
+
+    if (id){
+        strcpy(element->id, id);
+    }
+
+    state->current = (int)index;
 }
+
 
