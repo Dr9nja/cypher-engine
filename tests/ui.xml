@@ -1,0 +1,4 @@
+<view id="menu">
+    <button id="new-project">New Project</button>
+    <button id="settings">Settings</button>
+</view>
