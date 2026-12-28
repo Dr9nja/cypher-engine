@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cypher-engine VERSION 0.4.0 LANGUAGES CXX)
+project(cypher-engine VERSION 0.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -58,6 +58,23 @@ if(NOT CENG_CI_BUILD)
 endif()
 
 FetchContent_MakeAvailable(nlohmann_json)
+
+# UI libraries
+
+add_library(ceng-ui STATIC src/ui/ceng-ui.c)
+target_compile_features(ceng-ui PUBLIC c_std_11)
+target_include_directories(ceng-ui PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/include/ui
+)
+
+if(NOT CENG_CI_BUILD)
+    add_library(ceng-sdl3-ui STATIC src/ui/ceng-sdl3-ui.c)
+    target_link_libraries(ceng-sdl3-ui PUBLIC
+        ceng-ui
+        SDL3::SDL3-static
+    )
+endif()
 
 set(CENG_SOURCES
     src/main.cpp
