@@ -205,3 +205,23 @@ static void XMLCALL reject_doctype(
     fail(user_data, "DOCTYPE is not supported.");
 }
 
+bool ceng_ui_xml_load(
+    const char *path,
+    CengUIDocument *document,
+    CengUIXMLError *error
+){
+    if (!path || !document || !error){
+        return false;
+    }
+
+    *error = (CengUIXMLError){0};
+
+    FILE *file = fopen(path, "rb");
+
+    if (!file){
+        snprintf(error->message, sizeof(error->message),
+                    "Cannot open XML file: %s", path);
+        return false;
+    }
+}
+
