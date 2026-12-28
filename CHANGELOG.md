@@ -9,7 +9,7 @@
 - Colors, visual changes, UI libraries.
 
 > [!WARNING]
-> This is a alpha release. Features may be incomplete, unstable, or
+> This is a beta release. Features may be incomplete, unstable, or
 > change without notice.
 
 ### Added
