@@ -27,7 +27,7 @@ typedef struct
 
     char id[CENG_UI_XML_MAX_ID];
     char text[CENG_UI_XML_MAX_TEXT];
-    size_t text_lenght;
+    size_t text_length;
 } CengUIElement;
 
 typedef struct

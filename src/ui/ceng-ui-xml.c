@@ -35,7 +35,7 @@ static void fail(ParserState *state, const char *message)
         "%s", message
     );
 
-    state->error->message = (unsigned long)XML_GetCurrentLineNumber(state->parser);
+    state->error->line = (unsigned long)XML_GetCurrentLineNumber(state->parser);
 
     XML_StopParser(state->parser, XML_FALSE);
 }
@@ -118,7 +118,7 @@ static void XMLCALL start_element(
 static void XMLCALL text_data(
     void *user_data,
     const XML_Char *text,
-    int lenght
+    int length
 ){
     ParserState *state = user_data;
 
@@ -129,7 +129,7 @@ static void XMLCALL text_data(
     CengUIElement *element = &state->document.elements[state->current];
 
     if (element->type == CENG_UI_ELEMENT_VIEW){
-        for (int i = 0; i < lenght; ++i){
+        for (int i = 0; i < length; ++i){
             if (!is_space(text[i])){
                 fail(state, "A view cannot contain text directly.");
                 return;
@@ -138,15 +138,15 @@ static void XMLCALL text_data(
         return;
     }
 
-    size_t added = (size_t)lenght;
+    size_t added = (size_t)length;
 
-    if (added >= CENG_UI_XML_MAX_TEXT - element->text_lenght){
+    if (added >= CENG_UI_XML_MAX_TEXT - element->text_length){
         fail(state, "Button text is too long.");
         return;
     }
 
-    memcpy(element->text + element->text_lenght, text, added);
-    element->text_lenght += added;
-    element->text[element->text_lenght] = '\0';
+    memcpy(element->text + element->text_length, text, added);
+    element->text_length += added;
+    element->text[element->text_length] = '\0';
 }
 
