@@ -237,3 +237,26 @@ static void apply_rule(
         button->foreground = rule->foreground;
     }
 }
+
+void ceng_ui_style_button(
+    const CengUIStylesheet *stylesheet,
+    const char *id,
+    CengUIButton *button
+){
+    //applying general rules and then more specific ID ones.
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (strcmp(rule->selector, "button") == 0){
+            apply_rule(rule, button);
+        }
+    }
+
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (rule->selector[0] == '#' && strcmp(rule->selector + 1, id) == 0){
+            apply_rule(rule,button);
+        }
+    }
+}
