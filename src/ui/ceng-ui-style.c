@@ -190,5 +190,29 @@ bool ceng_ui_style_load(
             failure = "Expected a color in #RRGGBB format";
             break;
         }
+
+        if (strcmp(property, "background") == 0){
+            current->background = color;
+            current->has_background = true;
+        } else if (strcmp(property, "color") == 0){
+            current->foreground = color;
+            current->has_foreground = true;
+        } else{
+            failure = "Unsupported property %s", property;
+            break;
+        }
     }
+
+    if (!failure && ferror(file)){
+        failure = "Cannot read stylesheet";
+    }
+
+    if (!failure && current){
+        failure = "Missing closing '}'";
+    }
+
+    if (fclose(file) != 0 && !failure){
+        failure = "Cannot close stylesheet";
+    }
+    
 }
