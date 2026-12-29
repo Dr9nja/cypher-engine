@@ -8,7 +8,7 @@ static CengUIRect button_rect(const CengUI *ui, size_t index)
 
     return (CengUIRect){
         .x = 20.0f,
-        .y = 20.0f + (float)index * 48.0f, //using linear equation to find y
+        .y = 20.0f + (float)ui->button_rows[index] * 48.0f, //using linear equation to find y
         .width = width,
         .height = 40.0f
     };
@@ -58,7 +58,21 @@ bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
         return false;
     }
 
+    ui->button_rows[ui->button_count] = ui->button_count + ui->label_count;
+
     ui->buttons[ui->button_count++] = button;
+    return true;
+}
+
+bool ceng_ui_add_label(CengUI *ui, CengUILabel label)
+{
+    if (ui->label_count >= CENG_UI_MAX_LABELS || !label.text){
+        return false;
+    }
+
+    ui->label_rows[ui->label_count] = ui->button_count + ui->label_count;
+
+    ui->labels[ui->label_count++] = label;
     return true;
 }
 

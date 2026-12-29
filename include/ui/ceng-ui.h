@@ -102,6 +102,7 @@ void ceng_ui_init(CengUI *ui);
 void ceng_ui_resize(CengUI *ui, float width, float height);
 
 bool ceng_ui_add_button(CengUI *ui, CengUIButton button);
+bool ceng_ui_add_label(CengUI *ui, CengUILabel label);
 
 void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event);
 
