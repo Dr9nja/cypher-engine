@@ -98,4 +98,30 @@ bool ceng_ui_style_load(
                     "Cannot open stylesheet: %s", path);
         return false;
     }
+
+    CengUIStylesheet parsed = {0};
+    CengUIStyleRule *current = NULL;
+    char buffer[256];
+    unsigned long line = 0;
+    const char *failure = NULL;
+
+    while (fgets(buffer, sizeof(buffer), file)){
+        ++line;
+
+        size_t length = strlen(buffer);
+
+        if (length > 0 && buffer[length - 1] != '\n'){
+            int next = fgetc(file);
+
+            if (next != EOF){
+                failure = "Line is too long";
+                break;
+            }
+
+            if (ferror(file)){
+                failure = "Cannot read stylesheet";
+                break;
+            }
+        }
+    }
 }
