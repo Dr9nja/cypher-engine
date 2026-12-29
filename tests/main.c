@@ -60,6 +60,22 @@ int main(int argc, char *argv[])
 
     for (size_t i = 0; i < document.count; ++i) {
         CengUIElement *element = &document.elements[i];
+        if (element->type == CENG_UI_ELEMENT_LABEL) {
+            CengUILabel label = {
+                .text = element->text,
+                .color = {255, 255, 255, 255}
+            };
+
+            if (!ceng_ui_add_label(&ui, label)) {
+                fprintf(stderr, "Cannot add label\n");
+                SDL_DestroyRenderer(renderer);
+                SDL_DestroyWindow(window);
+                SDL_Quit();
+                return 1;
+            }
+            continue;
+        }
+
         if (element->type != CENG_UI_ELEMENT_BUTTON) {
             continue;
         }
@@ -125,10 +141,10 @@ int main(int argc, char *argv[])
             continue;
         }
 
-        CengUIDrawCommand commands[CENG_UI_MAX_BUTTONS * 2];
+        CengUIDrawCommand commands[CENG_UI_MAX_BUTTONS * 2 + CENG_UI_MAX_LABELS];
 
         size_t count = ceng_ui_build_draw_commands(
-            &ui, commands, CENG_UI_MAX_BUTTONS * 2
+            &ui, commands, CENG_UI_MAX_BUTTONS * 2 + CENG_UI_MAX_LABELS
         );
 
         if (!SDL_SetRenderDrawColor(renderer, 23, 25, 35, 255) || 
