@@ -50,7 +50,7 @@ void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
     if (event->type == CENG_UI_POINTER_LEAVE){
         ui->hovered_button = -1;
         ui->pressed_button = -1;
-        return
+        return;
     }
 
     int hovered = -1;
