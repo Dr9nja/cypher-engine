@@ -123,5 +123,29 @@ bool ceng_ui_style_load(
                 break;
             }
         }
+
+        char *text = trim(buffer);
+
+        if (*text == '\0'){
+            continue;
+        }
+
+        if (!current){
+            size_t text_length = strlen(text);
+
+            if (text_length == 0 || text[text_length - 1] != '{'){
+                failure = "Expected a selector followed by '{'";
+                break;
+            }
+
+            text[text_length - 1] = '\0';
+            char *selector = trim(text);
+
+            if (!valid_selector(selector)){
+                failure = "Unsupported selector %s", selector;
+                break;
+            }
+
+        }
     }
 }
