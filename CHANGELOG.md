@@ -20,6 +20,7 @@
 - `ceng-sdl3-ui` adapter for SDL3 input and rendering.
 - Manual UI test app, available through the `ceng-ui-test` build target.
 - `ceng-ui-xml` and `ceng-ui-style` foundations for web-like ui format.
+- `button:active` as an alias for `button:pressed` in UI styles.
 
 ### Fixed
 - Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release.

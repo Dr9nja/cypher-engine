@@ -36,6 +36,12 @@ int main(int argc, char *argv[])
         fprintf(stderr, "General button style was not applied\n");
         return 1;
     }
+    if (!button.has_pressed_style ||
+        !color_is(button.pressed_background, 0x77, 0x88, 0x99) ||
+        !color_is(button.pressed_foreground, 0x44, 0x55, 0x66)) {
+        fprintf(stderr, "Active and pressed styles were not combined in order\n");
+        return 1;
+    }
 
     if (ceng_ui_style_load(argv[2], &stylesheet, &error) ||
         error.line != 1 || strcmp(error.message, "Unsupported selector: label") != 0) {
