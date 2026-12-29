@@ -214,5 +214,13 @@ bool ceng_ui_style_load(
     if (fclose(file) != 0 && !failure){
         failure = "Cannot close stylesheet";
     }
-    
+
+    if (failure){
+        error->line = line;
+        snprintf(error->message, sizeof(error->message), "%s", failure);
+        return false;
+    }
+
+    *stylesheet = parsed;
+    return true;
 }
