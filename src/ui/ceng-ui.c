@@ -49,6 +49,7 @@ void ceng_ui_resize(CengUI *ui, float width, float height)
 {
     ui->width = width;
     ui->height = height;
+    update_hover(ui);
 }
 
 bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
@@ -66,17 +67,16 @@ void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
     if (event->type == CENG_UI_POINTER_LEAVE){
         ui->hovered_button = -1;
         ui->pressed_button = -1;
+        ui->pointer_inside = false;
         return;
     }
 
-    int hovered = -1;
+    ui->pointer_x = event->x;
+    ui->pointer_y = event->y;
+    ui->pointer_inside = true;
 
-    for (size_t i = 0; i < ui->button_count; ++i){
-        if (contains(button_rect(ui, i), event->x, event->y)){
-            hovered = (int)i;
-            break;
-        }
-    }
+    update_hover(ui);
+    int hovered = ui->hovered_button;
 
     ui->hovered_button = hovered;
 
