@@ -54,3 +54,22 @@ static bool parse_color(const char *text, CengUIColor *color)
 
     return true;
 }
+
+static bool valid_selector(const char *selector)
+{
+    if (strcmp(selector, "button") == 0){
+        return true;
+    }
+
+    if (selector[0] != '#' || selector[1] == '\0'){
+        return false;
+    }
+
+    for (const char *p = selector + 1; *p; ++p){
+        if (!isalnum((unsigned char)*p) && *p != '-' && *p != '_'){
+            return false;
+        }
+    }
+
+    return true;
+}
