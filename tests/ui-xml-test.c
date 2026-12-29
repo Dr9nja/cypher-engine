@@ -1,4 +1,5 @@
 #include "ceng-ui-xml.h"
+#include "ceng-ui.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -29,9 +30,32 @@ int main(int argc, char *argv[])
     }
 
     if (ceng_ui_xml_load(argv[2], &document, &error) ||
-        strcmp(error.message, "Button text cannot be empty.") != 0 ||
+        strcmp(error.message, "Element text cannot be empty.") != 0 ||
         error.line == 0){
         fprintf(stderr, "Whitespace-only button was not rejected\n");
+        return 1;
+    }
+
+    CengUI ui;
+    ceng_ui_init(&ui);
+    ceng_ui_resize(&ui, 640, 480);
+    if (!ceng_ui_add_label(&ui, (CengUILabel){.text = "Title"}) ||
+        !ceng_ui_add_button(&ui, (CengUIButton){.label = "Play"}) ||
+        !ceng_ui_add_label(&ui, (CengUILabel){.text = "Help"})) {
+        fprintf(stderr, "Could not add labels and button\n");
+        return 1;
+    }
+
+    CengUIDrawCommand commands[4] = {0};
+    if (ceng_ui_build_draw_commands(&ui, commands, 4) != 4 ||
+        commands[0].rect.y != 68.0f ||
+        commands[2].type != CENG_UI_DRAW_TEXT ||
+        !commands[2].text || strcmp(commands[2].text, "Title") != 0 ||
+        commands[2].rect.y != 36.0f ||
+        commands[3].type != CENG_UI_DRAW_TEXT ||
+        !commands[3].text || strcmp(commands[3].text, "Help") != 0 ||
+        commands[3].rect.y != 132.0f) {
+        fprintf(stderr, "Label draw commands or row order are incorrect\n");
         return 1;
     }
 
