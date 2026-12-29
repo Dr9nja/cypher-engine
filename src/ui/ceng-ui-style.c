@@ -285,4 +285,8 @@ void ceng_ui_style_button(
         }
     }
     
+    button->hover_background = hover.background;
+    button->hover_foreground = hover.foreground;
+    button->pressed_background = pressed.background;
+    button->pressed_foreground = pressed.foreground;
 }
