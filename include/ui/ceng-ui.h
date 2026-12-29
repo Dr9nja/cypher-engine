@@ -28,6 +28,15 @@ typedef struct
     CengUIColor background;
     CengUIColor foreground;
     CengUIClickHandler on_click;
+
+    CengUIColor hover_background;
+    CengUIColor hover_foreground;
+    CengUIColor pressed_background;
+    CengUIColor pressed_foreground;
+
+    bool has_hover_style;
+    bool has_pressed_style;
+
     void *user_data;
 } CengUIButton;
 
@@ -40,12 +49,15 @@ typedef struct
     float height;
 
     int pressed_button;
+    int hovered_button;
 } CengUI;
 
 typedef enum 
 {
+    CENG_UI_POINTER_MOVE,
     CENG_UI_POINTER_DOWN,
-    CENG_UI_POINTER_UP
+    CENG_UI_POINTER_UP,
+    CENG_UI_POINTER_LEAVE
 } CengUIEventType;
 
 typedef struct {
