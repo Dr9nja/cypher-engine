@@ -25,6 +25,7 @@ static bool contains(CengUIRect rect, float x, float y)
 void ceng_ui_init(CengUI *ui)
 {
     *ui = (CengUI){0};
+    ui->hovered_button = -1;
     ui->pressed_button = -1;
 }
 
@@ -46,27 +47,36 @@ bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
 
 void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
 {
-    if (event->type == CENG_UI_POINTER_DOWN){
+    if (event->type == CENG_UI_POINTER_LEAVE){
+        ui->hovered_button = -1;
         ui->pressed_button = -1;
+        return
+    }
 
-        for (size_t i = 0; i < ui->button_count; i++){
-            if (contains(button_rect(ui, i), event->x, event->y)){
-                ui->pressed_button = (int)i;
-                break;
-            }
+    int hovered = -1;
+
+    for (size_t i = 0; i < ui->button_count; ++i){
+        if (contains(button_rect(ui, i), event->x, event->y)){
+            hovered = (int)i;
+            break;
         }
+    }
+
+    ui->hovered_button = hovered;
+
+    if (event->type == CENG_UI_POINTER_DOWN){
+        ui->pressed_button = hovered;
     }else if (event->type == CENG_UI_POINTER_UP){
         int pressed = ui->pressed_button;
         ui->pressed_button = -1;
 
-        if (pressed < 0 || (size_t)pressed >= ui->button_count){
-            return;
-        }
+        if (pressed >= 0 &&
+            pressed == hovered &&
+            (size_t)pressed < ui->button_count){
 
-        if (contains(button_rect(ui, (size_t)pressed), event->x, event->y)){
             CengUIButton *button = &ui->buttons[pressed];
 
-            if (button->on_click) {
+            if (button->on_click){
                 button->on_click(button->user_data);
             }
         }
