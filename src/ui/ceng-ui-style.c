@@ -224,3 +224,16 @@ bool ceng_ui_style_load(
     *stylesheet = parsed;
     return true;
 }
+
+static void apply_rule(
+    const CengUIStyleRule *rule,
+    CengUIButton *button
+){
+    if (rule->has_background){
+        button->background = rule->background;
+    }
+
+     if (rule->has_foreground){
+        button->foreground = rule->foreground;
+    }
+}
