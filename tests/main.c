@@ -12,7 +12,7 @@
 static void new_project(void *user_data)
 {
     (void)user_data;
-    puts("New project clicked");
+    puts("Play clicked");
 }
 
 int main(int argc, char *argv[])
