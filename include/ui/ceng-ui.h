@@ -45,11 +45,16 @@ typedef struct
     CengUIButton buttons[CENG_UI_MAX_BUTTONS];
     size_t button_count;
 
+    float pointer_x;
+    float pointer_y;
+    
     float width;
     float height;
 
     int pressed_button;
     int hovered_button;
+
+    bool pointer_inside;
 } CengUI;
 
 typedef enum 
