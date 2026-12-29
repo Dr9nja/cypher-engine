@@ -1,5 +1,6 @@
 #include "ceng-ui.h"
 #include "ceng-ui-xml.h"
+#include "ceng-ui-style.h"
 #include "ceng-sdl3-ui.h"
 
 #include <SDL3/SDL.h>
@@ -22,6 +23,15 @@ int main(int argc, char *argv[])
 
     if (!ceng_ui_xml_load(path, &document, &error)){
         fprintf(stderr, "UI XML error at line %lu: %s\n", error.line, error.message);
+        return 1;
+    }
+
+    const char *style_path = argc > 2 ? argv[2] : "tests/ui.css";
+    CengUIStylesheet stylesheet;
+    CengUIStyleError style_error;
+    if (!ceng_ui_style_load(style_path, &stylesheet, &style_error)){
+        fprintf(stderr, "UI style error at line %lu: %s\n",
+                style_error.line, style_error.message);
         return 1;
     }
 
@@ -61,6 +71,8 @@ int main(int argc, char *argv[])
             .on_click = strcmp(element->id, "new-project") == 0 ? new_project : NULL,
             .user_data = NULL
         };
+
+        ceng_ui_style_button(&stylesheet, element->id, &button);
 
         if (!ceng_ui_add_button(&ui, button)){
             fprintf(stderr, "Cannot add button: %s\n", element->id);
