@@ -180,6 +180,15 @@ bool ceng_ui_style_load(
             failure = "Expected ':' after property name";
             break;
         }
-        
+
+        *colon = '\0';
+        char *property = trim(text);
+        char *value = trim(colon + 1);
+        CengUIColor color;
+
+        if (!parse_color(value, &color)){
+            failure = "Expected a color in #RRGGBB format";
+            break;
+        }
     }
 }
