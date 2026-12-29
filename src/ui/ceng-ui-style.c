@@ -47,8 +47,8 @@ static bool parse_color(const char *text, CengUIColor *color)
     //checking #RRGGBB format
     *color = (CengUIColor){
         .r = (unsigned char)(digits[0] * 16 + digits[1]),
-        .r = (unsigned char)(digits[2] * 16 + digits[3]),
-        .r = (unsigned char)(digits[4] * 16 + digits[5]),
+        .g = (unsigned char)(digits[2] * 16 + digits[3]),
+        .b = (unsigned char)(digits[4] * 16 + digits[5]),
         .a = 255
     };
 
@@ -161,6 +161,25 @@ bool ceng_ui_style_load(
             continue;
         }
 
+        if (strcmp(text, "}") == 0){
+            current = NULL;
+            continue;
+        }
+
+        size_t text_length = strlen(text);
+
+        if (text_length == 0 || text[text_length - 1] != ';'){
+            failure = "Expected a property ending in ';'";
+            break;
+        }
+
+        text[text_length - 1] = '\0';
+        char *colon = strchr(text, ':');
+
+        if (!colon){
+            failure = "Expected ':' after property name";
+            break;
+        }
         
     }
 }
