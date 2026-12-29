@@ -52,6 +52,8 @@ static void XMLCALL start_element(
         type = CENG_UI_ELEMENT_VIEW;
     }else if (strcmp(name, "button") == 0){
         type = CENG_UI_ELEMENT_BUTTON;
+    } else if (strcmp(name, "label") == 0) {
+    type = CENG_UI_ELEMENT_LABEL;
     }else{
         fail(state, "Unsupported element");
         return;
@@ -165,7 +167,8 @@ static void XMLCALL end_element(
 
     CengUIElement *element = &state->document.elements[state->current];
     
-    if (element->type == CENG_UI_ELEMENT_BUTTON){
+    if (element->type == CENG_UI_ELEMENT_BUTTON ||
+        element->type == CENG_UI_ELEMENT_LABEL){
         size_t start = 0;
         size_t end = element->text_length;
 
@@ -179,7 +182,7 @@ static void XMLCALL end_element(
         size_t length = end - start;
 
         if (length == 0){
-            fail(state, "Button text cannot be empty.");
+            fail(state, "Element text cannot be empty.");
             return;
         }
 
