@@ -87,7 +87,7 @@ bool ceng_ui_style_load(
 
     if (!path || !stylesheet){
         snprintf(error->message, sizeof(error->message),
-                    "Invalid stylesheet argumants");
+                    "Invalid stylesheet argumants.");
         return false;
     }
 
@@ -119,7 +119,7 @@ bool ceng_ui_style_load(
             }
 
             if (ferror(file)){
-                failure = "Cannot read stylesheet";
+                failure = "Cannot read stylesheet.";
                 break;
             }
         }
@@ -134,7 +134,7 @@ bool ceng_ui_style_load(
             size_t text_length = strlen(text);
 
             if (text_length == 0 || text[text_length - 1] != '{'){
-                failure = "Expected a selector followed by '{'";
+                failure = "Expected a selector followed by '{'.";
                 break;
             }
 
@@ -146,6 +146,21 @@ bool ceng_ui_style_load(
                 break;
             }
 
+            if (strlen(selector) >= CENG_UI_MAX_SELECTOR){
+                failure = "Selection is too long.";
+                break;
+            }
+
+            if (parsed.count >= CENG_UI_MAX_STYLE_RULES){
+                failure = "Too many style rules.";
+                break;
+            }
+
+            current = &parsed.rules[parsed.count++];
+            strcpy(current->selector, selector);
+            continue;
         }
+
+        
     }
 }
