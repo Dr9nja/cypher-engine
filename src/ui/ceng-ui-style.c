@@ -57,7 +57,9 @@ static bool parse_color(const char *text, CengUIColor *color)
 
 static bool valid_selector(const char *selector)
 {
-    if (strcmp(selector, "button") == 0){
+    if (strcmp(selector, "button") == 0 ||
+        strcmp(selector, "button:hover") == 0 ||
+        strcmp(selector, "button:pressed") == 0){
         return true;
     }
 
