@@ -19,6 +19,7 @@ static char *trim(char *text)
     *end = '\0';
     return text;
 }
+
 static int hex_digit(char c)
 {
     //converting a hexadecimal character into an integer :P
@@ -26,4 +27,30 @@ static int hex_digit(char c)
     if (c >= 'a' && c <= 'f') return c - 'a' + 10;
     if (c >= 'A' && c <= 'F') return c - 'A' + 10;
     return -1;
+}
+
+static bool parse_color(const char *text, CengUIColor *color)
+{
+    if (strlen(text) != 7 || text[0] != '#'){
+        return false; // no color hex
+    }
+
+    int digits[6];
+
+    for (size_t i = 0; i < 6; ++i){
+        digits[i] = hex_digit(text[i + 1]);
+
+        if (digits[i] < 0){
+            return false;
+        }
+    }
+    //checking #RRGGBB format
+    *color = (CengUIColor){
+        .r = (unsigned char)(digits[0] * 16 + digits[1]),
+        .r = (unsigned char)(digits[2] * 16 + digits[3]),
+        .r = (unsigned char)(digits[4] * 16 + digits[5]),
+        .a = 255
+    };
+
+    return true;
 }
