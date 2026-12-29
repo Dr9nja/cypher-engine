@@ -26,6 +26,19 @@ void ceng_sdl3_ui_handle_event(CengUI *ui, const SDL_Event *event)
         translated.y = event->button.y;
         break;
 
+    case SDL_EVENT_MOUSE_MOTION:
+        translated.type = CENG_UI_POINTER_MOVE;
+        translated.x = event->motion.x;
+        translated.y = event->motion.y;
+        break;
+    
+    case SDL_EVENT_WINDOW_MOUSE_LEAVE:
+    case SDL_EVENT_WINDOW_FOCUS_LOST:
+        translated.type = CENG_UI_POINTER_LEAVE;
+        translated.x = 0;
+        translated.y = 0;
+        break;
+
     default:
         return;
     }
