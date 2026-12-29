@@ -3,6 +3,14 @@ button {
     color: #ffffff;
 }
 
+button:hover {
+    background: #9ae8a6;
+}
+
+button:pressed {
+    background: #9ae8a6;
+}
+
 #settings {
     background: #a7a7a7;
 }

@@ -10,3 +10,12 @@ button {
 button {
     color: #aabbcc;
 }
+
+button:pressed {
+    background: #112233;
+    color: #445566;
+}
+
+button:active {
+    background: #778899;
+}
