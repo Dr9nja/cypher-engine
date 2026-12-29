@@ -1,0 +1,12 @@
+#settings {
+    background: #123456;
+}
+
+button {
+    background: #abcdef;
+    color: #fedcba;
+}
+
+button {
+    color: #aabbcc;
+}
