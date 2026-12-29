@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 #define CENG_UI_MAX_BUTTONS 8
+#define CENG_UI_MAX_LABELS 8
 
 typedef struct 
 {
@@ -42,12 +43,24 @@ typedef struct
 
 typedef struct
 {
+    const char *text;
+    CengUIColor color;
+} CengUILabel;
+
+typedef struct
+{
     CengUIButton buttons[CENG_UI_MAX_BUTTONS];
     size_t button_count;
 
+    CengUILabel labels[CENG_UI_MAX_LABELS];
+    size_t label_count;
+
+    size_t button_rows[CENG_UI_MAX_BUTTONS];
+    size_t label_rows[CENG_UI_MAX_LABELS];
+
     float pointer_x;
     float pointer_y;
-    
+
     float width;
     float height;
 
