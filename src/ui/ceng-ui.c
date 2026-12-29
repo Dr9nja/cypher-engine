@@ -118,7 +118,7 @@ size_t ceng_ui_build_draw_commands(
     CengUIDrawCommand *commands,
     size_t capacity
 ){
-    size_t required = ui->button_count * 2;
+    size_t required = ui->button_count * 2 + ui->label_count;
 
     if (!commands || capacity < required){
         return required;
@@ -159,5 +159,19 @@ size_t ceng_ui_build_draw_commands(
             .text = button->label
         };
     }
+    for (size_t i = 0; i < ui->label_count; ++i){
+        const CengUILabel *label = &ui->labels[i];
+
+        commands[ui->button_count * 2 + 1] = (CengUIDrawCommand){
+            .type = CENG_UI_DRAW_TEXT,
+            .rect = {
+                .x = 32.0f,
+                .y = 36.0f + (float)ui->label_rows[i] * 48.0f
+            },
+            .color = label->color,
+            .text = label->text
+        };
+    }
+
     return required;
 }
