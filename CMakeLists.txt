@@ -9,7 +9,7 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
 set(
     CENG_RELEASE_CHANNEL
-    "alpha"
+    "beta"
     CACHE STRING
     "Update channel: nightly, alpha, beta, rc, or stable"
 )
@@ -79,7 +79,7 @@ if(NOT EXPAT_FOUND)
     add_library(EXPAT::EXPAT ALIAS expat)
 endif()
 
-add_library(ceng-ui STATIC src/ui/ceng-ui.c src/ui/ceng-ui-xml.c)
+add_library(ceng-ui STATIC src/ui/ceng-ui.c src/ui/ceng-ui-xml.c src/ui/ceng-ui-style.c)
 target_compile_features(ceng-ui PUBLIC c_std_11)
 target_link_libraries(ceng-ui PUBLIC EXPAT::EXPAT)
 target_include_directories(ceng-ui PUBLIC
@@ -89,6 +89,9 @@ target_include_directories(ceng-ui PUBLIC
 
 add_executable(ceng-ui-xml-test EXCLUDE_FROM_ALL tests/ui-xml-test.c)
 target_link_libraries(ceng-ui-xml-test PRIVATE ceng-ui)
+
+add_executable(ceng-ui-style-test EXCLUDE_FROM_ALL tests/ui-style-test.c)
+target_link_libraries(ceng-ui-style-test PRIVATE ceng-ui)
 
 if(NOT CENG_CI_BUILD)
     add_library(ceng-sdl3-ui STATIC src/ui/ceng-sdl3-ui.c)
@@ -100,6 +103,7 @@ if(NOT CENG_CI_BUILD)
     add_executable(ceng-ui-test EXCLUDE_FROM_ALL tests/main.c)
     target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui)
     configure_file(tests/ui.xml tests/ui.xml COPYONLY)
+    configure_file(tests/ui.css tests/ui.css COPYONLY)
 endif()
 
 set(CENG_SOURCES
