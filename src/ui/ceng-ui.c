@@ -98,10 +98,25 @@ size_t ceng_ui_build_draw_commands(
         const CengUIButton *button = &ui->buttons[i];
         CengUIRect rect = button_rect(ui, i);
 
+        CengUIColor background = button->background;
+        CengUIColor foreground = button->foreground;
+
+        if (ui->hovered_button == (int)i){
+            if (button->has_hover_style){
+                background = button->hover_background;
+                foreground = button->hover_foreground;
+            }
+
+            if (ui->pressed_button == (int)i && button->has_pressed_style){
+                background = button->pressed_background;
+                foreground = button->pressed_foreground;
+            }
+        }
+
         commands[i * 2] = (CengUIDrawCommand){
             .type = CENG_UI_DRAW_RECT,
             .rect = rect,
-            .color = button->background
+            .color = background
         };
 
         commands[i * 2 + 1] = (CengUIDrawCommand){
@@ -110,7 +125,7 @@ size_t ceng_ui_build_draw_commands(
                 .x = rect.x + 12.0f,
                 .y = rect.y + 16.0f
             },
-            .color = button->foreground,
+            .color = foreground,
             .text = button->label
         };
     }
