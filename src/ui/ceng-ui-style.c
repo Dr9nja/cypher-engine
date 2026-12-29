@@ -102,6 +102,7 @@ bool ceng_ui_style_load(
     CengUIStylesheet parsed = {0};
     CengUIStyleRule *current = NULL;
     char buffer[256];
+    char failure_detail[256];
     unsigned long line = 0;
     const char *failure = NULL;
 
@@ -142,7 +143,9 @@ bool ceng_ui_style_load(
             char *selector = trim(text);
 
             if (!valid_selector(selector)){
-                failure = "Unsupported selector %s", selector;
+                snprintf(failure_detail, sizeof(failure_detail),
+                         "Unsupported selector: %.230s", selector);
+                failure = failure_detail;
                 break;
             }
 
@@ -198,7 +201,9 @@ bool ceng_ui_style_load(
             current->foreground = color;
             current->has_foreground = true;
         } else{
-            failure = "Unsupported property %s", property;
+            snprintf(failure_detail, sizeof(failure_detail),
+                     "Unsupported property: %.230s", property);
+            failure = failure_detail;
             break;
         }
     }
