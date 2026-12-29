@@ -162,7 +162,7 @@ size_t ceng_ui_build_draw_commands(
     for (size_t i = 0; i < ui->label_count; ++i){
         const CengUILabel *label = &ui->labels[i];
 
-        commands[ui->button_count * 2 + 1] = (CengUIDrawCommand){
+        commands[ui->button_count * 2 + i] = (CengUIDrawCommand){
             .type = CENG_UI_DRAW_TEXT,
             .rect = {
                 .x = 32.0f,
