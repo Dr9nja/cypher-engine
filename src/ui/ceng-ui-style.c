@@ -59,6 +59,7 @@ static bool valid_selector(const char *selector)
 {
     if (strcmp(selector, "button") == 0 ||
         strcmp(selector, "button:hover") == 0 ||
+        strcmp(selector, "button:active") == 0 ||
         strcmp(selector, "button:pressed") == 0){
         return true;
     }
@@ -279,7 +280,8 @@ void ceng_ui_style_button(
         if (strcmp(rule->selector, "button:hover") == 0){
             apply_rule(rule, &hover);
             button->has_hover_style = true;
-        } else if (strcmp(rule->selector, "button:pressed") == 0){
+        } else if (strcmp(rule->selector, "button:pressed") == 0 ||
+                   strcmp(rule->selector, "button:active") == 0){
             apply_rule(rule, &pressed);
             button->has_pressed_style = true;
         }
