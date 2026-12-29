@@ -22,6 +22,22 @@ static bool contains(CengUIRect rect, float x, float y)
            y < rect.y + rect.height;
 }
 
+static void update_hover(CengUI *ui)
+{
+    ui->hovered_button = -1;
+
+    if (!ui->pointer_inside){
+        return;
+    }
+
+    for (size_t i = 0; i < ui->button_count; ++i){
+        if (contains(button_rect(ui, i), ui->pointer_x, ui->pointer_y)){
+            ui->hovered_button = (int)i;
+            break;
+        }
+    }
+}
+
 void ceng_ui_init(CengUI *ui)
 {
     *ui = (CengUI){0};
