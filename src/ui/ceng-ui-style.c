@@ -73,3 +73,29 @@ static bool valid_selector(const char *selector)
 
     return true;
 }
+
+bool ceng_ui_style_load(
+    const char *path,
+    CengUIStylesheet *stylesheet,
+    CengUIStyleError *error
+){
+    if (!error){
+        return false;
+    }
+
+    *error = (CengUIStyleError){0};
+
+    if (!path || !stylesheet){
+        snprintf(error->message, sizeof(error->message),
+                    "Invalid stylesheet argumants");
+        return false;
+    }
+
+    FILE *file = fopen(path, "rb");
+
+    if (!file){
+        snprintf(error->message, sizeof(error->message),
+                    "Cannot open stylesheet: %s", path);
+        return false;
+    }
+}
