@@ -14,7 +14,8 @@ extern "C" {
 
 typedef enum {
     CENG_UI_ELEMENT_VIEW,
-    CENG_UI_ELEMENT_BUTTON
+    CENG_UI_ELEMENT_BUTTON,
+    CENG_UI_ELEMENT_LABEL
 } CengUIElementType;
 
 typedef struct 
