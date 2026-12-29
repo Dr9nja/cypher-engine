@@ -37,7 +37,7 @@ bool ceng_ui_style_load(
     CengUIStyleError *error
 );
 
-bool ceng_ui_style_button(
+void ceng_ui_style_button(
     const CengUIStylesheet *stylesheet,
     const char *id,
     CengUIButton *button
