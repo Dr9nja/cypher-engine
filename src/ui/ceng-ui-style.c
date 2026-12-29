@@ -266,4 +266,23 @@ void ceng_ui_style_button(
             apply_rule(rule,button);
         }
     }
+    // hover and press logic
+    CengUIButton hover = *button;
+    CengUIButton pressed = *button;
+
+    button->has_hover_style = false;
+    button->has_pressed_style = false;
+
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (strcmp(rule->selector, "button:hover") == 0){
+            apply_rule(rule, &hover);
+            button->has_hover_style = true;
+        } else if (strcmp(rule->selector, "button:pressed") == 0){
+            apply_rule(rule, &pressed);
+            button->has_pressed_style = true;
+        }
+    }
+    
 }
