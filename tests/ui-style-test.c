@@ -21,4 +21,32 @@ int main(int argc, char *argv[])
         fprintf(stderr, "Valid stylesheet rejected: %s\n", error.message);
         return 1;
     }
+
+    CengUIButton button = {0};
+    ceng_ui_style_button(&stylesheet, "settings", &button);
+    //decimals
+    if (!color_is(button.background, 0x12, 0x34, 0x56) ||
+        !color_is(button.foreground, 0xaa, 0xbb, 0xcc)) {
+        fprintf(stderr, "Style precedence or colors are incorrect\n");
+        return 1;
+    }
+    button = (CengUIButton){0};
+    ceng_ui_style_button(&stylesheet, "other", &button);
+    if (!color_is(button.background, 0xab, 0xcd, 0xef)) {
+        fprintf(stderr, "General button style was not applied\n");
+        return 1;
+    }
+
+    if (ceng_ui_style_load(argv[2], &stylesheet, &error) ||
+        error.line != 1 || strcmp(error.message, "Unsupported selector: label") != 0) {
+        fprintf(stderr, "Invalid selector error is incorrect: %s\n", error.message);
+        return 1;
+    }
+    if (ceng_ui_style_load(argv[3], &stylesheet, &error) ||
+        error.line != 2 || strcmp(error.message, "Unsupported property: border") != 0) {
+        fprintf(stderr, "Invalid property error is incorrect: %s\n", error.message);
+        return 1;
+    }
+
+    return 0;
 }
