@@ -17,6 +17,15 @@ bool ceng_sdl3_ui_draw(
     size_t count
 );
 
+//CengUI runtime
+
+int ceng_sdl3_ui_run(
+    CengUI *ui,
+    const char *title,
+    int width,
+    int height
+);
+
 #ifdef __cplusplus
 }
 #endif
