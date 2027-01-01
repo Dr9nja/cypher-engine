@@ -104,7 +104,7 @@ static bool parse_transition(
 static bool valid_selector(const char *selector)
 {
     if (strcmp(selector, "button") == 0 ||
-        strcmp(selector, "label" == 0) ||
+        strcmp(selector, "label") == 0 ||
         strcmp(selector, "button:hover") == 0 ||
         strcmp(selector, "button:active") == 0 ||
         strcmp(selector, "button:pressed") == 0){
