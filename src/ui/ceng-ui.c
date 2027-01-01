@@ -111,6 +111,11 @@ bool ceng_ui_add_button(CengUI *ui, CengUIButton button)
 
     ui->button_rows[ui->button_count] = ui->button_count + ui->label_count;
 
+    button.current_background = button.background;
+    button.transition_from_background = button.background;
+    button.transition_target_background = button.background;
+    button.transition_elapsed = button.background_transition_seconds;
+
     ui->buttons[ui->button_count++] = button;
     return true;
 }
