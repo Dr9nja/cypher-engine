@@ -126,6 +126,9 @@ target_link_libraries(ceng-ui-xml-test PRIVATE ceng-ui)
 add_executable(ceng-ui-style-test EXCLUDE_FROM_ALL tests/ui-style-test.c)
 target_link_libraries(ceng-ui-style-test PRIVATE ceng-ui)
 
+add_executable(ceng-lua-script-test EXCLUDE_FROM_ALL tests/lua-script-test.c)
+target_link_libraries(ceng-lua-script-test PRIVATE ceng-ui-script)
+
 if(NOT CENG_CI_BUILD)
     add_library(ceng-sdl3-ui STATIC src/ui/ceng-sdl3-ui.c)
     target_link_libraries(ceng-sdl3-ui PUBLIC
