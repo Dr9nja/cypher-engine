@@ -1,5 +1,5 @@
 <view id="menu">
-    <label>My Game</label>
+    <label id="title">My Game</label>
     <button id="new-project">  Play  </button>
     <button id="settings">Settings</button>
     <label> :P </label>

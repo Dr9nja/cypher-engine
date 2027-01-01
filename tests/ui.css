@@ -1,14 +1,23 @@
 button {
-    background: #35b348;
+    background-color: #35b348;
     color: #ffffff;
+    transition: background-color 0.5s ease;
 }
 
 button:hover {
-    background: #9ae8a6;
+    background-color: #9ae8a6;
 }
 
 button:pressed {
     background: #9ae8a6;
+}
+
+label {
+    color: #ffffff;
+}
+
+#title {
+    color: #2f5a36;
 }
 
 #settings {
