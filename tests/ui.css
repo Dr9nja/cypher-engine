@@ -1,7 +1,7 @@
 button {
     background-color: #35b348;
     color: #ffffff;
-    transition: background-color 0.5s ease;
+    transition: background-color 0.5s ease-in-out;
 }
 
 button:hover {
