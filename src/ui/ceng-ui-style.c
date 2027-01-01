@@ -375,8 +375,8 @@ static void apply_button_rule(
 
     if (rule->has_background_transition){
         button->background_transition_seconds = rule->background_transition_seconds;
-        button->background_transition_easing = 
-        rule->background_transition_easing;
+        button->background_transition_easing = rule->background_transition_easing;
+        button->background_transition_bezier = rule->background_transition_bezier;
     }
 }
 
