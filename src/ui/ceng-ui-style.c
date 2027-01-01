@@ -80,13 +80,13 @@ static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
         while (isspace((unsigned char)*p)){
             ++p;
         }
-    }
 
-    if (i < 3){
-        if (*p != ','){
-            return false;
+        if (i < 3){
+            if (*p != ','){
+                return false;
+            }
+            ++p;
         }
-        ++p;
     }
 
     if (*p != '\0' ||
