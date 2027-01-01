@@ -333,7 +333,7 @@ void ceng_ui_style_button(
         const CengUIStyleRule *rule = &stylesheet->rules[i];
 
         if (strcmp(rule->selector, "button") == 0){
-            apply_rule(rule, button);
+            apply_button_rule(rule, button);
         }
     }
 
@@ -341,7 +341,7 @@ void ceng_ui_style_button(
         const CengUIStyleRule *rule = &stylesheet->rules[i];
 
         if (rule->selector[0] == '#' && strcmp(rule->selector + 1, id) == 0){
-            apply_rule(rule,button);
+            apply_button_rule(rule,button);
         }
     }
     // hover and press logic
