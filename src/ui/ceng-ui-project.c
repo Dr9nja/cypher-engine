@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 // Loads the Cypher Engine project files
-bool ceng_ui_ptoject_load(
+bool ceng_ui_project_load(
     CengUIProject *project,
     const char *xml_path,
     const char *style_path,
