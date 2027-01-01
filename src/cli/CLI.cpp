@@ -16,7 +16,6 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include <fstream>
 
 #include <sstream>
 #include <vector>
@@ -155,6 +154,24 @@ int new_command(int argc, char* argv[]){
         }
 
         created = true;
+
+        std::filesystem::copy_file(
+            template_path / "ui.xml", project_path / "ui.xml"
+        );
+        std::filesystem::copy_file(
+            template_path / "ui.css", project_path / "ui.css"
+        );
+
+        std::cout << "Created project: " << project_path << "\n";
+        return 0;
+    } catch (const std::exception& error){
+        std::cerr << "Cannot create project: " << error.what() << "\n";
+
+        if (created){
+            std::cerr << "The project folder may be incomplete\n";
+        }
+
+        return 1;
     }
 }
 
