@@ -237,6 +237,22 @@ bool ceng_ui_style_load(
         *colon = '\0';
         char *property = trim(text);
         char *value = trim(colon + 1);
+
+        //transition handle
+        if (strcmp(property, "transition") == 0){
+            if (!parse_transition(
+                    value,
+                    &current->background_transition_seconds,
+                    &current->background_transition_easing)){
+                failure = "Unsupported transition";
+                break;
+            }
+
+            current->has_background_transition = true;
+            continue;
+        }
+
+        //color handle
         CengUIColor color;
 
         if (!parse_color(value, &color)){
