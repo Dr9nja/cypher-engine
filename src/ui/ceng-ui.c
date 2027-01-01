@@ -199,6 +199,21 @@ void ceng_ui_update(CengUI *ui, float delta_seconds)
             button->current_background = target;
             continue;
         }
+
+        float progress = button->transition_elapsed / duration;
+        if (progress > 1.0f){
+            progress = 1.0f;
+        }
+
+        if (button->background_transition_easing == CENG_UI_EASING_EASE){
+            progress = ease_progress(progress);
+        }
+
+        button->current_background = interpolate_color(
+            button->transition_from_background,
+            button->transition_target_background,
+            progress
+        );
     }
 }
 
