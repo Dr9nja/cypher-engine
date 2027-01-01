@@ -6,10 +6,20 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+typedef struct
+{
+    CengUIScript *script;
+    char id[CENG_UI_XML_MAX_ID];
+} CengUIScriptBinding;
+
 
 struct CengUIScript
 {
     lua_State *state;
+    bool bound;
+    CengUIScriptBinding bindings[CENG_UI_MAX_BUTTONS];
 };
 
 CengUIScript *ceng_ui_script_create(void)

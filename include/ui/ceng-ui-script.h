@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 
+#include "ceng-ui-project.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,7 +13,10 @@ extern "C" {
 typedef struct CengUIScript CengUIScript;
 
 CengUIScript *ceng_ui_script_create(void);
+
 bool ceng_ui_script_load(CengUIScript *script, const char *path);
+bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project);
+
 void ceng_ui_script_destroy(CengUIScript *script);
 
 #ifdef __cplusplus
