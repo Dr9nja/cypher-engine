@@ -123,6 +123,26 @@ bool write_project_file(
     return true;
 }
 
+int new_command(int argc, char* argv[]){
+    if (argc != 3){
+        std::cerr << "Usage: ceng new <name>\n";
+        return 1;
+    }
+
+    try{
+        const std::filesystem::path project_path(argv[2]);
+
+        if (project_path.empty() ||
+            project_path != project_path.filename() ||
+            project_path == "." ||
+            project_path == ".."){
+            std::cerr << "Project name must be a single folder name\n";
+
+            return 1;
+        }
+            
+}
+
 } // namespace
 
 int run_shell() {
