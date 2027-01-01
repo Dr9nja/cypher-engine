@@ -200,6 +200,8 @@ void ceng_ui_update(CengUI *ui, float delta_seconds)
             continue;
         }
 
+        button->transition_elapsed += delta_seconds;
+
         float progress = button->transition_elapsed / duration;
         if (progress > 1.0f){
             progress = 1.0f;
@@ -232,17 +234,15 @@ size_t ceng_ui_build_draw_commands(
         const CengUIButton *button = &ui->buttons[i];
         CengUIRect rect = button_rect(ui, i);
 
-        CengUIColor background = button->background;
+        CengUIColor background = button->current_background;
         CengUIColor foreground = button->foreground;
 
         if (ui->hovered_button == (int)i){
             if (button->has_hover_style){
-                background = button->hover_background;
                 foreground = button->hover_foreground;
             }
 
             if (ui->pressed_button == (int)i && button->has_pressed_style){
-                background = button->pressed_background;
                 foreground = button->pressed_foreground;
             }
         }
