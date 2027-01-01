@@ -108,15 +108,16 @@ static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
 static bool parse_transition(
     const char *value,
     float *seconds,
-    CengUIEasing *easing
+    CengUIEasing *easing,
+    CengUICubicBezier *bezier
 ){
     char property[32];
     char duration[32];
-    char timing[32];
-    char extra;
+    int timing_start = 0;
 
-    if (sscanf(value, "%31s %31s %31s %c",
-               property, duration, timing, &extra) != 3 ||
+    if (sscanf(value, "%31s %31s %n",
+               property, duration, &timing_start) != 2 ||
+        timing_start == 0 ||
         strcmp(property, "background-color") != 0) {
         return false;
     }
@@ -129,23 +130,30 @@ static bool parse_transition(
     }
 
     // style provided time format check
-    if (strcmp(end, "s") == 0){
-        *seconds = (float)amount;
-    } else if (strcmp(end, "ms") == 0){
-        *seconds = (float)(amount / 1000.0);
-    } else {
+    if (strcmp(end, "ms") == 0){
+        amount /= 1000.0;
+    } else if (strcmp(end, "s") != 0){
         return false;
     }
+
+    if (amount > FLT_MAX){
+        return false;
+    }
+
+    const char *timing = value + timing_start;
 
     // style provided easing format check
     if (strcmp(timing, "ease") == 0){
         *easing = CENG_UI_EASING_EASE;
     } else if (strcmp(timing, "linear") == 0){
         *easing = CENG_UI_EASING_LINEAR;
+    } else if (parse_bezier(timing, bezier)){
+        *easing = CENG_UI_EASING_CUBIC_BEZIER;
     } else {
         return false;
     }
 
+    *seconds = (float)amount;
     return true;
 }
 
