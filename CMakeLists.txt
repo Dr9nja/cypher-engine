@@ -117,6 +117,7 @@ set(CENG_SOURCES
     src/cli/Updater.cpp
     src/core/ReadFile.cpp
     src/core/CyphPackage.cpp
+    src/core/ExecutablePath.cpp
 )
 
 if(NOT CENG_CI_BUILD)
