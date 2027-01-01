@@ -260,7 +260,8 @@ bool ceng_ui_style_load(
             break;
         }
 
-        if (strcmp(property, "background") == 0){
+        if (strcmp(property, "background") == 0 || 
+            strcmp(property, "background-color") == 0){
             current->background = color;
             current->has_background = true;
         } else if (strcmp(property, "color") == 0){
