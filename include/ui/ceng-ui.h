@@ -11,42 +11,112 @@ extern "C" {
 #define CENG_UI_MAX_BUTTONS 8
 #define CENG_UI_MAX_LABELS 8
 
+//==========================================
+//==================ENUMS===================
+//==========================================
+// UI easing
+typedef enum {
+    CENG_UI_EASING_LINEAR,
+    CENG_UI_EASING_EASE
+} CengUIEasing;
+
+// UI event types
+typedef enum 
+{
+    CENG_UI_POINTER_MOVE,
+    CENG_UI_POINTER_DOWN,
+    CENG_UI_POINTER_UP,
+    CENG_UI_POINTER_LEAVE
+} CengUIEventType;
+
+// UI draw types
+typedef enum
+{
+    CENG_UI_DRAW_RECT,
+    CENG_UI_DRAW_TEXT
+} CengUIDrawType;
+//==========================================
+
+//==========================================
+//================SUB-STRUCTS===============
+//==========================================
+
+// UI Color
 typedef struct 
 {
     unsigned char r, g, b, a;
 } CengUIColor;
 
+// UI Core Framer
 typedef struct 
 {
     float x, y, width, height;
 } CengUIRect;
 
-typedef void (*CengUIClickHandler)(void *user_data);
-
-typedef struct 
-{
-    const char *label;
-    CengUIColor background;
-    CengUIColor foreground;
-    CengUIClickHandler on_click;
-
-    CengUIColor hover_background;
-    CengUIColor hover_foreground;
-    CengUIColor pressed_background;
-    CengUIColor pressed_foreground;
-
-    bool has_hover_style;
-    bool has_pressed_style;
-
-    void *user_data;
-} CengUIButton;
-
+// UI Label
 typedef struct
 {
     const char *text;
     CengUIColor color;
 } CengUILabel;
 
+// UI Event Handler
+typedef struct {
+    CengUIEventType type;
+    float x;
+    float y;
+} CengUIEvent;
+
+// UI Drawing Commander
+typedef struct 
+{
+    CengUIDrawType type;
+    CengUIRect rect;
+    CengUIColor color;
+    const char *text;
+} CengUIDrawCommand;
+//==========================================
+
+//==========================================
+//===================CORE===================
+//==========================================
+
+// UI click handler
+typedef void (*CengUIClickHandler)(void *user_data);
+
+// UI Button
+typedef struct 
+{
+    //core attributes
+    const char *label;
+    CengUIColor background;
+    CengUIColor foreground;
+    CengUIClickHandler on_click;
+
+    //hover color handler
+    CengUIColor hover_background;
+    CengUIColor hover_foreground;
+    CengUIColor pressed_background;
+    CengUIColor pressed_foreground;
+
+    //style button color transform
+    float background_transition_seconds;
+    CengUIEasing background_transition_easing;
+
+    CengUIColor current_background;
+    CengUIColor transition_from_background;
+    CengUIColor transition_target_background;
+    float transition_elapsed;
+
+    //user
+    void *user_data;
+    
+    //states
+    bool has_hover_style;
+    bool has_pressed_style;
+} CengUIButton;
+
+// UI Core
 typedef struct
 {
     CengUIButton buttons[CENG_UI_MAX_BUTTONS];
@@ -69,34 +139,11 @@ typedef struct
 
     bool pointer_inside;
 } CengUI;
+//==========================================
 
-typedef enum 
-{
-    CENG_UI_POINTER_MOVE,
-    CENG_UI_POINTER_DOWN,
-    CENG_UI_POINTER_UP,
-    CENG_UI_POINTER_LEAVE
-} CengUIEventType;
-
-typedef struct {
-    CengUIEventType type;
-    float x;
-    float y;
-} CengUIEvent;
-
-typedef enum
-{
-    CENG_UI_DRAW_RECT,
-    CENG_UI_DRAW_TEXT
-} CengUIDrawType;
-
-typedef struct 
-{
-    CengUIDrawType type;
-    CengUIRect rect;
-    CengUIColor color;
-    const char *text;
-} CengUIDrawCommand;
+//==========================================
+//=================LOGIC====================
+//==========================================
 
 void ceng_ui_init(CengUI *ui);
 void ceng_ui_resize(CengUI *ui, float width, float height);
