@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(cypher-engine VERSION 0.4.0 LANGUAGES C CXX)
+project(cypher-engine VERSION 0.4.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,7 +9,7 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 option(CENG_CI_BUILD "Skip workflow-only functionality" OFF)
 set(
     CENG_RELEASE_CHANNEL
-    "stable"
+    "beta"
     CACHE STRING
     "Update channel: nightly, alpha, beta, rc, or stable"
 )
@@ -79,7 +79,12 @@ if(NOT EXPAT_FOUND)
     add_library(EXPAT::EXPAT ALIAS expat)
 endif()
 
-add_library(ceng-ui STATIC src/ui/ceng-ui.c src/ui/ceng-ui-xml.c src/ui/ceng-ui-style.c)
+add_library(ceng-ui STATIC
+    src/ui/ceng-ui.c
+    src/ui/ceng-ui-xml.c
+    src/ui/ceng-ui-style.c
+    src/ui/ceng-ui-project.c
+)
 target_compile_features(ceng-ui PUBLIC c_std_11)
 target_link_libraries(ceng-ui PUBLIC EXPAT::EXPAT)
 target_include_directories(ceng-ui PUBLIC
