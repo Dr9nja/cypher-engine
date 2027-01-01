@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <float.h>
 
 static char *trim(char *text)
 {
@@ -55,6 +56,12 @@ static bool parse_color(const char *text, CengUIColor *color)
     };
 
     return true;
+}
+
+static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
+{
+    const char prefix[] = "cubic-bezier(";
+
 }
 
 static bool parse_transition(
