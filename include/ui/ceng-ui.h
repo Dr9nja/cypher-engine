@@ -146,6 +146,8 @@ typedef struct
 //==========================================
 
 void ceng_ui_init(CengUI *ui);
+
+void ceng_ui_update(CengUI *ui, float delta_seconds);
 void ceng_ui_resize(CengUI *ui, float width, float height);
 
 bool ceng_ui_add_button(CengUI *ui, CengUIButton button);
