@@ -15,8 +15,15 @@ typedef struct
     char selector[CENG_UI_MAX_SELECTOR];
     CengUIColor background;
     CengUIColor foreground;
+
+    float background_transition_seconds;
+    CengUIEasing background_transition_easing;
+
     bool has_background;
+    bool has_background_transition;
+
     bool has_foreground;
+    
 } CengUIStyleRule;
 
 typedef struct
