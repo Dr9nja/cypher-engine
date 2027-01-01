@@ -16,6 +16,7 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <fstream>
 
 #include <sstream>
 #include <vector>
@@ -98,6 +99,28 @@ int read_command(int argc, char* argv[]) {
     }
 
     return read_file(filepath, key);
+}
+
+bool write_project_file(
+    const std::filesystem::path& path,
+    const char* content
+){
+    std::ofstream file(path, std::ios::binary);
+
+    if (!file){
+        std::cerr << "Cannot create file: " << path << "\n";
+        return false;
+    }
+
+    file << content;
+    file.close();
+
+    if (!file){
+        std::cerr << "Cannot write file: " << path << "\n";
+        return false;
+    }
+
+    return true;
 }
 
 } // namespace
