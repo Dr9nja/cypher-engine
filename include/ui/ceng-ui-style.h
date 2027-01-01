@@ -62,6 +62,20 @@ void ceng_ui_style_label(
             label->color = rule->foreground;
         }
     }
+
+    if (!id || !id[0]){
+        return;
+    }
+
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (rule->selector[0] == '#' &&
+            strcmp(rule->selector + 1, id) == 0 &&
+            rule->has_foreground){
+            label->color = rule->foreground;
+        }
+    }
 }
 
 #ifdef __cplusplus
