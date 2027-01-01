@@ -23,7 +23,7 @@ typedef struct
     bool has_background_transition;
 
     bool has_foreground;
-    
+
 } CengUIStyleRule;
 
 typedef struct
@@ -49,6 +49,20 @@ void ceng_ui_style_button(
     const char *id,
     CengUIButton *button
 );
+
+void ceng_ui_style_label(
+    const CengUIStylesheet *stylesheet,
+    const char *id,
+    CengUILabel *label
+){
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (strcmp(rule->selector, "label") == 0 && rule->has_foreground){
+            label->color = rule->foreground;
+        }
+    }
+}
 
 #ifdef __cplusplus
 }
