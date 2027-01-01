@@ -129,29 +129,33 @@ int new_command(int argc, char* argv[]){
         return 1;
     }
 
+    bool created = false;
+
     try{
         const std::filesystem::path project_path(argv[2]);
+        const std::filesystem::path template_path("templates/basic");
 
         if (project_path.empty() ||
             project_path != project_path.filename() ||
             project_path == "." ||
-            project_path == ".."){
+            project_path == "..") {
             std::cerr << "Project name must be a single folder name\n";
-
             return 1;
         }
 
-        std::error_code error;
-
-        if (!std::filesystem::create_directory(project_path, error)){
-            if (error){
-                std::cerr << "Cannot create project: " << error.message() << "\n";
-            } else {
-                std::cerr << "Project folder already exists: " << error.message() << "\n";
-            }
+        if (!std::filesystem::is_regular_file(template_path / "ui.xml") ||
+            !std::filesystem::is_regular_file(template_path / "ui.css")) {
+            std::cerr << "Template files not found in " << template_path << "\n";
             return 1;
         }
-        
+
+        if (!std::filesystem::create_directory(project_path)) {
+            std::cerr << "Project folder already exists: " << project_path << "\n";
+            return 1;
+        }
+
+        created = true;
+    }
 }
 
 } // namespace
