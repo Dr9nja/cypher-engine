@@ -61,7 +61,33 @@ static bool parse_color(const char *text, CengUIColor *color)
 static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
 {
     const char prefix[] = "cubic-bezier(";
+    if (strncmp(text, prefix, sizeof(prefix) - 1) != 0){
+        return false;
+    }
 
+    const char *p = text + sizeof(prefix) - 1; //p = prefix
+    float values[4];
+
+    for (int i = 0; i < 4; ++i){
+        char *end;
+        values[i] = strtof(p, &end);
+
+        if (end == p || !isfinite(values[i])){
+            return false;
+        }
+
+        p = end;
+        while (isspace((unsigned char)*p)){
+            ++p;
+        }
+
+        if (i < 3){
+            if (*p != ','){
+                return false;
+            }
+            ++p;
+        }
+    }
 }
 
 static bool parse_transition(
