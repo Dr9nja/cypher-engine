@@ -18,13 +18,22 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (document.count != 3 ||
+    if (document.count != 5 ||
         document.elements[0].type != CENG_UI_ELEMENT_VIEW ||
+        document.elements[1].type != CENG_UI_ELEMENT_LABEL ||
+        document.elements[2].type != CENG_UI_ELEMENT_BUTTON ||
+        document.elements[3].type != CENG_UI_ELEMENT_BUTTON ||
+        document.elements[4].type != CENG_UI_ELEMENT_LABEL ||
         document.elements[1].parent != 0 ||
         document.elements[2].parent != 0 ||
-        strcmp(document.elements[1].id, "new-project") != 0 ||
-        strcmp(document.elements[1].text, "New Project") != 0 ||
-        strcmp(document.elements[2].text, "Settings") != 0) {
+        document.elements[3].parent != 0 ||
+        document.elements[4].parent != 0 ||
+        strcmp(document.elements[1].id, "title") != 0 ||
+        strcmp(document.elements[1].text, "My Game") != 0 ||
+        strcmp(document.elements[2].id, "new-project") != 0 ||
+        strcmp(document.elements[2].text, "Play") != 0 ||
+        strcmp(document.elements[3].text, "Settings") != 0 ||
+        strcmp(document.elements[4].text, ":P") != 0) {
         fprintf(stderr, "Unexpected element tree or text\n");
         return 1;
     }
