@@ -54,6 +54,27 @@ bool ceng_ui_ptoject_load(
             continue;
         }
 
-        
+        if (element->type != CENG_UI_ELEMENT_BUTTON){
+            continue;
+        }
+
+        CengUIButton button = {
+            .label = element->text,
+            .background = {100, 185, 72, 255},
+            .foreground = {255, 255, 255, 255},
+            .on_click = resolve_click
+                ? resolve_click(element->id, user_data)
+                : NULL,
+            .user_data = user_data
+        };
+
+        ceng_ui_style_button(&stylesheet, element->id, &button);
+
+        if (!ceng_ui_add_button(&project->ui, button)){
+            fprintf(stderr, "Cennot add button: %s\n", element->id);
+            return false;
+        }
     }
+
+    return true;
 }
