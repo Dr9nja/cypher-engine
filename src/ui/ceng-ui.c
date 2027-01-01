@@ -186,6 +186,19 @@ void ceng_ui_update(CengUI *ui, float delta_seconds)
                 target = button->hover_background;
             }
         }
+
+        if (!same_color(target, button->transition_target_background)){
+            button->transition_from_background = button->current_background;
+            button->transition_target_background = target;
+            button->transition_elapsed = 0.0f;
+        }
+
+        float duration = button->background_transition_seconds;
+
+        if (duration <= 0.0f){
+            button->current_background = target;
+            continue;
+        }
     }
 }
 
