@@ -1,0 +1,4 @@
+<view id="main">
+    <label id="title">Hello, Cypher Engine!</label>
+    <button id="button">Test Button</button>
+</view>
