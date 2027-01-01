@@ -80,14 +80,29 @@ static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
         while (isspace((unsigned char)*p)){
             ++p;
         }
-
-        if (i < 3){
-            if (*p != ','){
-                return false;
-            }
-            ++p;
-        }
     }
+
+    if (i < 3){
+        if (*p != ','){
+            return false;
+        }
+        ++p;
+    }
+
+    if (*p != '\0' ||
+        values[0] < 0.0f || values[0] > 1.0f ||
+        values[2] < 0.0f || values[2] > 1.0f){
+        return false;
+    }
+
+    *bezier = (CengUICubicBezier){
+        .x1 = values[0],
+        .y1 = values[1],
+        .x2 = values[2],
+        .y2 = values[3]
+    };
+
+    return true;
 }
 
 static bool parse_transition(
