@@ -18,7 +18,9 @@ extern "C" {
 // UI easing
 typedef enum {
     CENG_UI_EASING_LINEAR,
-    CENG_UI_EASING_EASE
+    CENG_UI_EASING_EASE,
+    
+    CENG_UI_EASING_CUBIC_BEZIER
 } CengUIEasing;
 
 // UI event types
@@ -76,6 +78,14 @@ typedef struct
     CengUIColor color;
     const char *text;
 } CengUIDrawCommand;
+
+// UI Bézier Easing
+typedef struct
+{
+    float x1, y1;
+    float x2, y2;
+} CengUICubicBezier;
+
 //==========================================
 
 //==========================================
