@@ -154,11 +154,11 @@ static bool parse_transition(
     // style provided easing format check
     if (strcmp(timing, "ease") == 0){
         *easing = CENG_UI_EASING_EASE;
-    } else if (strcmp(timing, "ease_in") == 0){
+    } else if (strcmp(timing, "ease-in") == 0){
         *easing = CENG_UI_EASING_EASE_IN;
-    } else if (strcmp(timing, "ease_out") == 0){
+    } else if (strcmp(timing, "ease-out") == 0){
         *easing = CENG_UI_EASING_EASE_OUT;
-    } else if (strcmp(timing, "ease_in_out") == 0){
+    } else if (strcmp(timing, "ease-in-out") == 0){
         *easing = CENG_UI_EASING_EASE_IN_OUT;
     } else if (strcmp(timing, "linear") == 0){
         *easing = CENG_UI_EASING_LINEAR;
