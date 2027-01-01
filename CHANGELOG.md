@@ -1,26 +1,24 @@
 # Changelog
 
-## v0.4.0-beta
+## v0.4.0-stable
 
 ### Description
 
-**Released** December 27-29, 2026
+**Released** January 1, 2027
 
 - Colors, visual changes, UI libraries.
 
-> [!WARNING]
-> This is a beta release. Features may be incomplete, unstable, or
-> change without notice.
-
 ### Added
 - Colorful CLI!!
-- Tab autocomplete for CLI commands. !!! need to add
 - Small improvements.
 - Portable `ceng-ui` foundation with button layout, click handling, and draw commands.
 - `ceng-sdl3-ui` adapter for SDL3 input and rendering.
 - Manual UI test app, available through the `ceng-ui-test` build target.
 - `ceng-ui-xml` and `ceng-ui-style` foundations for web-like ui format.
 - `button:active` as an alias for `button:pressed` in UI styles.
+- Added labels with text-color styling.
+- Added `background-color` as an alias for `background` in UI styles.
+- Added timed button background-color transitions with `ease` and `linear` easing.
 
 ### Fixed
 - Fix asset artifacts contained `ceng.icns` and `ceng_source` image files in release.
