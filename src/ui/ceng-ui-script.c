@@ -28,4 +28,26 @@ CengUIScript *ceng_ui_script_create(void)
         free(script);
         return NULL;
     }
+
+    lua_State *state = script->state;
+
+    luaL_requiref(state, LUA_GNAME, luaopen_base, 1);
+    lua_pop(state, 1);
+
+    luaL_requiref(state, LUA_TABLIBNAME, luaopen_table, 1);
+    lua_pop(state, 1);
+
+    luaL_requiref(state, LUA_STRLIBNAME, luaopen_string, 1);
+    lua_pop(state, 1);
+
+    luaL_requiref(state, LUA_MATHLIBNAME, luaopen_math, 1);
+    lua_pop(state, 1);
+
+    lua_pushnil(state);
+    lua_setglobal(state, "dofile");
+
+    lua_pushnil(state);
+    lua_setglobal(state, "loadfile");
+
+    return script;
 }
