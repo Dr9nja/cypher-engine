@@ -71,3 +71,11 @@ bool ceng_ui_script_load(CengUIScript *script, const char *path)
     }
     return true;
 }
+
+void ceng_ui_script_destroy(CengUIScript *script)
+{
+    if (script){
+        lua_close(script->state);
+        free(script);
+    }
+}
