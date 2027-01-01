@@ -76,6 +76,8 @@ int main(int argc, char *argv[])
             continue;
         }
 
+        ceng_ui_style_label(&stylesheet, element->id, &label);
+
         if (element->type != CENG_UI_ELEMENT_BUTTON) {
             continue;
         }
