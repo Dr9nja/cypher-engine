@@ -68,25 +68,33 @@ static CengUIColor interpolate_color(
 https://www.malinc.se/m/MakingABezierSpline.php */
 static float cubic_bezier(float t, float p1, float p2)
 {
-    float inverse = 1.0f -t;
-    return 3.0f * inverse * inverse * t * p1 + 3.0f * inverse * t * t * p2 + t * t * t;
+    float inverse = 1.0 -t;
+    return 3.0 * inverse * inverse * t * p1 + 3.0 * inverse * t * t * p2 + t * t * t;
 }
 
-static float ease_progress(float progress)
+static float bezier_progress(float progress, CengUICubicBezier curve)
 {
-    float low = 0.0f;
-    float high = 1.0f;
+    if (progress <= 0.0){
+        return 0.0;
+    }
+
+    if (progress >= 1.0){
+        return 1.0;
+    }
+
+    double low = 0.0;
+    double high = 1.0;
 
     for (int i = 0; i < 20; ++i){
-        float middle = (low + high) * 0.5f; 
+        float middle = (low + high) * 0.5; 
 
-        if (cubic_bezier(middle, 0.25f, 0.25f) < progress){
+        if (cubic_bezier(middle, curve.x1, curve.x2) < progress){
             low = middle;
         }else {
             high = middle;
         }
     }
-    return cubic_bezier((low + high) * 0.5f, 0.1f, 1.0f);
+    return cubic_bezier((low + high) * 0.5f, curve.y1, curve.y2);
 }
 
 void ceng_ui_init(CengUI *ui)
