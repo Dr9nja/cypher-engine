@@ -64,9 +64,14 @@ bool ceng_ui_script_load(CengUIScript *script, const char *path)
     int status = luaL_loadfilex(state, path, "t");
 
     if (status == LUA_OK){
+        status = lua_pcall(state, 0, 0, 0);
+    }
+
+    if (status != LUA_OK){
         const char *message = lua_tostring(state, -1);
-        fprintf(stderr, "Lua error: %s\n", message ? message : "non-string error");
-        lua_pop(state, 1)
+        fprintf(stderr, "Lua error: %s\n",
+                message ? message : "non-string error");
+        lua_pop(state, 1);
         return false;
     }
     return true;
