@@ -56,7 +56,12 @@ static CengUIColor interpolate_color(
     CengUIColor to,
     float amount
 ){
-
+    return (CengUIColor){
+        .r = interpolate_channel(from.r, to.r, amount),
+        .g = interpolate_channel(from.g, to.g, amount),
+        .b = interpolate_channel(from.b, to.b, amount),
+        .a = interpolate_channel(from.a, to.a, amount)
+    };
 }
 
 void ceng_ui_init(CengUI *ui)
