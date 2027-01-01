@@ -76,7 +76,29 @@ static bool parse_transition(
     char *end;
     double amount = strtod(duration, &end);
 
-    
+    if (end == duration || !isfinite(amount) || amount < 0.0){
+        return false;
+    }
+
+    // style provided time format check
+    if (strcmp(end, "s") == 0){
+        *seconds = (float)amount;
+    } else if (strcmp(end, "ms") == 0){
+        *seconds = (float)(amount / 1000.0);
+    } else {
+        return false;
+    }
+
+    // style provided easing format check
+    if (strcmp(timing, "ease") == 0){
+        *easing = CENG_UI_EASING_EASE;
+    } else if (strcmp(timing, "linear") == 0){
+        *easing = CENG_UI_EASING_LINEAR;
+    } else {
+        return false;
+    }
+
+    return true;
 }
 
 static bool valid_selector(const char *selector)
