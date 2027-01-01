@@ -35,5 +35,25 @@ bool ceng_ui_ptoject_load(
     }
     //--------
 
-    
+    for (size_t i = 0; i < project->document.count; ++i){
+        CengUIElement *element = &project->document.elements[i];
+
+        if (element->type == CENG_UI_ELEMENT_LABEL){
+            CengUILabel label = {
+                .text = element->text,
+                .color = {255, 255, 255, 255}
+            };
+
+            ceng_ui_style_label(&stylesheet, element->id, &label);
+
+            if (!ceng_ui_add_label(&project->ui, label)){
+                fprintf(stderr, "Cannot add label\n");
+                return false;
+            }
+
+            continue;
+        }
+
+        
+    }
 }
