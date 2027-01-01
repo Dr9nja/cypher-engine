@@ -57,6 +57,14 @@ static bool parse_color(const char *text, CengUIColor *color)
     return true;
 }
 
+static bool parse_transition(
+    const char *value,
+    float *seconds,
+    CengUIEasing *easing
+){
+    
+}
+
 static bool valid_selector(const char *selector)
 {
     if (strcmp(selector, "button") == 0 ||
