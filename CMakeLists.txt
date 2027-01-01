@@ -127,8 +127,6 @@ add_custom_target(ceng-templates
     VERBATIM
 )
 
-add_dependencies(ceng ceng-templates)
-
 if(NOT CENG_CI_BUILD)
     list(APPEND CENG_SOURCES src/studio/Studio.cpp)
 endif()
@@ -136,6 +134,8 @@ endif()
 # CLI executable
 
 add_executable(ceng ${CENG_SOURCES})
+
+add_dependencies(ceng ceng-templates)
 
 target_compile_definitions(ceng PRIVATE
     CENG_VERSION="${PROJECT_VERSION}"
