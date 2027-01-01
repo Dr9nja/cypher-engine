@@ -3,6 +3,7 @@
 
 #include "core/CyphPackage.hpp"
 #include "core/ReadFile.hpp"
+#include "core/ExecutablePath.hpp"
 #include "cli/Updater.hpp"
 
 #ifndef CENG_CI_BUILD
@@ -110,7 +111,9 @@ int new_command(int argc, char* argv[]){
 
     try{
         const std::filesystem::path project_path(argv[2]);
-        const std::filesystem::path template_path("templates/basic");
+        const std::filesystem::path template_path =
+            std::filesystem::path(executable_path()).parent_path()
+            / "templates" / "basic";
 
         if (project_path.empty() ||
             project_path != project_path.filename() ||
