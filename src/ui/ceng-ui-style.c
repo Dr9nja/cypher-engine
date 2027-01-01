@@ -297,9 +297,10 @@ bool ceng_ui_style_load(
         //transition handle
         if (strcmp(property, "transition") == 0){
             if (!parse_transition(
-                    value,
-                    &current->background_transition_seconds,
-                    &current->background_transition_easing)){
+                value,
+                &current->background_transition_seconds,
+                &current->background_transition_easing,
+                &current->background_transition_bezier)){
                 failure = "Unsupported transition";
                 break;
             }
