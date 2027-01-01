@@ -2,7 +2,7 @@
 #include "ceng-ui-style.h"
 
 #include <stdio.h>
-
+// Loads the Cypher Engine project files
 bool ceng_ui_ptoject_load(
     CengUIProject *project,
     const char *xml_path,
@@ -10,6 +10,8 @@ bool ceng_ui_ptoject_load(
     CengUIClickResolver resolve_click,
     void *user_data
 ){
+    //project syntax checkers
+
     if (!project || !xml_path || !style_path){
         fprintf(stderr, "Invalid UI project arguments\n");
         return false;
@@ -23,4 +25,15 @@ bool ceng_ui_ptoject_load(
         fprintf(stderr, "UI XML error at line %lu: %s\n", xml_error.line, xml_error.message);
         return false;
     }
+
+    CengUIStylesheet stylesheet;
+    CengUIStyleError style_error;
+
+    if (!ceng_ui_style_load(style_path, &stylesheet, &style_error)){
+        fprintf(stderr, "UI style error at line %lu: %s\n", style_error.line, style_error.message);
+        return false;
+    }
+    //--------
+
+    
 }
