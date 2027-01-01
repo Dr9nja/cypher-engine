@@ -64,6 +64,14 @@ static CengUIColor interpolate_color(
     };
 }
 
+/* one coordinate cubic bézier function by the tutorial from
+https://www.malinc.se/m/MakingABezierSpline.php */
+static float cubic_bezier(float t, float p1, float p2)
+{
+    float inverse = 1.0f -t;
+    return 3.0f * inverse * inverse * t * p1 + 3.0f * inverse * t * t * p2 + t * t * t;
+}
+
 void ceng_ui_init(CengUI *ui)
 {
     *ui = (CengUI){0};
