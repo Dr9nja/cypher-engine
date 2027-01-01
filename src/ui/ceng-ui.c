@@ -46,9 +46,19 @@ static bool same_color(CengUIColor a, CengUIColor b)
 static unsigned char interpolate_channel(
     unsigned char from,
     unsigned char to,
-    float amount
+    double amount
 ){
-    return (unsigned char)((float)from + ((float)to - (float)from) * amount + 0.5f);
+    double value = (double)from + ((double)to - (double)from) * amount;
+
+    if (value <= 0.0){
+        return 0;
+    }
+
+    if (value >= 255.0){
+        return 255;
+    }
+
+    return (unsigned char)(value + 0.5);
 }
 
 static CengUIColor interpolate_color(
