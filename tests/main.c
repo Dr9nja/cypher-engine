@@ -102,6 +102,8 @@ int main(int argc, char *argv[])
     bool running = true;
     int exit_code = 0;
 
+    Uint64 previous_ticks = SDL_GetTicks();
+
     while (running) {
         int width, height;
 
@@ -140,6 +142,12 @@ int main(int argc, char *argv[])
             SDL_Delay(16);
             continue;
         }
+
+        Uint64 current_ticks = SDL_GetTicks();
+        float delta_seconds = (float)(current_ticks - previous_ticks) / 1000.0f;
+        previous_ticks = current_ticks;
+
+        ceng_ui_update(&ui, delta_seconds);
 
         CengUIDrawCommand commands[CENG_UI_MAX_BUTTONS * 2 + CENG_UI_MAX_LABELS];
 
