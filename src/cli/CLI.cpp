@@ -140,7 +140,18 @@ int new_command(int argc, char* argv[]){
 
             return 1;
         }
-            
+
+        std::error_code error;
+
+        if (!std::filesystem::create_directory(project_path, error)){
+            if (error){
+                std::cerr << "Cannot create project: " << error.message() << "\n";
+            } else {
+                std::cerr << "Project folder already exists: " << error.message() << "\n";
+            }
+            return 1;
+        }
+        
 }
 
 } // namespace
