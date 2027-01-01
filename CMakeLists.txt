@@ -80,6 +80,13 @@ if(UNIX)
     target_link_libraries(ceng-lua PUBLIC m)
 endif()
 
+add_library(ceng-ui-script STATIC src/ui/ceng-ui-script.c)
+target_compile_features(ceng-ui-script PUBLIC c_std_11)
+target_include_directories(ceng-ui-script PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/ui"
+)
+target_link_libraries(ceng-ui-script PRIVATE ceng-lua)
+
 # UI libraries
 
 find_package(EXPAT QUIET)
