@@ -89,6 +89,15 @@ static bool parse_bezier(const char *text, CengUICubicBezier *bezier)
         }
     }
 
+    if (*p != ')'){
+        return false;
+    }
+    ++p;
+
+    while (isspace((unsigned char)*p)){
+        ++p;
+    }
+
     if (*p != '\0' ||
         values[0] < 0.0f || values[0] > 1.0f ||
         values[2] < 0.0f || values[2] > 1.0f){
