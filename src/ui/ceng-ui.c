@@ -169,6 +169,26 @@ void ceng_ui_handle_event(CengUI *ui, const CengUIEvent *event)
     }
 }
 
+void ceng_ui_update(CengUI *ui, float delta_seconds)
+{
+    if (!(delta_seconds >= 0.0f)){
+        delta_seconds = 0.0f;
+    }
+
+    for (size_t i = 0; i < ui->button_count; ++i){
+        CengUIButton *button = &ui->buttons[i];
+        CengUIColor target = button->background;
+
+        if (ui->hovered_button == (int)i){
+            if (ui->pressed_button == (int)i && button->has_pressed_style){
+                target = button->pressed_background;
+            }else if (button->has_hover_style){
+                target = button->hover_background;
+            }
+        }
+    }
+}
+
 size_t ceng_ui_build_draw_commands(
     const CengUI *ui,
     CengUIDrawCommand *commands,
