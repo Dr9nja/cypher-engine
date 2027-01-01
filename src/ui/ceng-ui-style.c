@@ -62,6 +62,20 @@ static bool parse_transition(
     float *seconds,
     CengUIEasing *easing
 ){
+    char property[32];
+    char duration[32];
+    char timing[32];
+    char extra;
+
+    if (sscanf(value, "%31s %31s %31s %c",
+               property, duration, timing, &extra) != 3 ||
+        strcmp(property, "background-color") != 0) {
+        return false;
+    }
+
+    char *end;
+    double amount = strtod(duration, &end);
+
     
 }
 
