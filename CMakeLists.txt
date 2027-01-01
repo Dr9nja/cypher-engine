@@ -120,6 +120,15 @@ set(CENG_SOURCES
     src/core/ExecutablePath.cpp
 )
 
+add_custom_target(ceng-templates
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/templates/basic"
+        "$<TARGET_FILE_DIR:ceng>/templates/basic"
+    VERBATIM
+)
+
+add_dependencies(ceng ceng-templates)
+
 if(NOT CENG_CI_BUILD)
     list(APPEND CENG_SOURCES src/studio/Studio.cpp)
 endif()
@@ -209,6 +218,10 @@ if(APPLE AND NOT CENG_CI_BUILD)
     install(TARGETS ceng-app
         BUNDLE DESTINATION .
     )
+
+    install(DIRECTORY templates/basic
+        DESTINATION "Cypher Studio.app/Contents/MacOS/templates"
+    )      
 	
     install(TARGETS ceng
         RUNTIME DESTINATION "Cypher Studio.app/Contents/MacOS"
@@ -232,4 +245,5 @@ else()
     install(TARGETS ceng
         RUNTIME DESTINATION bin
     )
+    install(DIRECTORY templates/basic DESTINATION bin/templates)
 endif()
