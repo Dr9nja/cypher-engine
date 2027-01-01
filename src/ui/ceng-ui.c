@@ -38,6 +38,19 @@ static void update_hover(CengUI *ui)
     }
 }
 
+static bool same_color(CengUIColor a, CengUIColor b)
+{
+    return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
+}
+
+static unsigned char interpolate_channel(
+    unsigned char from,
+    unsigned char to,
+    float amount
+){
+    return (unsigned char)(float)from + ((float)to - (float)from * amount + 0.5f);
+}
+
 void ceng_ui_init(CengUI *ui)
 {
     *ui = (CengUI){0};
