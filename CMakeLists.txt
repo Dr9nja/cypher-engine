@@ -59,6 +59,27 @@ endif()
 
 FetchContent_MakeAvailable(nlohmann_json)
 
+cmake_policy(PUSH)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+FetchContent_Declare(
+    lua
+    URL https://www.lua.org/ftp/lua-5.4.9.tar.gz
+    URL_HASH SHA256=2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
+)
+FetchContent_MakeAvailable(lua)
+cmake_policy(POP)
+
+file(GLOB LUA_SOURCES "${lua_SOURCE_DIR}/src/*.c")
+list(FILTER LUA_SOURCES EXCLUDE REGEX "/(lua|luac)\\.c$")
+
+add_library(ceng-lua STATIC ${LUA_SOURCES})
+target_include_directories(ceng-lua PUBLIC "${lua_SOURCE_DIR}/src")
+if(UNIX)
+    target_link_libraries(ceng-lua PUBLIC m)
+endif()
+
 # UI libraries
 
 find_package(EXPAT QUIET)
