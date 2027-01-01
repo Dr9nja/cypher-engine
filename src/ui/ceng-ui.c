@@ -72,6 +72,23 @@ static float cubic_bezier(float t, float p1, float p2)
     return 3.0f * inverse * inverse * t * p1 + 3.0f * inverse * t * t * p2 + t * t * t;
 }
 
+static float ease_progress(float progress)
+{
+    float low = 0.0f;
+    float high = 1.0f;
+
+    for (int i = 0; i < 20; ++i){
+        float middle = (low + high) * 0.5f; 
+
+        if (cubic_bezier(middle, 0.25f, 0.25f) < progress){
+            low = middle;
+        }else {
+            high = middle;
+        }
+    }
+    return cubic_bezier((low + high) * 0.5f, 0.1f, 1.0f);
+}
+
 void ceng_ui_init(CengUI *ui)
 {
     *ui = (CengUI){0};
