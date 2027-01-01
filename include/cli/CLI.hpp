@@ -46,6 +46,8 @@ inline constexpr std::string_view usage =
     "ceng read -file <path> [-key <hex>]\n"
     "ceng --version or -v\n"
     "ceng --shell or -s\n\n"
+    "Runtime:\n"
+    "ceng build <name>\n\n"
     "GUI:\n"
     "ceng studio\n\n"
     "Maintenance:\n"
