@@ -369,3 +369,31 @@ void ceng_ui_style_button(
     button->pressed_background = pressed.background;
     button->pressed_foreground = pressed.foreground;
 }
+
+void ceng_ui_style_label(
+    const CengUIStylesheet *stylesheet,
+    const char *id,
+    CengUILabel *label
+){
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (strcmp(rule->selector, "label") == 0 && rule->has_foreground){
+            label->color = rule->foreground;
+        }
+    }
+
+    if (!id || !id[0]){
+        return;
+    }
+
+    for (size_t i = 0; i < stylesheet->count; ++i){
+        const CengUIStyleRule *rule = &stylesheet->rules[i];
+
+        if (rule->selector[0] == '#' &&
+            strcmp(rule->selector + 1, id) == 0 &&
+            rule->has_foreground){
+            label->color = rule->foreground;
+        }
+    }
+}
