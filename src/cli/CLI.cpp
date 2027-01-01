@@ -100,28 +100,6 @@ int read_command(int argc, char* argv[]) {
     return read_file(filepath, key);
 }
 
-bool write_project_file(
-    const std::filesystem::path& path,
-    const char* content
-){
-    std::ofstream file(path, std::ios::binary);
-
-    if (!file){
-        std::cerr << "Cannot create file: " << path << "\n";
-        return false;
-    }
-
-    file << content;
-    file.close();
-
-    if (!file){
-        std::cerr << "Cannot write file: " << path << "\n";
-        return false;
-    }
-
-    return true;
-}
-
 int new_command(int argc, char* argv[]){
     if (argc != 3){
         std::cerr << "Usage: ceng new <name>\n";
@@ -243,6 +221,10 @@ int run_cli(int argc, char* argv[]) {
 
     if (command == "--shell" || command == "-s") {
         return run_shell();
+    }
+
+    if (command == "new") {
+        return new_command(argc, argv);
     }
 
     if (command == "read") {
