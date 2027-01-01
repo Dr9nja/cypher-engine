@@ -310,6 +310,19 @@ static void apply_rule(
     }
 }
 
+static void apply_button_rule(
+    const CengUIStyleRule *rule,
+    CengUIButton *button
+){
+    apply_rule(rule, button);
+
+    if (rule->has_background_transition){
+        button->background_transition_seconds = rule->background_transition_seconds;
+        button->background_transition_easing = 
+        rule->background_transition_easing;
+    }
+}
+
 void ceng_ui_style_button(
     const CengUIStylesheet *stylesheet,
     const char *id,
