@@ -48,7 +48,15 @@ static unsigned char interpolate_channel(
     unsigned char to,
     float amount
 ){
-    return (unsigned char)(float)from + ((float)to - (float)from * amount + 0.5f);
+    return (unsigned char)((float)from + ((float)to - (float)from) * amount + 0.5f);
+}
+
+static CengUIColor interpolate_color(
+    CengUIColor from,
+    CengUIColor to,
+    float amount
+){
+
 }
 
 void ceng_ui_init(CengUI *ui)
