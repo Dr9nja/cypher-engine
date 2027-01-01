@@ -18,6 +18,7 @@ typedef struct
 
     float background_transition_seconds;
     CengUIEasing background_transition_easing;
+    CengUICubicBezier background_transition_bezier;
 
     bool has_background;
     bool has_background_transition;

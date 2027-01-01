@@ -113,6 +113,7 @@ typedef struct
     //style button color transform
     float background_transition_seconds;
     CengUIEasing background_transition_easing;
+    CengUICubicBezier background_transition_bezier;
 
     CengUIColor current_background;
     CengUIColor transition_from_background;
