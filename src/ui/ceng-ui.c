@@ -228,6 +228,15 @@ void ceng_ui_update(CengUI *ui, float delta_seconds)
         if (button->background_transition_easing == CENG_UI_EASING_EASE){
             CengUICubicBezier ease = {0.25f, 0.1f, 0.25f, 1.0f};
             progress = bezier_progress(progress, ease);
+        } else if (button->background_transition_easing == CENG_UI_EASING_EASE_IN){
+            CengUICubicBezier ease_in = {0.42f, 0.0f, 1.0f, 1.0f};
+            progress = bezier_progress(progress, ease_in);
+        } else if (button->background_transition_easing == CENG_UI_EASING_EASE_OUT){
+            CengUICubicBezier ease_out = {0.0f, 0.0f, 0.58f, 1.0f};
+            progress = bezier_progress(progress, ease_out);
+        } else if (button->background_transition_easing == CENG_UI_EASING_EASE_IN_OUT){
+            CengUICubicBezier ease_in_out = {0.42f, 0.0f, 0.58f, 1.0f};
+            progress = bezier_progress(progress, ease_in_out);
         } else if (button->background_transition_easing == CENG_UI_EASING_CUBIC_BEZIER){
             progress = bezier_progress(
                 progress,
