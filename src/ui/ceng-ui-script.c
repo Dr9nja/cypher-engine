@@ -51,3 +51,23 @@ CengUIScript *ceng_ui_script_create(void)
 
     return script;
 }
+
+bool ceng_ui_script_load(CengUIScript *script, const char *path)
+{
+    if (!script || !path){
+        fprintf(stderr, "Invalid script argumanets\n");
+        return false;
+    }
+
+    lua_State *state = script->state;
+
+    int status = luaL_loadfilex(state, path, "t");
+
+    if (status == LUA_OK){
+        const char *message = lua_tostring(state, -1);
+        fprintf(stderr, "Lua error: %s\n", message ? message : "non-string error");
+        lua_pop(state, 1)
+        return false;
+    }
+    return true;
+}
