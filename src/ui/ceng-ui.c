@@ -220,13 +220,19 @@ void ceng_ui_update(CengUI *ui, float delta_seconds)
 
         button->transition_elapsed += delta_seconds;
 
-        float progress = button->transition_elapsed / duration;
+        double progress = (double)button->transition_elapsed / duration;
         if (progress > 1.0f){
             progress = 1.0f;
         }
 
         if (button->background_transition_easing == CENG_UI_EASING_EASE){
-            progress = ease_progress(progress);
+            CengUICubicBezier ease = {0.25f, 0.1f, 0.25f, 1.0f};
+            progress = bezier_progress(progress, ease);
+        } else if (button->background_transition_easing == CENG_UI_EASING_CUBIC_BEZIER){
+            progress = bezier_progress(
+                progress,
+                button->background_transition_bezier
+            );
         }
 
         button->current_background = interpolate_color(
