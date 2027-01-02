@@ -153,6 +153,23 @@ bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
     if (!push_buttons_table(state)){
         return false;
     }
+
+    bool has_handler[CENG_UI_MAX_BUTTONS] = {false};
+    size_t button_index = 0;
+
+    for (size_t i = 0; i < project->document.count; ++i){
+        CengUIElement *element = &project->document.elements[i];
+
+        if (element->type != CENG_UI_ELEMENT_BUTTON){
+            continue;
+        }
+
+        if (button_index >= project->ui.button_count){
+            fprintf(stderr, "Project button count does not match document\n");
+            lua_pop(state, 1);
+            return false;
+        }
+    }
 }
 
 void ceng_ui_script_destroy(CengUIScript *script)
