@@ -313,8 +313,25 @@ int run_command(int argc, char* argv[]){
         std::string css_arg = css.string();
         std::string lua_arg = lua.string();
 
-    }
+        char* args[] = {
+            runner_arg.data(), xml_arg.data(),
+            css_arg.data(), lua_arg.data, nullptr
+        };
+#ifdef __APPLE__
+        char** environment = *_NSGetEnviron();
+#else
+        char** environment = environ;
 #endif
+        //Darwin specific
+        pid_t pid;
+        int error = posix_spawn(
+            &pid, runner_arg.c_str(), nullptr, nullptr, args, environment
+        );
+
+        if (error != 0){
+            std::cerr << "Cannot launch runner: " << std::strerror(error) << "\n";
+            return 1;
+        }
 }
 
 int run_cli(int argc, char* argv[]) {
