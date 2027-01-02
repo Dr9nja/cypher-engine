@@ -39,7 +39,7 @@ CengUIScript *ceng_ui_script_create(void)
         return NULL;
     }
 
-    script->state = false;
+    script->bound = false;
 
     lua_State *state = script->state;
 
@@ -96,7 +96,7 @@ static bool push_buttons_table(lua_State *state)
     lua_rawget(state, -2);
     lua_remove(state, -2);
 
-    if (lua_istable(state, -1)){
+    if (!lua_istable(state, -1)){
         fprintf(stderr, "Lua script must define a buttons table\n");
         lua_pop(state, 1);
         return false;
@@ -118,8 +118,9 @@ static void call_lua_button(void *user_data)
     lua_rawget(state, -2);
     lua_remove(state, -2);
 
-    if (lua_isfunction(state, -1)){
+    if (!lua_isfunction(state, -1)){
         fprintf(stderr, "Lua handler is not a function: %s\n", binding->id);
+        lua_pop(state, 1);
         return;
     }
 
