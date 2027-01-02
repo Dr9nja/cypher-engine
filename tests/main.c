@@ -30,6 +30,12 @@ int main(int argc, char *argv[])
     const char *style_path = argc > 2 ? argv[2] : "tests/ui.css";
     const char *script_path = argc > 3 ? argv[3] : "tests/ui-script-test.lua";
 
+    CengUIProject project;
+    if (!ceng_ui_project_load(
+            &project, xml_path, style_path, resolve_click, NULL)){
+        return 1;
+    }
+
     CengUIScript *script = ceng_ui_script_create();
 
     if (!script){
