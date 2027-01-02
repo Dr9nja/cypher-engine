@@ -114,7 +114,20 @@ static void call_lua_button(void *user_data)
         return;
     }
 
-    
+    lua_pushstring(state, binding->id);
+    lua_rawget(state, -2);
+    lua_remove(state, -2);
+
+    if (lua_isfunction(state, -1)){
+        fprintf(stderr, "Lua handler is not a function: %s\n", binding->id);
+        return;
+    }
+
+    if (lua_pcall(state, 0, 0, 0) != LUA_OK){
+        const char *message = lua_tostring(state, -1);
+        fprintf(stderr, "Lua button error (%s): %s\n", binding->id, message ? message : "non-string error");
+        lua_pop(state, 1);
+    }
 }
 
 void ceng_ui_script_destroy(CengUIScript *script)
