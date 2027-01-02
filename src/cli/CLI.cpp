@@ -349,6 +349,18 @@ int run_command(int argc, char* argv[]){
             std::cerr << "Runner terminated by signal " << WTERMSIG(status) << "\n";
             return 128 + WTERMSIG(status);
         }
+
+        std::cerr << "Runner quit unexpectedly\n";
+        return 1;
+    }catch (const std::exception& error){
+        std::cerr << "Cannot run project: " << error.what() << "\n";
+        return 1;
+    }
+#else
+    //wip
+    std::cerr << "ceng run is not supported on this platform yet\n";
+    return 1;
+#endif
 }
 
 int run_cli(int argc, char* argv[]) {
