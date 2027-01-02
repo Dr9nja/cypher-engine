@@ -76,6 +76,31 @@ static int element_newindex(lua_State *state)
     return 0;
 }
 
+static int ui_find_by_id(lua_State *state)
+{
+    CengUIScript *script = lua_touserdata(state, lua_upvalueindex(1));
+    const char *id = luaL_checkstring(state, 2);
+
+    if (!script->project){
+        return luaL_error(state, "use the UI inside a button handler");
+    }
+
+    for (size_t i = 0; i < script->project->document.count; ++i){
+        if (id[0] &&
+            strcmp(script->project->document.elements[i].id, id) == 0){
+            CengUIElementHandle *handle = lua_newuserdatauv(state, sizeof(*handle), 0);
+
+            handle->script = script;
+            handle->index = i;
+            luaL_setmetatable(state, CENG_UI_ELEMENT_META);
+            return 1;
+        }
+    }
+
+    lua_pushnil(state);
+    return 1;
+}
+
 
 CengUIScript *ceng_ui_script_create(void)
 {
