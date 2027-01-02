@@ -160,6 +160,28 @@ int new_command(int argc, char* argv[]){
     }
 }
 
+int build_command(int argc, char* argv[]){
+    if (argc > 3){
+        std::cerr << "Usage: ceng build [project-folder]\n";
+        return 1;
+    }
+
+    try {
+        namespace fs = std::filesystem;
+
+        const fs::path project = argc == 3 ? fs::path(argv[2]) : fs::current_path();
+        const fs::path output = project / "build" / "ceng-app";
+
+#ifdef _WIN32
+        const char* runner_name = "ceng-ui-runner.exe";
+#else
+        const char* runner_name = "ceng-ui-runner";
+#endif
+        const fs::path runner = fs::path(executable_path()).parent_path() / runner_name;
+        
+    }
+}
+
 } // namespace
 
 int run_shell() {
