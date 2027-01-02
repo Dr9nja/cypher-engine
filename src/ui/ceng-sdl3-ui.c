@@ -1,5 +1,9 @@
 #include "ceng-sdl3-ui.h"
 
+#if defined(__linux__)
+#include <stdio.h>
+#endif
+
 void ceng_sdl3_ui_handle_event(CengUI *ui, const SDL_Event *event)
 {
     CengUIEvent translated;
