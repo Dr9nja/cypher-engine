@@ -171,6 +171,9 @@ endif()
 add_executable(ceng ${CENG_SOURCES})
 
 add_dependencies(ceng ceng-templates)
+if(NOT CENG_CI_BUILD)
+    add_dependencies(ceng ceng-ui-runner)
+endif()
 
 target_compile_definitions(ceng PRIVATE
     CENG_VERSION="${PROJECT_VERSION}"
@@ -258,7 +261,7 @@ if(APPLE AND NOT CENG_CI_BUILD)
         DESTINATION "Cypher Studio.app/Contents/MacOS/templates"
     )      
 	
-    install(TARGETS ceng
+    install(TARGETS ceng ceng-ui-runner
         RUNTIME DESTINATION "Cypher Studio.app/Contents/MacOS"
     )
 
@@ -280,5 +283,10 @@ else()
     install(TARGETS ceng
         RUNTIME DESTINATION bin
     )
+    if(NOT CENG_CI_BUILD)
+        install(TARGETS ceng-ui-runner
+            RUNTIME DESTINATION bin
+        )
+    endif()
     install(DIRECTORY templates/basic DESTINATION bin/templates)
 endif()
