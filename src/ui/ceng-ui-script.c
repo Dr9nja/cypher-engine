@@ -169,7 +169,25 @@ bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
             lua_pop(state, 1);
             return false;
         }
+
+        lua_pushstring(state, element->id);
+        lua_rawget(state, -2);
+
+        if (!lua_isnil(state, -1) && !lua_isfunction(state, -1)){
+            fprintf(stderr, "Lua handler is not a function: %s\n", element->id);
+            lua_pop(state, 2);
+            return false;
+        }
+
+        has_handler[button_index] = lua_isfunction(state, -1);
+        lua_pop(state, 1);
+
+        script->bindings[button_index].script = script;
+        strcpy(script->bindings[button_index].id, element->id);
+        ++button_index;
     }
+
+    lua_pop(state, 1);
 }
 
 void ceng_ui_script_destroy(CengUIScript *script)
