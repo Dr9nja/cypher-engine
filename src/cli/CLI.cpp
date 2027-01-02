@@ -282,6 +282,28 @@ int run_shell() {
     return 0;
 }
 
+int run_command(int argc, char* argv[]){
+    if (argc > 3){
+        std::cerr << "Usage: ceng run [project-folder]\n";
+        return 1;
+    }
+
+#if defined(__APPLE__) || defined(__linux__)
+    try {
+        namespace fs = std::filesystem;
+
+        const fs::path project =
+            argc == 3 ? fs::path(argv[2]) : fs::current_path();
+        const fs::path output = fs::absolute(project / "build" / "ceng-app");
+
+        const fs::path runner = output / "ceng-ui-runner";
+        const fs::path xml = output / "ui.xml";
+        const fs::path css = output / "ui.css";
+        const fs::path lua = output / "main.lua";
+    }
+#endif
+}
+
 int run_cli(int argc, char* argv[]) {
     if (argc < 2) {
         std::cout << ansi::green << logo << ansi::reset << usage;
