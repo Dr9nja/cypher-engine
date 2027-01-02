@@ -163,6 +163,9 @@ CengUIScript *ceng_ui_script_create(void)
     lua_pushnil(state);
     lua_setglobal(state, "loadfile");
 
+    script->project = NULL;
+    register_ui_api(script);
+
     return script;
 }
 
@@ -303,6 +306,8 @@ bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
             project->ui.buttons[i].user_data = &script->bindings[i];
         }
     }
+
+    script->project = project;
 
     script->bound = true;
     return true;
