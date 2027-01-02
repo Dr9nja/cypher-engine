@@ -124,7 +124,8 @@ int new_command(int argc, char* argv[]){
         }
 
         if (!std::filesystem::is_regular_file(template_path / "ui.xml") ||
-            !std::filesystem::is_regular_file(template_path / "ui.css")) {
+            !std::filesystem::is_regular_file(template_path / "ui.css") ||
+            !std::filesystem::is_regular_file(template_path / "main.lua")) {
             std::cerr << "Template files not found in " << template_path << "\n";
             return 1;
         }
@@ -141,6 +142,9 @@ int new_command(int argc, char* argv[]){
         );
         std::filesystem::copy_file(
             template_path / "ui.css", project_path / "ui.css"
+        );
+        std::filesystem::copy_file(
+            template_path / "main.lua", project_path / "main.lua"
         );
 
         std::cout << "Created project: " << project_path << "\n";
