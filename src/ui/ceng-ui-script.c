@@ -39,6 +39,8 @@ CengUIScript *ceng_ui_script_create(void)
         return NULL;
     }
 
+    script->state = false;
+
     lua_State *state = script->state;
 
     luaL_requiref(state, LUA_GNAME, luaopen_base, 1);
@@ -84,6 +86,22 @@ bool ceng_ui_script_load(CengUIScript *script, const char *path)
         lua_pop(state, 1);
         return false;
     }
+    return true;
+}
+
+static bool push_buttons_table(lua_State *state)
+{
+    lua_pushglobaltable(state);
+    lua_pushliteral(state, "buttons");
+    lua_rawget(state, -2);
+    lua_remove(state, -2);
+
+    if (lua_istable(state, -1)){
+        fprintf(stderr, "Lua script must define a buttons table\n");
+        lua_pop(state, 1);
+        return false;
+    }
+
     return true;
 }
 
