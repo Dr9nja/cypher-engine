@@ -23,4 +23,15 @@ int main(int argc, char *argv[])
     if (!script){
         return 1;
     }
+
+    if (!ceng_ui_script_load(script, argv[3]) ||
+        !ceng_ui_script_bind(script, &project)){
+        ceng_ui_script_destroy(script);
+        return 1;
+    }
+
+    int result = ceng_sdl3_ui_run(&project.ui, "Cypher Engine", 640, 480);
+
+    ceng_ui_script_destroy(script);
+    return result;
 }
