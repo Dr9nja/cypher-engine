@@ -30,7 +30,30 @@ typedef struct
 {
     CengUIScript *script;
     size_t index;
-} CengUIElementHandle
+} CengUIElementHandle;
+
+static CengUIElement *check_element(lua_State *state)
+{
+    CengUIElementHandle *handle = luaL_checkudata(state, 1, CENG_UI_ELEMENT_META);
+
+    return &handle->script->project->document.elements[handle->index];
+}
+
+static int element_index(lua_State *state)
+{
+    CengUIElement *element = check_element(state);
+    const char *key = luaL_checkstring(state, 2);
+
+    if (strcmp(key, "id") == 0){
+        lua_pushstring(state, element->id);
+    } else if (strcmp(key, "text") == 0 && element->type != CENG_UI_ELEMENT_VIEW){
+        lua_pushstring(state, element->text);
+    } else {
+        lua_pushnil(state);
+    }
+    
+    return 1;
+}
 
 
 CengUIScript *ceng_ui_script_create(void)
