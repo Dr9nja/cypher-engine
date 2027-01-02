@@ -141,6 +141,18 @@ bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
         fprintf(stderr, "Script is already bound to a project\n");
         return false;
     }
+
+    if (project->ui.button_count > CENG_UI_MAX_BUTTONS ||
+        project->document.count > CENG_UI_XML_MAX_ELEMENTS){
+        fprintf(stderr, "Invalid project widget count\n");
+        return false;
+    }
+
+    lua_State *state = script->state;
+
+    if (!push_buttons_table(state)){
+        return false;
+    }
 }
 
 void ceng_ui_script_destroy(CengUIScript *script)
