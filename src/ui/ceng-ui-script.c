@@ -188,6 +188,21 @@ bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
     }
 
     lua_pop(state, 1);
+
+    if (button_index != project->ui.button_count){
+        fprintf(stderr, "Project button count does not match document\n");
+        return false;
+    }
+
+    for (size_t i = 0; i < button_index; ++i){
+        if (has_handler[i]){
+            project->ui.buttons[i].on_click = call_lua_button;
+            project->ui.buttons[i].user_data = &script->bindings[i];
+        }
+    }
+
+    script->bound = true;
+    return true;
 }
 
 void ceng_ui_script_destroy(CengUIScript *script)
