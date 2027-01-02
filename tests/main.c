@@ -1,5 +1,6 @@
 #include "ceng-ui-project.h"
 #include "ceng-sdl3-ui.h"
+#include "ceng-ui-script.h"
 
 #include <SDL3/SDL_main.h>
 
@@ -27,13 +28,22 @@ int main(int argc, char *argv[])
 {
     const char *xml_path = argc > 1 ? argv[1] : "tests/ui.xml";
     const char *style_path = argc > 2 ? argv[2] : "tests/ui.css";
+    const char *script_path = argc > 3 ? argv[3] : "tests/ui-script-test.lua";
 
-    CengUIProject project;
+    CengUIScript *script = ceng_ui_script_create();
 
-    if (!ceng_ui_project_load(
-            &project, xml_path, style_path, resolve_click, NULL)){
+    if (!script){
         return 1;
     }
 
-    return ceng_sdl3_ui_run(&project.ui, "Test UI", 640, 480);
+    if (!ceng_ui_script_load(script, script_path) ||
+        !ceng_ui_script_bind(script, &project)){
+        ceng_ui_script_destroy(script);
+        return 1;
+    }
+
+    int result = ceng_sdl3_ui_run(&project.ui, "Test UI", 640, 480);
+
+    ceng_ui_script_destroy(script);
+    return result;
 }

@@ -1,7 +1,7 @@
-print("Lua script loaded")
+print("Lua script loaded with buttons")
 
 buttons = {
-    play = function()
-        print("Play clicked")
+    ["new-project"] = function()
+        print("Lua: Play clicked")
     end
 }
