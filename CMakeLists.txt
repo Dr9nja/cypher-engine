@@ -137,6 +137,9 @@ if(NOT CENG_CI_BUILD)
         SDL3::SDL3-static
     )
 
+    add_executable(ceng-ui-runner src/ui/ceng-ui-runner.c)
+    target_link_libraries(ceng-ui-runner PRIVATE ceng-sdl3-ui ceng-ui-script)
+
     add_executable(ceng-ui-test EXCLUDE_FROM_ALL tests/main.c)
     target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui ceng-ui-script)
     configure_file(tests/ui.xml tests/ui.xml COPYONLY)
