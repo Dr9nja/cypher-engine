@@ -1,5 +1,6 @@
 build/
 build-ci/
+build-static/
 ceng-ui-test/
 .DS_Store
 .vscode/
