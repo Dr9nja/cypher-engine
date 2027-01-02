@@ -1,4 +1,5 @@
 <view id="main">
     <label id="title">Hello, Cypher Engine!</label>
-    <button id="button">Test Button</button>
+    <button id="click-me">Click me!</button>
+    <label id="click-count"></label>
 </view>

@@ -2,5 +2,5 @@
     <label id="title">My Game</label>
     <button id="new-project">Click me!!!</button>
     <button id="settings">Settings</button>
-    <label> :P </label>
+    <label id="click-count"> :P </label>
 </view>
