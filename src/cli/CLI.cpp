@@ -11,6 +11,7 @@
 #endif
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <exception>
 #include <filesystem>
@@ -208,12 +209,17 @@ int build_command(int argc, char* argv[]){
 
         const fs::path project = argc == 3 ? fs::path(argv[2]) : fs::current_path();
         const fs::path output = project / "build" / "ceng-app";
+        const fs::path staging = output.parent_path() / ".ceng-app-staging";
+        const fs::path previous = output.parent_path() / ".ceng-app-previous";
 
 #ifdef _WIN32
         const char* runner_name = "ceng-ui-runner.exe";
 #else
         const char* runner_name = "ceng-ui-runner";
 #endif
+        const std::array<const char*, 4> filenames = {
+            "ui.xml", "ui.css", "main.lua", runner_name
+        };
 
         const fs::path runner =
             fs::path(executable_path()).parent_path() / runner_name;
@@ -230,19 +236,67 @@ int build_command(int argc, char* argv[]){
             return 1;
         }
 
-        fs::create_directories(output);
-
-        for (const char* filename : {"ui.xml", "ui.css", "main.lua"}){
-            fs::copy_file(
-                project / filename, output / filename,
-                fs::copy_options::overwrite_existing
-            );
+        if (fs::exists(fs::symlink_status(previous))){
+            std::cerr << "Previous build backup exists: " << previous
+                      << "\nResolve it before building again.\n";
+            return 1;
         }
 
-        fs::copy_file(
-            runner, output / runner_name,
-            fs::copy_options::overwrite_existing
-        );
+        const bool has_previous = fs::exists(fs::symlink_status(output));
+        if (has_previous){
+            if (!fs::is_directory(fs::symlink_status(output))){
+                std::cerr << "Build output is not a directory: " << output << "\n";
+                return 1;
+            }
+
+            for (const fs::directory_entry& entry : fs::directory_iterator(output)){
+                const bool managed = std::any_of(
+                    filenames.begin(), filenames.end(),
+                    [&](const char* filename){ return entry.path().filename() == filename; }
+                );
+                if (!managed || !fs::is_regular_file(entry.symlink_status())){
+                    std::cerr << "Unexpected file in build output: " << entry.path()
+                              << "\nMove it before building again.\n";
+                    return 1;
+                }
+            }
+        }
+
+        fs::create_directories(output.parent_path());
+        if (!fs::create_directory(staging)){
+            std::cerr << "Build staging directory already exists: " << staging
+                      << "\nResolve it before building again.\n";
+            return 1;
+        }
+
+        bool moved_previous = false;
+        try {
+            for (const char* filename : {"ui.xml", "ui.css", "main.lua"}){
+                fs::copy_file(project / filename, staging / filename);
+            }
+            fs::copy_file(runner, staging / runner_name);
+
+            if (has_previous){
+                fs::rename(output, previous);
+                moved_previous = true;
+            }
+            fs::rename(staging, output);
+        } catch (const fs::filesystem_error&){
+            if (moved_previous){
+                std::error_code error;
+                fs::rename(previous, output, error);
+                if (error){
+                    std::cerr << "Cannot restore previous build: " << error.message()
+                              << "\nPrevious build remains at " << previous << "\n";
+                }
+            }
+            cleanup_build_directory(staging, filenames);
+            throw;
+        }
+
+        if (moved_previous){
+            cleanup_build_directory(previous, filenames);
+        }
 
         std::cout << "Built project in: " << output << "\n";
         return 0;
@@ -338,7 +392,7 @@ int run_command(int argc, char* argv[]){
 
         char* args[] = {
             runner_arg.data(), xml_arg.data(),
-            css_arg.data(), lua_arg.data, nullptr
+            css_arg.data(), lua_arg.data(), nullptr
         };
 #ifdef __APPLE__
         char** environment = *_NSGetEnviron();
@@ -444,9 +498,7 @@ int run_cli(int argc, char* argv[]) {
         }
     #endif
 
-    std::cerr << "Error! Unknown command: " 
-              << command << "\n";
-    std::cout << usage << "\n";
+    std::cerr << "Error! Unknown command: " << command << "\n";
     return 1;
 }
 
