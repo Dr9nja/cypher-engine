@@ -130,6 +130,19 @@ static void call_lua_button(void *user_data)
     }
 }
 
+bool ceng_ui_script_bind(CengUIScript *script, CengUIProject *project)
+{
+    if (!script || !project){
+        fprintf(stderr, "Invalid script binding argumets\n");
+        return false;
+    }
+
+    if (script->bound){
+        fprintf(stderr, "Script is already bound to a project\n");
+        return false;
+    }
+}
+
 void ceng_ui_script_destroy(CengUIScript *script)
 {
     if (script){
