@@ -119,6 +119,7 @@ target_include_directories(ceng-ui PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/include/ui
 )
+target_link_libraries(ceng-ui-script PUBLIC ceng-ui)
 
 add_executable(ceng-ui-xml-test EXCLUDE_FROM_ALL tests/ui-xml-test.c)
 target_link_libraries(ceng-ui-xml-test PRIVATE ceng-ui)
@@ -137,7 +138,7 @@ if(NOT CENG_CI_BUILD)
     )
 
     add_executable(ceng-ui-test EXCLUDE_FROM_ALL tests/main.c)
-    target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui)
+    target_link_libraries(ceng-ui-test PRIVATE ceng-sdl3-ui ceng-ui-script)
     configure_file(tests/ui.xml tests/ui.xml COPYONLY)
     configure_file(tests/ui.css tests/ui.css COPYONLY)
 endif()
