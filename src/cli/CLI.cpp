@@ -289,6 +289,10 @@ int run_cli(int argc, char* argv[]) {
         return new_command(argc, argv);
     }
 
+    if (command == "build") {
+        return build_command(argc, argv);
+    }
+
     if (command == "read") {
         return read_command(argc, argv);
     }
