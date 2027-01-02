@@ -105,6 +105,18 @@ static bool push_buttons_table(lua_State *state)
     return true;
 }
 
+static void call_lua_button(void *user_data)
+{
+    CengUIScriptBinding *binding = user_data;
+    lua_State *state = binding->script->state;
+
+    if (!push_buttons_table(state)){
+        return;
+    }
+
+    
+}
+
 void ceng_ui_script_destroy(CengUIScript *script)
 {
     if (script){
