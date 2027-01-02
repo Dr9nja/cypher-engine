@@ -174,6 +174,29 @@ int new_command(int argc, char* argv[]){
     }
 }
 
+void cleanup_build_directory(
+    const std::filesystem::path& directory,
+    const std::array<const char*, 4>& filenames
+){
+    namespace fs = std::filesystem;
+    std::error_code error;
+
+    for (const char* filename : filenames){
+        fs::remove(directory / filename, error);
+        if (error){
+            std::cerr << "Cannot clean build directory " << directory
+                      << ": " << error.message() << "\n";
+            return;
+        }
+    }
+
+    fs::remove(directory, error);
+    if (error){
+        std::cerr << "Cannot clean build directory " << directory
+                  << ": " << error.message() << "\n";
+    }
+}
+
 int build_command(int argc, char* argv[]){
     if (argc > 3){
         std::cerr << "Usage: ceng build [project-folder]\n";
