@@ -21,6 +21,20 @@
 #include <sstream>
 #include <vector>
 
+//runner
+#if defined(__APPLE__) || defined(__linux__)
+#include <cerrno>
+#include <cstring>
+#include <spawn.h>
+#include <sys/wait.h>
+
+#ifdef __APPLE__
+#include <crt_externs.h>
+#else
+extern char **environ;
+#endif
+#endif
+
 namespace ceng {
 namespace {
 
