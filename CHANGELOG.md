@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.5.0-alpha
+## v0.5.0-beta
 
 ### Description
 
@@ -12,6 +12,7 @@
 - Lua 5.4 integration as the foundation for CyScript.
 - Lua button handlers matched by XML button ID.
 - Tests for Lua script loading and button clicks.
+- CLI `ceng new`, `ceng build`, and `ceng run` added to create, build and run apps. (works only for macOS and Linux so far)
 
 ## v0.4.0-stable
 
