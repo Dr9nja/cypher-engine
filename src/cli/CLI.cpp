@@ -177,8 +177,41 @@ int build_command(int argc, char* argv[]){
 #else
         const char* runner_name = "ceng-ui-runner";
 #endif
-        const fs::path runner = fs::path(executable_path()).parent_path() / runner_name;
-        
+
+        const fs::path runner =
+            fs::path(executable_path()).parent_path() / runner_name;
+
+        for (const char* filename : {"ui.xml", "ui.css", "main.lua"}){
+            if (!fs::is_regular_file(project / filename)){
+                std::cerr << "Missing project file: " << project / filename << "\n";
+                return 1;
+            }
+        }
+
+        if (!fs::is_regular_file(runner)){
+            std::cerr << "Runner not found: " << runner << "\n";
+            return 1;
+        }
+
+        fs::create_directories(output);
+
+        for (const char* filename : {"ui.xml", "ui.css", "main.lua"}){
+            fs::copy_file(
+                project / filename, output / filename,
+                fs::copy_options::overwrite_existing
+            );
+        }
+
+        fs::copy_file(
+            runner, output / runner_name,
+            fs::copy_options::overwrite_existing
+        );
+
+        std::cout << "Built project in: " << output << "\n";
+        return 0;
+    } catch (const std::exception& error){
+        std::cerr << "Cannot build project: " << error.what() << "\n";
+        return 1;
     }
 }
 
