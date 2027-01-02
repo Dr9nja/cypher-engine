@@ -300,6 +300,19 @@ int run_command(int argc, char* argv[]){
         const fs::path xml = output / "ui.xml";
         const fs::path css = output / "ui.css";
         const fs::path lua = output / "main.lua";
+
+        for (const auto& file : {runner, xml, css, lua}){
+            if (!fs::is_regular_file(file)){
+                std::cerr << "Missing build file: " << file << "\nMaybe try ceng build first?\n";
+                return 1;
+            }
+        }
+
+        std::string runner_arg = runner.string();
+        std::string xml_arg = xml.string();
+        std::string css_arg = css.string();
+        std::string lua_arg = lua.string();
+
     }
 #endif
 }
