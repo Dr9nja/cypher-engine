@@ -388,6 +388,10 @@ int run_cli(int argc, char* argv[]) {
         return build_command(argc, argv);
     }
 
+    if (command == "run") {
+        return run_command(argc, argv);
+    }
+
     if (command == "read") {
         return read_command(argc, argv);
     }
