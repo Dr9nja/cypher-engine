@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0-alpha
+
+### Description
+
+**Unreleased**
+
+### Added
+- `ceng new <name>` to create a project from XML and CSS templates.
+- Custom `cubic-bezier(...)`, `ease-in`, `ease-out`, and `ease-in-out` background transitions.
+- Lua 5.4 integration as the foundation for CyScript.
+- Lua button handlers matched by XML button ID.
+- Tests for Lua script loading and button clicks.
+
 ## v0.4.0-stable
 
 ### Description
