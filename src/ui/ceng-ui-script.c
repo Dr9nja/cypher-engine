@@ -101,6 +101,28 @@ static int ui_find_by_id(lua_State *state)
     return 1;
 }
 
+//CyScript custom
+
+static void register_ui_api(CengUIScript *script)
+{
+    lua_State *state = script->state;
+
+    luaL_newmetatable(state, CENG_UI_ELEMENT_META);
+    lua_pushcfunction(state, element_index);
+    lua_setfield(state, -2, "__index");
+    lua_pushcfunction(state, element_newindex);
+    lua_setfield(state, -2, "__newindex");
+    lua_pushliteral(state, "locked");
+    lua_setfield(state, -2, "__metatable");
+    lua_pop(state, 1);
+
+    lua_newtable(state);
+    lua_pushlightuserdata(state, script);
+    lua_pushcclosure(state, ui_find_by_id, 1);
+    lua_setfield(state, -2, "FindByID");
+    lua_setglobal(state, "ui");
+}
+
 
 CengUIScript *ceng_ui_script_create(void)
 {
