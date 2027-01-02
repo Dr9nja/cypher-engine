@@ -332,6 +332,23 @@ int run_command(int argc, char* argv[]){
             std::cerr << "Cannot launch runner: " << std::strerror(error) << "\n";
             return 1;
         }
+
+        int status;
+
+        while (waitpid(pid, &status, 0) == -1){
+            if (errno != EINTR){
+                std::cerr << "Cannot wait for runner: " << std::strerror(errno) << "\n";
+                return 1;
+            }
+        }
+
+        if (WIFEXITED(status)){
+            return WEXITSTATUS(status);
+        }
+        if (WIFSIGNALED(status)){
+            std::cerr << "Runner terminated by signal " << WTERMSIG(status) << "\n";
+            return 128 + WTERMSIG(status);
+        }
 }
 
 int run_cli(int argc, char* argv[]) {
