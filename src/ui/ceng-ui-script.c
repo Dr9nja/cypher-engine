@@ -8,6 +8,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define CENG_UI_ELEMENT_META "ceng.element"
+
 typedef struct
 {
     CengUIScript *script;
@@ -17,10 +19,19 @@ typedef struct
 
 struct CengUIScript
 {
+    CengUIProject *project;
+
     lua_State *state;
     bool bound;
     CengUIScriptBinding bindings[CENG_UI_MAX_BUTTONS];
 };
+
+typedef struct 
+{
+    CengUIScript *script;
+    size_t index;
+} CengUIElementHandle
+
 
 CengUIScript *ceng_ui_script_create(void)
 {
