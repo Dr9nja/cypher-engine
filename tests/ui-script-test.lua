@@ -1,7 +1,10 @@
 print("Lua script loaded with buttons")
 
+local clicks = 0
+
 buttons = {
     ["new-project"] = function()
-        print("Lua: Play clicked")
+        clicks = clicks + 1
+        print("Lua clicks made: "..clicks)
     end
 }
