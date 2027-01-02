@@ -55,6 +55,27 @@ static int element_index(lua_State *state)
     return 1;
 }
 
+static int element_newindex(lua_State *state)
+{
+    CengUIElement *element = check_element(state);
+    const char *key = luaL_checkstring(state, 2);
+
+    if (strcmp(key, "text") != 0 || element->type == CENG_UI_ELEMENT_VIEW){
+        return luaL_error(state, "cannot see '%s' on this element", key);
+    }
+
+    size_t length;
+    const char *text = luaL_checklstring(state, 3, &length);
+
+    if (length == 0 || length >= CENG_UI_XML_MAX_TEXT || strlen(text) != length){
+        return luaL_error(state, "invalid text length or content");
+    }
+
+    memcpy(element->text, text, length + 1);
+    element->text_length = length;
+    return 0;
+}
+
 
 CengUIScript *ceng_ui_script_create(void)
 {
